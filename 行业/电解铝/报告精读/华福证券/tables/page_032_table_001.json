@@ -1,0 +1,28 @@
+{
+  "page": 32,
+  "rows": 9,
+  "columns": 3,
+  "cells": [
+    {"row": 0, "column": 0, "row_span": 1, "column_span": 1, "text": "类别"},
+    {"row": 0, "column": 1, "row_span": 1, "column_span": 1, "text": "评级"},
+    {"row": 0, "column": 2, "row_span": 1, "column_span": 1, "text": "评级说明"},
+    {"row": 1, "column": 0, "row_span": 5, "column_span": 1, "text": "华福证券\n公司评级"},
+    {"row": 1, "column": 1, "row_span": 1, "column_span": 1, "text": "买入"},
+    {"row": 1, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，个股相对市场基准指数指数涨幅在 20%以上"},
+    {"row": 2, "column": 1, "row_span": 1, "column_span": 1, "text": "持有"},
+    {"row": 2, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，个股相对市场基准指数指数涨幅介于 10%与 20%之间"},
+    {"row": 3, "column": 1, "row_span": 1, "column_span": 1, "text": "中性"},
+    {"row": 3, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，个股相对市场基准指数涨幅介于-10%与 10%之间"},
+    {"row": 4, "column": 1, "row_span": 1, "column_span": 1, "text": "回避"},
+    {"row": 4, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，个股相对市场基准指数涨幅介于-20%与-10%之间"},
+    {"row": 5, "column": 1, "row_span": 1, "column_span": 1, "text": "卖出"},
+    {"row": 5, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，个股相对市场基准指数涨幅在-20%以下"},
+    {"row": 6, "column": 0, "row_span": 3, "column_span": 1, "text": "行业评级"},
+    {"row": 6, "column": 1, "row_span": 1, "column_span": 1, "text": "强于大市"},
+    {"row": 6, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，行业整体回报高于市场基准指数 5%以上"},
+    {"row": 7, "column": 1, "row_span": 1, "column_span": 1, "text": "跟随大市"},
+    {"row": 7, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，行业整体回报介于市场基准指数-5%与 5%之间"},
+    {"row": 8, "column": 1, "row_span": 1, "column_span": 1, "text": "弱于大市"},
+    {"row": 8, "column": 2, "row_span": 1, "column_span": 1, "text": "未来 6 个月 内，行业整体回报低于市场基准指数-5%以下"}
+  ]
+}

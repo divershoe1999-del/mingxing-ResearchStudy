@@ -1,0 +1,16 @@
+{
+  "page": 13,
+  "rows": 3,
+  "columns": 3,
+  "cells": [
+    {"row": 0, "column": 0, "row_span": 1, "column_span": 1, "text": "来源：iFind，华福证券研究所"},
+    {"row": 0, "column": 1, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 0, "column": 2, "row_span": 1, "column_span": 1, "text": "来源：iFind，华福证券研究所"},
+    {"row": 1, "column": 0, "row_span": 1, "column_span": 1, "text": "华福证券"},
+    {"row": 1, "column": 1, "row_span": 1, "column_span": 1, "text": "4"},
+    {"row": 1, "column": 2, "row_span": 1, "column_span": 1, "text": "供给端：产能释放，供给转向宽松"},
+    {"row": 2, "column": 0, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 2, "column": 1, "row_span": 1, "column_span": 1, "text": "4.1"},
+    {"row": 2, "column": 2, "row_span": 1, "column_span": 1, "text": "铝土矿：全球资源集中，海外扰动加大"}
+  ]
+}

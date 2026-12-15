@@ -1,0 +1,13 @@
+{
+  "page": 29,
+  "rows": 2,
+  "columns": 3,
+  "cells": [
+    {"row": 0, "column": 0, "row_span": 1, "column_span": 1, "text": "20"},
+    {"row": 0, "column": 1, "row_span": 1, "column_span": 1, "text": "24"},
+    {"row": 0, "column": 2, "row_span": 1, "column_span": 1, "text": "至2026年供需紧平衡、缺口扩大，铝价有支撑；2027年海外放量叠加国内需求"},
+    {"row": 1, "column": 0, "row_span": 1, "column_span": 1, "text": "放"},
+    {"row": 1, "column": 1, "row_span": 1, "column_span": 1, "text": "缓"},
+    {"row": 1, "column": 2, "row_span": 1, "column_span": 1, "text": "，供需由紧转松，或压制中长期铝价。需关注海外产能释放与新能源、储能用铝"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "page": 29,
+  "rows": 2,
+  "columns": 6,
+  "cells": [
+    {"row": 0, "column": 0, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 0, "column": 1, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 0, "column": 2, "row_span": 1, "column_span": 1, "text": "供给"},
+    {"row": 0, "column": 3, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 0, "column": 4, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 0, "column": 5, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 1, "column": 0, "row_span": 1, "column_span": 1, "text": ""},
+    {"row": 1, "column": 1, "row_span": 1, "column_span": 1, "text": "2023A"},
+    {"row": 1, "column": 2, "row_span": 1, "column_span": 1, "text": "2024A"},
+    {"row": 1, "column": 3, "row_span": 1, "column_span": 1, "text": "2025A"},
+    {"row": 1, "column": 4, "row_span": 1, "column_span": 1, "text": "2026E"},
+    {"row": 1, "column": 5, "row_span": 1, "column_span": 1, "text": "2027E"}
+  ]
+}
