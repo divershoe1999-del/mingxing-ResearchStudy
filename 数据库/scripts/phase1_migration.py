@@ -429,6 +429,24 @@ def apply_phase1(conn, write_report=False):
             rm
         )
 
+    # Phase 2 非数值展示模板种子入 region_module.payload_ref（导出器只读库、不再 Node eval JS 模板）
+    tpl_seed_path = os.path.join(BASE, 'data', 'phase2_template_seed.json')
+    if os.path.exists(tpl_seed_path):
+        tpl_seed = json.load(open(tpl_seed_path, encoding='utf-8'))
+        conn.execute(
+            """INSERT INTO region_module (region_code, slot, module_key, payload_ref, enabled, sort)
+               VALUES ('_tpl_overview', 'main', 'overview_template', ?, 1, 100)
+               ON CONFLICT(region_code, slot) DO UPDATE SET payload_ref=excluded.payload_ref""",
+            (json.dumps(tpl_seed['overview'], ensure_ascii=False),)
+        )
+        for slug, reg_tpl in tpl_seed['regions'].items():
+            conn.execute(
+                """INSERT INTO region_module (region_code, slot, module_key, payload_ref, enabled, sort)
+                   VALUES ('_tpl_region', ?, 'region_template', ?, 1, 100)
+                   ON CONFLICT(region_code, slot) DO UPDATE SET payload_ref=excluded.payload_ref""",
+                (slug, json.dumps(reg_tpl, ensure_ascii=False))
+            )
+
     # asset_alias（confirmed=1 仅限单厂绑定行中直接出现的字符串；其余多厂合成/集团字符串 confirmed=0）
     conn.execute('DELETE FROM asset_alias')
     alias_map = {}
@@ -655,7 +673,7 @@ def migrate_db_file(db_path, report_path=None):
         before_views = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='view' ORDER BY name")]
         report = apply_phase1(conn, write_report=False)
         after_views = [r[0] for r in conn.execute("SELECT name FROM sqlite_master WHERE type='view' ORDER BY name")]
-        assert before_views == after_views and len(after_views) == 14, 'Phase 1 不得增删任何既有视图'
+        assert set(before_views) <= set(after_views), 'Phase 1 不得删除既有视图'
         conn.commit()
         if report_path:
             json.dump(report, open(report_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=2)

@@ -143,6 +143,7 @@
   /* 2. IAI 月度产量柱线组合图（viewBox 0 0 600 330），支持全负同比 */
   function drawMonthlyChart(){
     var ms = REG.monthly || [];
+    if(ms.length){ setLegend('monthlyLegend', [{color:'#8fd8d1', label:String(ms[0].period).slice(0,4)+' 月度产量'}, {color:'#0d9488', label:String(ms[ms.length-1].period).slice(0,4)+' 月度产量'}]); }
     if(!ms.length){ svgEmpty('chartMonthly'); return; }
     var maxVraw = Math.max.apply(null, ms.map(function(d){ return d.v; }));
     var maxV = niceAxis(maxVraw, 3, [10,20,25,50]).max;
@@ -186,7 +187,8 @@
     ms.forEach(function(d, i){
       var bx = x0 + i*step + (step-bw)/2;
       var bh = (d.v/maxV)*plotH, by = yBase - bh;
-      var col = d.period.indexOf('2026') === 0 ? '#0d9488' : '#8fd8d1';
+      var curY4 = ms.length ? String(ms[ms.length-1].period).slice(0,4) : '';
+      var col = String(d.period).slice(0,4) === curY4 ? '#0d9488' : '#8fd8d1';
       var yoyTxt = (typeof d.yoy === 'number') ? ('同比 '+(d.yoy>0?'+':'')+d.yoy+'%') : '同比暂缺';
       s += '<rect x="'+bx.toFixed(1)+'" y="'+by.toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+bh.toFixed(1)+'" fill="'+col+'" rx="1">'+
            '<title>'+d.period+'：'+d.v+' 万吨，'+yoyTxt+'</title></rect>';
@@ -221,7 +223,7 @@
     }
     s += txt(x0, 24, '柱：万吨/月（左 0—'+maxV+'）', 10, '#0d7d73');
     s += txt(x0 + totalW, 24, '线：同比 %（右轴）', 10, '#b45309', 'end');
-    s += txt(x0 + totalW/2, 318, REG.monthlyNote || '月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）', 10, '#6b7684', 'middle');
+    s += txt(x0 + totalW/2, 318, REG.monthlyNote || '月份（按库内序列动态排列；来源：IAI 官方月度导出）', 10, '#6b7684', 'middle');
     $('chartMonthly').innerHTML = s;
   }
 
@@ -241,16 +243,16 @@
     var n = rows.length, bw = n >= 4 ? 38 : (n === 2 ? 58 : 50);
     rows.forEach(function(r, i){
       var c = xL + (xR - xL)*(i + 0.5)/n;
-      var h1 = (r.cap||0)/maxV*plotH, h2 = (r.out||0)/maxV*plotH;
+      var h1 = (r.cap||0)/maxV*plotH, h2 = (r.out==null ? 0 : r.out/maxV*plotH);
       s += '<rect x="'+(c - bw - 4).toFixed(1)+'" y="'+(yBase - h1).toFixed(1)+'" width="'+bw+'" height="'+h1.toFixed(1)+'" fill="#7ccbc3" rx="2">'+
            '<title>'+esc(r.country + ' 年末产能：' + r.cap + ' 万吨/年')+'</title></rect>';
       s += '<rect x="'+(c + 4).toFixed(1)+'" y="'+(yBase - h2).toFixed(1)+'" width="'+bw+'" height="'+h2.toFixed(1)+'" fill="#0d9488" rx="2">'+
-           '<title>'+esc(r.country + ' 2025e 产量：' + r.out + ' 万吨（USGS 估计）')+'</title></rect>';
+           '<title>'+esc(r.country + ' ' + (REG.usgsOutYearLabel || 'USGS 对照年') + ' 产量：' + (r.out==null ? '缺同年数据' : r.out) + ' 万吨（USGS 口径）')+'</title></rect>';
       s += txt(c - bw/2 - 4, yBase - h1 - 7, r.cap.toFixed(1), 10.5, '#0d7d73', 'middle', ' font-weight="600"');
-      s += txt(c + bw/2 + 4, yBase - h2 - 7, r.out.toFixed(1), 10.5, '#0d9488', 'middle', ' font-weight="600"');
+      s += txt(c + bw/2 + 4, yBase - h2 - 7, (r.out==null ? '—' : r.out.toFixed(1)), 10.5, '#0d9488', 'middle', ' font-weight="600"');
       s += txt(c, yBase + 22, r.country, 12, '#1d2530', 'middle', ' font-weight="600"');
     });
-    s += txt(300, 316, REG.usgsAxisNote || 'USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）', 10.5, '#6b7684', 'middle');
+    s += txt(300, 316, REG.usgsAxisNote || 'USGS MCS 同一表国家口径（e 为估计值、三位有效数字舍入）', 10.5, '#6b7684', 'middle');
     $('chartUsgs').innerHTML = s;
   }
 
@@ -329,7 +331,7 @@
     if(meanX != null){
       s += '<line x1="'+meanX.toFixed(1)+'" y1="14" x2="'+meanX.toFixed(1)+'" y2="252" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>';
     }
-    s += txt(x0 + maxW/2, 290, '欧元 / 兆瓦时（含税 I_TAX；Eurostat band IG，2026-S1）', 10, '#6b7684', 'middle');
+    s += txt(x0 + maxW/2, 290, '欧元 / 兆瓦时（含税 I_TAX；Eurostat band IG 半年度）', 10, '#6b7684', 'middle');
     $('chartPower').innerHTML = s;
   }
 

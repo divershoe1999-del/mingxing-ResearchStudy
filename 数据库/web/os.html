@@ -12,7 +12,7 @@
 <header>
   <div class="hd">
     <h1>电解铝研究库</h1>
-    <span class="sub">海外模块 · IAI 官方月度产量（至 2026-11）与分地区年度产量 + 公司一手公告已落库</span>
+    <span class="sub" id="osHeaderSub">海外模块 · IAI 官方月度产量与分地区年度产量 + 公司一手公告已落库</span>
   </div>
   <nav>
     <a href="index.html"><span class="dot" style="background:#7c3aed"></span>架构树</a>
@@ -65,7 +65,7 @@
         <button type="button" data-y="2026">2026*</button>
       </div>
     </div>
-    <div class="tl-hint">拖动滑块或点击年份刻度，地图与排序图即时切换（2026* 为 1—11 月累计）；点击「自动播放」连续演示 2019—2026* 产量变化。注意 2026* 不可与完整年直接比，同比均按同长度区间计算。</div>
+    <div class="tl-hint" id="osGeoHint">拖动滑块或点击年份刻度，地图与排序图即时切换；点击「自动播放」连续演示各年度产量变化。非完整年不可与完整年直接比，同比均按同长度区间计算。</div>
   </div>
 
   <div class="panel">
@@ -112,7 +112,7 @@
   </div>
 
   <details class="fold">
-    <summary>分地区年度产量全表（2019—2026*，含中国列与 IAI 全球合计）、口径说明与官方来源链接</summary>
+    <summary id="osGeoTableSummary">分地区年度产量全表（含中国列与 IAI 全球合计）、口径说明与官方来源链接</summary>
     <div class="tw"><table id="tblOsGeoAnnual"></table></div>
     <div class="subnote" id="osGeoNote"></div>
     <div class="src" id="srcOsGeo"></div>
@@ -127,26 +127,26 @@
 
   <div class="grid cols2">
     <div class="panel">
-      <h3 class="pt">海外年度产量（2019—2026*） <span class="tag os">IAI 月值加总</span></h3>
+      <h3 class="pt" id="osAnnualH3">海外年度产量 <span class="tag os">IAI 月值加总</span></h3>
       <div class="psub">上区产量（万吨）/ 下区同比（%，按同长度区间与上年同期比）</div>
       <div class="chartwrap">
         <svg id="chartOsAnnual" viewBox="0 0 600 320" role="img" aria-label="IAI 海外原铝年度产量与同比"></svg>
       </div>
       <div class="legend">
         <span><i style="background:#0d9488"></i>海外产量（万吨，柱顶标数值）</span>
-        <span><i style="background:repeating-linear-gradient(45deg,#8fd8d1,#8fd8d1 3px,#eafaf8 3px,#eafaf8 6px);border:1px solid #8fd8d1"></i>2026 仅 1—11 月</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#8fd8d1,#8fd8d1 3px,#eafaf8 3px,#eafaf8 6px);border:1px solid #8fd8d1"></i><span id="osAnnualLastLabel"></span></span>
         <span><i class="ln" style="background:#c0392b"></i>同比（%）</span>
       </div>
     </div>
 
     <div class="panel">
-      <h3 class="pt">海外月度产量（2024—2026） <span class="tag os">月度官方原序列加总</span></h3>
+      <h3 class="pt" id="osMonthlyH3">海外月度产量 <span class="tag os">月度官方原序列加总</span></h3>
       <div class="yearbar">
         <div class="seg" id="osYearSeg">
           <button data-y="2026" class="on">2026</button>
           <button data-y="2025">2025</button>
           <button data-y="2024">2024</button>
-          <button data-y="cmp">25/26 对比</button>
+          <button data-y="cmp" id="osCmpBtn">对比</button>
         </div>
         <span class="yinfo" id="osYearInfo"></span>
       </div>
@@ -156,7 +156,7 @@
       <div class="legend">
         <span><i style="background:#0d9488"></i>海外当月产量（万吨）</span>
         <span><i class="ln" style="background:#c0392b"></i>当月同比（%）</span>
-        <span style="color:#9aa3af">对比模式：浅蓝=2025，青=2026</span>
+        <span id="osMonthlyCmpLegend" style="color:#9aa3af">对比模式</span>
       </div>
     </div>
   </div>
@@ -176,30 +176,28 @@
 
 <!-- ============ 02 区域拆解：减产来自哪里 ============ -->
 <section id="s-os-shock">
-  <h2><span class="num">02</span>区域拆解 · 2026 年海外减产来自哪里 <span class="tag pri">GCC 与非洲两列</span></h2>
-  <p class="lead">2026 年海外产量并不是普跌：减产高度集中在海湾（GCC）和非洲两个区域，其余区域反而多数在增产。</p>
+  <h2 id="osShockH2"><span class="num">02</span>区域拆解 <span class="tag pri">GCC 与非洲两列</span></h2>
+  <p class="lead" id="osShockLead">各区域同比增减由 SQL 同长度区间视图实时计算，窗口随最新数据月份自动滚动。</p>
 
   <div class="grid cols2">
     <div class="panel">
-      <h3 class="pt">GCC 与非洲月度走势 <span class="tag">实线 2026 / 虚线 2025</span></h3>
+      <h3 class="pt" id="osShockH3">GCC 与非洲月度走势 <span class="tag">实线 / 虚线</span></h3>
       <div class="psub">上下两区纵轴范围不同（已标注），不可跨区比柱高</div>
       <div class="chartwrap">
         <svg id="chartOsShock" viewBox="0 0 600 320" role="img" aria-label="2026 年 GCC 与非洲月度原铝产量走势"></svg>
       </div>
-      <div class="legend">
-        <span><i class="ln" style="background:#c0392b"></i>GCC 2026</span>
+      <div class="legend" id="osShockLegend">
+        <span><i class="ln" style="background:#c0392b"></i>GCC 当前年</span>
         <span><i class="ln" style="background:#93b4f5"></i>GCC 2025（虚线）</span>
         <span><i class="ln" style="background:#d97706"></i>非洲 2026</span>
         <span><i class="ln" style="background:#d9c59a"></i>非洲 2025（虚线）</span>
       </div>
-      <div class="subnote" style="margin-top:6px">
-        <b>①</b> 2026-03-15 莫桑比克 Mozal 停产维护（South32 公告）　<b>②</b> 2026-03-28 EGA Al Taweelah 紧急停产（EGA 公告）
-      </div>
+      <div class="subnote" id="shockMarkerNote" style="margin-top:6px"></div>
     </div>
 
     <div class="panel">
-      <h3 class="pt">1—11 月同比增减分解（万吨） <span class="tag">按 IAI 区域列</span></h3>
-      <div class="psub">2026 年 1—11 月累计 减 2025 年 1—11 月累计</div>
+      <h3 class="pt" id="osDeltaH3">同比增减分解（万吨） <span class="tag">按 IAI 区域列</span></h3>
+      <div class="psub" id="osDeltaSub"></div>
       <div class="chartwrap">
         <svg id="chartOsDelta" viewBox="0 0 600 300" role="img" aria-label="海外各区域 2026 年 1-11 月同比增减分解"></svg>
       </div>
@@ -217,7 +215,7 @@
   </div>
 
   <details class="fold">
-    <summary>各区域 2025 / 2026 年 1—11 月同期对照明细表</summary>
+    <summary id="osYtdSummary">各区域同期对照明细表</summary>
     <div class="tw"><table id="tblOsYtd"></table></div>
   </details>
 </section>
@@ -279,8 +277,8 @@
     china:        {dx:66,  dy:-4,  anchor:'start',  name:'中国'}
   };
   var GEO_PAL = ['#c6ece7','#9adfd8','#5ccabf','#26a99b','#0d7d73'];
-  var GEO_YEARS = ['2019','2020','2021','2022','2023','2024','2025','2026'];
-  var GEO_YEAR = '2025';
+  var GEO_YEARS = D.regionalAnnual.rows.map(function(r){ return String(r.year); });
+  var GEO_YEAR = (function(){ for(var i=D.annual.points.length-1;i>=0;i--){ if(D.annual.points[i].complete) return String(D.annual.points[i].year); } return GEO_YEARS[GEO_YEARS.length-2] || GEO_YEARS[0]; })();
   var GEO_PLAY_TIMER = null;
 
   function geoRow(){
@@ -518,12 +516,15 @@
   function drawOsAnnual(){
     var pts = D.annual.points, n = pts.length;
     var W=600, H=320, L=48, R=18, T1=28, H1=162, T2=248, H2=52;
-    var pw=W-L-R, step=pw/n, bw=Math.min(44, step*0.52), maxV=3500;
+    var maxP = Math.max.apply(null, pts.map(function(p){ return p.v||0; }).concat([1]));
+    var maxV = Math.ceil(maxP*1.15/500)*500, pw=W-L-R, step=pw/n, bw=Math.min(44, step*0.52);
     var yV=function(v){ return T1+H1-(v/maxV)*H1; };
-    var yY=function(v){ return T2+H2-((v+10)/(12+10))*H2; }; // yoy 区间 -10% ~ +12%
+    var yoyVals = pts.map(function(p){return p.yoy;}).filter(function(v){return typeof v==='number';});
+    var ayAx = niceAxis(yoyVals.concat([0]));
+    var yY=function(v){ return T2+H2-((v-ayAx.lo)/(ayAx.hi-ayAx.lo))*H2; };
     var cx=function(i){ return L+step*i+step/2; };
     var s='<text x="'+L+'" y="'+(T1-10)+'" font-size="11" font-weight="600" fill="#6b7684">海外产量（万吨）</text>';
-    [0,1000,2000,3000].forEach(function(v){
+    [0.2,0.4,0.6,0.8,1].map(function(f){return Math.round(maxV*f);}).concat([0]).forEach(function(v){
       s += '<line x1="'+L+'" y1="'+yV(v)+'" x2="'+(W-R)+'" y2="'+yV(v)+'" stroke="#eef0f3"/>'+
            '<text x="'+(L-6)+'" y="'+(yV(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+v+'</text>';
     });
@@ -540,12 +541,13 @@
     });
     s += '<line x1="'+L+'" y1="'+(T1+H1)+'" x2="'+(W-R)+'" y2="'+(T1+H1)+'" stroke="#d6dae0"/>';
     s += '<text x="'+L+'" y="'+(T2-8)+'" font-size="11" font-weight="600" fill="#6b7684">同比（%）</text>';
-    [-10,0,10].forEach(function(g){
+    ayAx.ticks.forEach(function(g){
       s += '<line x1="'+L+'" y1="'+yY(g)+'" x2="'+(W-R)+'" y2="'+yY(g)+'" stroke="'+(g===0?'#d6dae0':'#eef0f3')+'"/>'+
            '<text x="'+(L-6)+'" y="'+(yY(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'%</text>';
     });
-    s += '<path d="'+pts.map(function(p,i){return (i?'L':'M')+cx(i)+' '+yY(p.yoy);}).join(' ')+'" fill="none" stroke="#c0392b" stroke-width="2"/>';
+    s += '<path d="'+pts.filter(function(p){return typeof p.yoy==='number';}).map(function(p,i){return (i?'L':'M')+cx(i)+' '+yY(p.yoy);}).join(' ')+'" fill="none" stroke="#c0392b" stroke-width="2"/>';
     pts.forEach(function(p,i){
+      if(typeof p.yoy!=='number') return;
       s += '<circle cx="'+cx(i)+'" cy="'+yY(p.yoy)+'" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>';
       s += '<text x="'+cx(i)+'" y="'+(yY(p.yoy)+(i===n-1?15:-8))+'" text-anchor="middle" font-size="10" font-weight="600" fill="#c0392b">'+(p.yoy>0?'+':'')+p.yoy+'%</text>';
     });
@@ -554,14 +556,16 @@
   }
 
   /* ---------------- 01 右：月度海外产量（600x330） ---------------- */
-  var OS_YEAR = '2026';
+  var OS_YEAR = String(D.meta.phase2 ? D.meta.phase2.year : GEO_YEARS[GEO_YEARS.length-1]);
+  var OS_YCUR = String(D.meta.phase2 ? D.meta.phase2.year : GEO_YEARS[GEO_YEARS.length-1]);
+  var OS_YPREV = String(D.meta.phase2 ? D.meta.phase2.prevYear : Number(OS_YCUR)-1);
   function drawOsMonthly(){
-    var M = D.monthly.years, y25 = M['2025'], y26 = M['2026'];
+    var M = D.monthly.years, y25 = M[OS_YPREV] || M[OS_YCUR], y26 = M[OS_YCUR];
     var W=600, H=330, L=44, R=16, T1=28, H1=144, T2=236, H2=62;
     var pw=W-L-R, step=pw/12, cx=function(i){ return L+step*i+step/2; };
-    var cur = M[OS_YEAR==='cmp'?'2026':OS_YEAR], cmp = OS_YEAR==='cmp';
+    var cur = M[OS_YEAR==='cmp'?OS_YCUR:OS_YEAR], cmp = OS_YEAR==='cmp';
     var allV = [];
-    M[cmp?'2026':OS_YEAR].rows.forEach(function(r){ allV.push(r.v); });
+    cur.rows.forEach(function(r){ allV.push(r.v); });
     if(cmp){ y25.rows.forEach(function(r){ allV.push(r.v); }); }
     var minV = Math.floor((Math.min.apply(null, allV)-6)/10)*10, maxV = Math.ceil((Math.max.apply(null, allV)+6)/10)*10;
     var yV=function(v){ return T1+H1-(v-minV)/(maxV-minV)*H1; };
@@ -576,7 +580,7 @@
     for(var i=0;i<12;i++){
       var m=i+1;
       if(cmp){
-        [['2025',y25,'#8fd8d1'],['2026',y26,'#0d9488']].forEach(function(t,ti){
+        [[OS_YPREV,y25,'#8fd8d1'],[OS_YCUR,y26,'#0d9488']].forEach(function(t,ti){
           var row=t[1].rows.filter(function(r){return r.m===m;})[0];
           if(row){
             var x=cx(i)+(ti===0?-bw-1:1), y=yV(row.v), h=T1+H1-y;
@@ -604,12 +608,12 @@
       s += '<line x1="'+L+'" y1="'+yY(g)+'" x2="'+(W-R)+'" y2="'+yY(g)+'" stroke="'+(g===0?'#d6dae0':'#eef0f3')+'"/>'+
            '<text x="'+(L-6)+'" y="'+(yY(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'%</text>';
     });
-    var series = cmp ? [['2025',y25,'#93b4f5'],['2026',y26,'#c0392b']] : [['',cur,'#c0392b']];
+    var series = cmp ? [[OS_YPREV,y25,'#93b4f5'],[OS_YCUR,y26,'#c0392b']] : [['',cur,'#c0392b']];
     series.forEach(function(t){
       var ps=[];
       t[1].rows.forEach(function(r){ if(r.yoy!=null) ps.push({i:r.m-1,v:r.yoy}); });
       if(ps.length>1){
-        s += '<path d="'+ps.map(function(p,k){return (k?'L':'M')+cx(p.i)+' '+yY(p.v);}).join(' ')+'" fill="none" stroke="'+t[2]+'" stroke-width="2"'+(t[0]==='2025'?' stroke-dasharray="4 3"':'')+'/>';
+        s += '<path d="'+ps.map(function(p,k){return (k?'L':'M')+cx(p.i)+' '+yY(p.v);}).join(' ')+'" fill="none" stroke="'+t[2]+'" stroke-width="2"'+(t[0]===OS_YPREV && cmp?' stroke-dasharray="4 3"':'')+'/>';
       }
       if(!cmp){
         ps.forEach(function(p){
@@ -622,7 +626,7 @@
     $('chartOsMonthly').innerHTML = s;
 
     $('osYearInfo').innerHTML = cmp
-      ? '<b>25/26 对比</b>　25年 '+y25.total+'（+'+y25.totalYoy+'%） · 26年1—11月 '+y26.total+'（'+y26.totalYoy+'%）'
+      ? '<b>'+OS_YPREV.slice(2)+'/'+OS_YCUR.slice(2)+' 对比</b>　'+y25.upto+'月累计 '+y25.total+'（'+(y25.totalYoy>0?'+':'')+y25.totalYoy+'%） · '+y26.upto+'月累计 '+y26.total+'（'+(y26.totalYoy>0?'+':'')+y26.totalYoy+'%）'
       : '<b>'+OS_YEAR+' 年</b>　'+(cur.complete?'全年 ':'1—'+cur.upto+' 月 ')+cur.total+' 万吨（'+(cur.totalYoy>0?'+':'')+cur.totalYoy+'%）';
 
     // 月度明细表同步切换
@@ -637,48 +641,62 @@
   }
 
   /* ---------------- 02 左：GCC 与非洲冲击曲线（600x320） ---------------- */
+  function niceAxis(vals){
+    vals = vals.filter(function(v){ return typeof v==='number'; });
+    if(!vals.length) return {lo:0, hi:10, ticks:[0,5,10]};
+    var mn=Math.min.apply(null, vals), mx=Math.max.apply(null, vals), span=(mx-mn)||Math.abs(mx)*0.1||1;
+    var raw=span/4, mag=Math.pow(10, Math.floor(Math.log(raw)/Math.LN10)), mult=raw/mag;
+    var step=(mult>=5?10:(mult>=2?5:(mult>=1?2:1)))*mag;
+    if(step<0.5) step=0.5;
+    var lo=Math.floor((mn-span*0.12)/step)*step, hi=Math.ceil((mx+span*0.12)/step)*step;
+    if(hi<=lo) hi=lo+step;
+    var ticks=[]; for(var t=lo;t<=hi+1e-9;t+=step){ ticks.push(Math.round(t*100)/100); }
+    return {lo:lo, hi:hi, ticks:ticks};
+  }
   function drawOsShock(){
-    var S = D.shock, n = S.months.length;
+    var S = D.shock;
     var W=600, H=320, L=44, R=18, pw=W-L-R, step=pw/12;
-    var cx=function(m){ return L+step*(m-0.5); }; // m 从 1 开始
+    var cx=function(m){ return L+step*(m-0.5); };
     var s='';
+    var gAll = []; S.gcc.forEach(function(d){ if(typeof d.y26==='number') gAll.push(d.y26); if(typeof d.y25==='number') gAll.push(d.y25); });
+    var aAll = []; S.africa.forEach(function(d){ if(typeof d.y26==='number') aAll.push(d.y26); if(typeof d.y25==='number') aAll.push(d.y25); });
+    var axG = niceAxis(gAll), axA = niceAxis(aAll);
 
-    // 上区：GCC (20—55 万吨)
-    var T1=28, H1=130, yG=function(v){ return T1+H1-(v-20)/(55-20)*H1; };
-    s += '<text x="'+L+'" y="'+(T1-8)+'" font-size="11" font-weight="600" fill="#c0392b">GCC 海湾六国月度产量（万吨，轴 20—55）</text>';
-    [20,30,40,50].forEach(function(g){
+    var T1=28, H1=130, yG=function(v){ return T1+H1-(v-axG.lo)/(axG.hi-axG.lo)*H1; };
+    s += '<text x="'+L+'" y="'+(T1-8)+'" font-size="11" font-weight="600" fill="#c0392b">GCC 海湾六国月度产量（万吨，轴 '+axG.lo+'—'+axG.hi+'）</text>';
+    axG.ticks.forEach(function(g){
       s += '<line x1="'+L+'" y1="'+yG(g)+'" x2="'+(W-R)+'" y2="'+yG(g)+'" stroke="#eef0f3"/>'+
            '<text x="'+(L-6)+'" y="'+(yG(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'</text>';
     });
-    // 2025 虚线
-    s += '<path d="'+S.gcc.map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yG(d.y25);}).join(' ')+'" fill="none" stroke="#93b4f5" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    s += '<path d="'+S.gcc.filter(function(d){return typeof d.y25==='number';}).map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yG(d.y25);}).join(' ')+'" fill="none" stroke="#93b4f5" stroke-width="1.6" stroke-dasharray="4 3"/>';
     s += '<path d="'+S.gcc.map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yG(d.y26);}).join(' ')+'" fill="none" stroke="#c0392b" stroke-width="2.3"/>';
+    var gMid = (axG.lo+axG.hi)/2;
     S.gcc.forEach(function(d,i){
       var x=cx(i+1), y=yG(d.y26);
       s += '<circle cx="'+x+'" cy="'+y+'" r="3" fill="#fff" stroke="#c0392b" stroke-width="1.8"/>'+
-           '<text x="'+x+'" y="'+(y+(d.y26<38?15:-8))+'" text-anchor="middle" font-size="10" font-weight="600" fill="#c0392b">'+d.y26+'</text>';
+           '<text x="'+x+'" y="'+(y+(d.y26<gMid?15:-8))+'" text-anchor="middle" font-size="10" font-weight="600" fill="#c0392b">'+d.y26+'</text>';
     });
 
-    // 下区：Africa (6—16 万吨)
-    var T2=212, H2=64, yA=function(v){ return T2+H2-(v-6)/(16-6)*H2; };
-    s += '<text x="'+L+'" y="'+(T2-8)+'" font-size="11" font-weight="600" fill="#d97706">非洲月度产量（万吨，轴 6—16）</text>';
-    [6,10,16].forEach(function(g){
+    var T2=212, H2=64, yA=function(v){ return T2+H2-(v-axA.lo)/(axA.hi-axA.lo)*H2; };
+    s += '<text x="'+L+'" y="'+(T2-8)+'" font-size="11" font-weight="600" fill="#d97706">非洲月度产量（万吨，轴 '+axA.lo+'—'+axA.hi+'）</text>';
+    axA.ticks.forEach(function(g){
       s += '<line x1="'+L+'" y1="'+yA(g)+'" x2="'+(W-R)+'" y2="'+yA(g)+'" stroke="#eef0f3"/>'+
            '<text x="'+(L-6)+'" y="'+(yA(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'</text>';
     });
-    s += '<path d="'+S.africa.map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yA(d.y25);}).join(' ')+'" fill="none" stroke="#d9c59a" stroke-width="1.6" stroke-dasharray="4 3"/>';
+    s += '<path d="'+S.africa.filter(function(d){return typeof d.y25==='number';}).map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yA(d.y25);}).join(' ')+'" fill="none" stroke="#d9c59a" stroke-width="1.6" stroke-dasharray="4 3"/>';
     s += '<path d="'+S.africa.map(function(d,i){return (i?'L':'M')+cx(i+1)+' '+yA(d.y26);}).join(' ')+'" fill="none" stroke="#d97706" stroke-width="2.2"/>';
+    var aMid = (axA.lo+axA.hi)/2;
     S.africa.forEach(function(d,i){
       var x=cx(i+1), y=yA(d.y26);
       s += '<circle cx="'+x+'" cy="'+y+'" r="2.8" fill="#fff" stroke="#d97706" stroke-width="1.8"/>'+
-           '<text x="'+x+'" y="'+(y+(i===0||i>=2?-7:12))+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">'+d.y26+'</text>';
+           '<text x="'+x+'" y="'+(y+(d.y26<aMid?12:-7))+'" text-anchor="middle" font-size="9.5" font-weight="600" fill="#b45309">'+d.y26+'</text>';
     });
 
-    // 事件竖线与编号（编号放在底部月份轴下方，避免遮挡数据标签）
-    var xE1 = cx(3), xE2 = cx(3)+step*0.42;
-    [ [xE1,'①'], [xE2,'②'] ].forEach(function(ev){
-      s += '<line x1="'+ev[0]+'" y1="28" x2="'+ev[0]+'" y2="'+(T2+H2)+'" stroke="#6b7684" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>';
-      s += '<text x="'+ev[0]+'" y="'+(T2+H2+32)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2530">'+ev[1]+'</text>';
+    var badges=['①','②','③','④'], mks=S.markers||[];
+    mks.forEach(function(ev, i){
+      var xm = Math.min(W-R-2, Math.max(L+2, cx(ev.m) + (i%2)*step*0.3));
+      s += '<line x1="'+xm+'" y1="28" x2="'+xm+'" y2="'+(T2+H2)+'" stroke="#6b7684" stroke-width="1" stroke-dasharray="3 3" opacity=".55"/>';
+      s += '<text x="'+xm+'" y="'+(T2+H2+32)+'" text-anchor="middle" font-size="12" font-weight="700" fill="#1d2530">'+badges[i]+'</text>';
     });
 
     for(var m=1;m<=12;m++){
@@ -695,13 +713,15 @@
     };
     var rows = D.regionsYtd.rows.slice().sort(function(a,b){ return a.delta - b.delta; });
     var deltas = rows.map(function(r){return r.delta;});
-    var xMin = Math.min.apply(null, deltas)*1.45, xMax = Math.max.apply(null, deltas)*1.75;
+    var xMin = Math.min(0, Math.min.apply(null, deltas)*1.45 - 5), xMax = Math.max(0, Math.max.apply(null, deltas)*1.75 + 5);
     var W=600, H=300, L=128, R=34, top=26, rowH=27, barH=17;
     var pw=W-L-R;
     var xV=function(v){ return L+(v-xMin)/(xMax-xMin)*pw; };
     var x0=xV(0);
     var s='<text x="'+L+'" y="15" font-size="11" font-weight="600" fill="#6b7684">单位：万吨（0 轴居中，红增绿减）</text>';
-    [-150,-100,-50,0,50].forEach(function(t){
+    var xSpan=xMax-xMin, xRaw=xSpan/6, xMag=Math.pow(10, Math.floor(Math.log(xRaw)/Math.LN10)), xStep=(xRaw/xMag>=5?5:(xRaw/xMag>=2?2:1))*xMag;
+    var xTicks=[]; for(var xt=Math.ceil(xMin/xStep)*xStep; xt<=xMax+1e-9; xt+=xStep){ xTicks.push(Math.round(xt)); }
+    xTicks.forEach(function(t){
       if(t<xMin||t>xMax) return;
       s += '<line x1="'+xV(t)+'" y1="20" x2="'+xV(t)+'" y2="'+(top+rows.length*rowH)+'" stroke="'+(t===0?'#9aa3af':'#eef0f3')+'" stroke-width="'+(t===0?1.4:1)+'"/>'+
            '<text x="'+xV(t)+'" y="'+(top+rows.length*rowH+16)+'" text-anchor="middle" font-size="10" fill="#9aa3af">'+t+'</text>';
@@ -728,18 +748,20 @@
 
   /* ---------------- 文本、表格与事件卡 ---------------- */
   function textsAndTables(){
-    var y25 = D.monthly.years['2025'], y26 = D.monthly.years['2026'];
-    var a25 = D.annual.points.filter(function(p){return p.year==='2025';})[0];
+    var yFullY = D.meta.phase2 ? D.meta.phase2.fullYear : D.warnValues.fullYear, yCurY = D.meta.phase2 ? D.meta.phase2.year : Number(OS_YCUR);
+    var y25 = D.monthly.years[String(yFullY)], y26 = D.monthly.years[String(yCurY)];
+    var a25 = D.annual.points.filter(function(p){return p.year===String(yFullY);})[0];
     var prevYtd = D.regionsYtd.ytd25Overseas;
     var compYoys = D.annual.points.filter(function(p){return p.complete && typeof p.yoy==='number';}).map(function(p){return p.yoy;});
     var yoyLo = Math.min.apply(null, compYoys), yoyHi = Math.max.apply(null, compYoys);
     var lastYtd = D.regionsYtd;
-    $('osTopSummary').innerHTML = '<b>整体结论</b>　2025 年海外原铝产量（IAI 月度加总，含未报告估计）为 <b>'+a25.v+' 万吨</b>（其中区域报告列加总 '+a25.vExcl+' 万吨 + IAI 未报告估计 '+a25.unrep+' 万吨），同比 '+a25.yoy+'%。'+
-      '2026 年 1—'+D.warnValues.uptoYtd+' 月为 <b>'+y26.total+' 万吨</b>，较上年同期（'+prevYtd+' 万吨）同比 <b>'+y26.totalYoy+'%</b> —— 过去完整年同比在 '+yoyLo+'%—'+yoyHi+'% 区间，2026 年转为明显收缩。';
+    var yoyDir = (y26.totalYoy>0?'净增':(y26.totalYoy<0?'净减':'持平'));
+    $('osTopSummary').innerHTML = '<b>整体数据</b>　'+yFullY+' 年海外原铝产量（IAI 月度加总，含未报告估计）为 <b>'+a25.v+' 万吨</b>（其中区域报告列加总 '+a25.vExcl+' 万吨 + IAI 未报告估计 '+a25.unrep+' 万吨），同比 '+a25.yoy+'%。'+
+      yCurY+' 年 1—'+D.warnValues.uptoYtd+' 月为 <b>'+y26.total+' 万吨</b>，较上年同期（'+prevYtd+' 万吨）同比 <b>'+(y26.totalYoy>0?'+':'')+y26.totalYoy+'%</b>（'+yoyDir+'）；完整年同比区间 '+yoyLo+'%—'+yoyHi+'%。';
 
     var wv = D.warnValues;
-    $('osWarnBox').innerHTML = '<b>口径陷阱：「槽数重启比例」≠「产量恢复比例」，更不能直接当 2027 年产量增量</b><br>'+
-      'EGA 公告说明：重启后单台电解槽通常需约一周稳定达产，部分热金属要回用于后续槽启动；Al Taweelah 氧化铝厂产能恢复也受供应链节奏约束。对照 IAI 实测：截至 2026-'+String(wv.uptoYtd).padStart(2,'0')+'，GCC 月度产量为 '+wv.gccLast+' 万吨，约为 2026-01（'+wv.gccJan+' 万吨）的 '+wv.gccRatioJan+'%，并未因「槽数重启 '+wv.egaPotsPct+'%」就回到满产。公司指引「2027Q1 完成全部槽重启并恢复事故前产量」属公司官方展望，非本库估算（数值来自库内月度与复产序列正式列）。';
+    $('osWarnBox').innerHTML = '<b>口径提示：「电解槽重启比例」≠「产量恢复比例」，也不等于下一自然年产量增量</b><br>'+
+      '电解槽重启后通常需稳定达产时间，部分热金属回用于后续槽启动。对照 IAI 实测：截至 '+wv.lastPeriod+'，GCC 月度产量为 '+wv.gccLast+' 万吨，为当年 1 月（'+wv.gccJan+' 万吨）的 '+wv.gccRatioJan+'%；同期公司披露槽数重启比例为 '+wv.egaPotsPct+'%（两指标分母与物理含义不同）。公司恢复目标属公司官方展望，非本库估算（数值来自库内月度与复产序列正式列）。';
 
     $('shockReading').innerHTML = D.shock.reading.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
 
@@ -755,11 +777,12 @@
       '<span class="k">获取方式</span>　'+esc(s.access)+'　·　<span class="k">单位</span>　'+esc(D.meta.unitRaw)+'<br>'+
       '<span class="k">本地原始存档</span>　<code>'+esc(s.localRaw)+'</code>　·　<span class="k">一键更新脚本</span>　<code>'+esc(s.script)+'</code>';
 
-    var th='<thead><tr><th style="text-align:left">区域列</th><th>2025 年 1—11 月</th><th>2026 年 1—11 月</th><th>增减量</th><th>增减幅</th></tr></thead><tbody>';
+    var th='<thead><tr><th style="text-align:left">区域列</th><th>'+D.regionsYtd.prevPeriodLabel+'</th><th>'+D.regionsYtd.curPeriodLabel+'</th><th>增减量</th><th>增减幅</th></tr></thead><tbody>';
     D.regionsYtd.rows.forEach(function(r){
       th += '<tr><td style="text-align:left">'+esc(r.name)+'</td><td>'+r.ytd25+'</td><td>'+r.ytd26+'</td><td class="'+(r.delta>0?'up':(r.delta<0?'down':''))+'">'+(r.delta>0?'+':'')+r.delta+'</td><td class="'+(r.pct>0?'up':(r.pct<0?'down':''))+'">'+(r.pct>0?'+':'')+r.pct+'%</td></tr>';
     });
-    th += '<tr style="font-weight:700;background:#f7f9fb"><td style="text-align:left">海外合计（校验闭合）</td><td>'+D.regionsYtd.ytd25Overseas+'</td><td>'+D.regionsYtd.ytd26Overseas+'</td><td class="down">'+D.regionsYtd.sumDelta+'</td><td class="down">'+y26.totalYoy+'%</td></tr>';
+    var sumCls = D.regionsYtd.sumDelta>0?'up':'down', yoyCls = y26.totalYoy>0?'up':'down';
+    th += '<tr style="font-weight:700;background:#f7f9fb"><td style="text-align:left">海外合计（校验闭合）</td><td>'+D.regionsYtd.ytd25Overseas+'</td><td>'+D.regionsYtd.ytd26Overseas+'</td><td class="'+sumCls+'">'+(D.regionsYtd.sumDelta>0?'+':'')+D.regionsYtd.sumDelta+'</td><td class="'+yoyCls+'">'+(y26.totalYoy>0?'+':'')+y26.totalYoy+'%</td></tr>';
     $('tblOsYtd').innerHTML = th+'</tbody>';
 
     // 复产卡片
@@ -785,7 +808,7 @@
       '<li><b>GCC 单列不重复</b>：'+esc(D.meta.gccRule)+'。</li>'+
       '<li><b>同比算法</b>：'+esc(D.meta.monthlyYoyNote)+'。</li></ul>';
 
-    $('osChinaBox').innerHTML = '<b>为什么海外绝不能拿「IAI 全球 − 统计局中国」来算</b><br>'+esc(D.meta.chinaDiffNote)+'<br><br>IAI 官方注明其中国估计参考：阿拉丁（ALD）、安泰科、中国有色金属工业协会（CNIA）、CRU 等。这也解释了此前有色协会讲话引「2025 年约 4,420 万吨」与统计局 '+esc(D.warnValues.nbs2025Text)+' 万吨（库内统计局月度库 12 月累计值）对不上的来源之一——<b>机构/协会估计口径与统计局月度快报口径不同</b>。';
+    $('osChinaBox').innerHTML = '<b>为什么海外不能拿「IAI 全球 − 统计局中国」来算</b><br>'+esc(D.meta.chinaDiffNote)+'<br><br>IAI 官方注明其中国估计参考：阿拉丁（ALD）、安泰科、中国有色金属工业协会（CNIA）、CRU 等。<b>机构/协会估计口径与统计局月度快报口径不同</b>，两套口径须并列标注来源，不能直接混算。';
 
     var ph='<thead><tr><th style="text-align:left">主题</th><th>状态</th><th style="text-align:left">缺口原因</th><th style="text-align:left">一手来源路线</th></tr></thead><tbody>';
     D.pendingTopics.forEach(function(p){
@@ -794,6 +817,51 @@
     $('tblPending').innerHTML = ph+'</tbody>';
   }
 
+  function dynamicStaticLabels(){
+    var lastPer = D.meta.phase2.lastPeriod, upto = D.warnValues.uptoYtd, yc = D.meta.phase2.year, yp = D.meta.phase2.prevYear, yf = D.meta.phase2.fullYear;
+    var yrs = Object.keys(D.monthly.years);
+    var yMin = yrs.length ? yrs[0] : String(yc-2), yMax = yrs.length ? yrs[yrs.length-1] : String(yc);
+    var geoLast = GEO_YEARS[GEO_YEARS.length-1] || String(yc);
+    var geoFirst = GEO_YEARS[0] || String(yf);
+    $('osHeaderSub').textContent = '海外模块 · IAI 官方月度产量（至 '+lastPer+'）与分地区年度产量 + 公司一手公告已落库';
+    $('osGeoHint').textContent = '拖动滑块或点击年份刻度，地图与排序图即时切换（'+geoLast+'* 为 1—'+upto+' 月累计）；点击「自动播放」连续演示 '+geoFirst+'—'+geoLast+' 产量变化。注意非完整年不可与完整年直接比，同比均按同长度区间计算。';
+    $('osGeoTableSummary').textContent = '分地区年度产量全表（'+geoFirst+'—'+geoLast+'*，含中国列与 IAI 全球合计）、口径说明与官方来源链接';
+    $('osAnnualH3').innerHTML = '海外年度产量（'+geoFirst+'—'+geoLast+'） <span class="tag os">IAI 月值加总</span>';
+    var lastP = D.annual.points.filter(function(p){return p.year===String(yc);})[0];
+    $('osAnnualLastLabel').textContent = (lastP && !lastP.complete) ? (yc+' 仅 1—'+upto+' 月') : (String(yc)+' 年度序列');
+    $('osMonthlyH3').innerHTML = '海外月度产量（'+yMin+'—'+yMax+'） <span class="tag os">月度官方原序列加总</span>';
+    var mYrs = Object.keys(D.monthly.years).sort().reverse();
+    var mBtns = '';
+    for(var mi=0; mi<mYrs.length; mi++){
+      mBtns += '<button type="button" data-y="'+mYrs[mi]+'"'+(mYrs[mi]===OS_YEAR?' class="on"':'')+'>'+mYrs[mi]+'</button>';
+    }
+    mBtns += '<button data-y="cmp"'+(OS_YEAR==='cmp'?' class="on"':'')+'>'+String(yp).slice(2)+'/'+String(yc).slice(2)+' 对比</button>';
+    $('osYearSeg').innerHTML = mBtns;
+    var csSvg = $('chartOsShock'), cdSvg = $('chartOsDelta');
+    var ar1 = yc+' 年 GCC 与非洲月度原铝产量走势', ar2 = '海外各区域 '+yc+' 年 1-'+upto+' 月同比增减分解';
+    if(csSvg){ csSvg.ariaLabel = ar1; if(csSvg.setAttribute) csSvg.setAttribute('aria-label', ar1); }
+    if(cdSvg){ cdSvg.ariaLabel = ar2; if(cdSvg.setAttribute) cdSvg.setAttribute('aria-label', ar2); }
+    $('osShockH2').innerHTML = '<span class="num">02</span>区域拆解 · '+yc+' 年海外各区域同比增减 <span class="tag pri">GCC 与非洲两列</span>';
+    $('osShockLead').textContent = '窗口随 IAI 最新月份自动滚动；各区域增减方向与幅度由 SQL 同长度区间计算，定性归因不焊死在页面标题中。';
+    $('osShockH3').innerHTML = 'GCC 与非洲月度走势 <span class="tag">实线 '+yc+' / 虚线 '+yp+'</span>';
+    $('osShockLegend').innerHTML = '<span><i class="ln" style="background:#c0392b"></i>GCC '+yc+'</span><span><i class="ln" style="background:#93b4f5"></i>GCC '+yp+'（虚线）</span><span><i class="ln" style="background:#d97706"></i>非洲 '+yc+'</span><span><i class="ln" style="background:#d9c59a"></i>非洲 '+yp+'（虚线）</span>';
+    var bgs=['①','②','③','④'];
+    $('shockMarkerNote').innerHTML = (D.shock.markers && D.shock.markers.length) ? D.shock.markers.map(function(m,i){return '<b>'+bgs[i]+'</b> '+m.date+' '+m.short;}).join('　') : '窗口内暂无标记事件';
+    $('osDeltaH3').innerHTML = '1—'+upto+' 月同比增减分解（万吨） <span class="tag">按 IAI 区域列</span>';
+    $('osDeltaSub').textContent = yc+' 年 1—'+upto+' 月累计 减 '+yp+' 年 1—'+upto+' 月累计';
+    $('osYtdSummary').textContent = '各区域 '+yp+' / '+yc+' 年 1—'+upto+' 月同期对照明细表';
+    var geoRangeInit = $('osGeoYearRange');
+    if(geoRangeInit){ geoRangeInit.max = String(GEO_YEARS.length-1); geoRangeInit.value = String(GEO_YEARS.indexOf(GEO_YEAR)); }
+    var geoBtns = '';
+    for(var gi=0; gi<GEO_YEARS.length; gi++){
+      var gy = D.annual.points.filter(function(p){return p.year===GEO_YEARS[gi];})[0];
+      var gtxt = GEO_YEARS[gi] + ((gy && !gy.complete) ? '*' : '');
+      geoBtns += '<button type="button" data-y="'+GEO_YEARS[gi]+'"'+(GEO_YEARS[gi]===GEO_YEAR?' class="on"':'')+'>'+gtxt+'</button>';
+    }
+    $('osGeoYearSeg').innerHTML = geoBtns;
+  }
+
+  dynamicStaticLabels();
   setGeoYear(GEO_YEAR);
   drawOsAnnual(); drawOsMonthly(); drawOsShock(); drawOsDelta(); textsAndTables();
 

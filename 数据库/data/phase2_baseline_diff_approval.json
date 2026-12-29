@@ -1,0 +1,271 @@
+{
+ "crossWalk": [
+  {
+   "old_additivity_group": "远期概念/意向扩产（未计入现有装机，无 FID）",
+   "new_tonnage_kind": "conditional_future",
+   "rows": 2,
+   "sum": 400.0,
+   "ids": [
+    1469,
+    1470
+   ]
+  },
+  {
+   "old_additivity_group": "条件性新建规划（未动工）",
+   "new_tonnage_kind": "conditional_future",
+   "rows": 1,
+   "sum": 75.0,
+   "ids": [
+    1496
+   ]
+  },
+  {
+   "old_additivity_group": "条件性规划",
+   "new_tonnage_kind": "conditional_future",
+   "rows": 2,
+   "sum": 63.6,
+   "ids": [
+    1377,
+    1378
+   ]
+  },
+  {
+   "old_additivity_group": "条件性新增产能规划",
+   "new_tonnage_kind": "conditional_future",
+   "rows": 1,
+   "sum": 6.7,
+   "ids": [
+    1427
+   ]
+  },
+  {
+   "old_additivity_group": "条件性规划扩建（未计入现有供给）",
+   "new_tonnage_kind": "conditional_future",
+   "rows": 1,
+   "sum": 5.4,
+   "ids": [
+    1529
+   ]
+  },
+  {
+   "old_additivity_group": "装机内新线爬坡（已含于现有产能）",
+   "new_tonnage_kind": "in_shell",
+   "rows": 3,
+   "sum": 141.5,
+   "ids": [
+    1472,
+    1473,
+    1474
+   ]
+  },
+  {
+   "old_additivity_group": "置换扩建与配套关停（Complexe Arvida 项目内）",
+   "new_tonnage_kind": "in_shell",
+   "rows": 2,
+   "sum": -1.0,
+   "ids": [
+    1497,
+    1498
+   ]
+  },
+  {
+   "old_additivity_group": "已动工/已公告扩建（未计入现有装机）",
+   "new_tonnage_kind": "ongoing_nominal",
+   "rows": 2,
+   "sum": 97.4,
+   "ids": [
+    1467,
+    1468
+   ]
+  },
+  {
+   "old_additivity_group": "进行中复产",
+   "new_tonnage_kind": "ongoing_nominal",
+   "rows": 1,
+   "sum": 7.5,
+   "ids": [
+    1376
+   ]
+  },
+  {
+   "old_additivity_group": "复产 / 新增产能（已签过渡电力协议）",
+   "new_tonnage_kind": "ongoing_nominal",
+   "rows": 1,
+   "sum": 3.0,
+   "ids": [
+    1593
+   ]
+  },
+  {
+   "old_additivity_group": "已兑现净增在产",
+   "new_tonnage_kind": "realized_delta",
+   "rows": 1,
+   "sum": 8.9,
+   "ids": [
+    1379
+   ]
+  },
+  {
+   "old_additivity_group": "已执行停产维护保养（退出当期供给）",
+   "new_tonnage_kind": "realized_delta",
+   "rows": 1,
+   "sum": -58.0,
+   "ids": [
+    1570
+   ]
+  },
+  {
+   "old_additivity_group": "3月减产冲击时点规模",
+   "new_tonnage_kind": "snapshot_shock",
+   "rows": 3,
+   "sum": -206.76,
+   "ids": [
+    1424,
+    1425,
+    1426
+   ]
+  },
+  {
+   "old_additivity_group": "存量停产闲置基数",
+   "new_tonnage_kind": "stock_base",
+   "rows": 1,
+   "sum": -18.5,
+   "ids": [
+    1380
+   ]
+  },
+  {
+   "old_additivity_group": "永久退出铝冶炼（铭牌移除）",
+   "new_tonnage_kind": "stock_base",
+   "rows": 1,
+   "sum": -25.2,
+   "ids": [
+    1500
+   ]
+  }
+ ],
+ "tk6Summary": [
+  {
+   "region_code": "africa",
+   "tonnage_kind": "realized_delta",
+   "row_count": 1,
+   "sum_value": -58.0,
+   "neg_sum": -58.0,
+   "pos_sum": null
+  },
+  {
+   "region_code": "asiaExCn",
+   "tonnage_kind": "conditional_future",
+   "row_count": 2,
+   "sum_value": 400.0,
+   "neg_sum": null,
+   "pos_sum": 400.0
+  },
+  {
+   "region_code": "asiaExCn",
+   "tonnage_kind": "in_shell",
+   "row_count": 3,
+   "sum_value": 141.5,
+   "neg_sum": null,
+   "pos_sum": 141.5
+  },
+  {
+   "region_code": "asiaExCn",
+   "tonnage_kind": "ongoing_nominal",
+   "row_count": 2,
+   "sum_value": 97.4,
+   "neg_sum": null,
+   "pos_sum": 97.4
+  },
+  {
+   "region_code": "europe",
+   "tonnage_kind": "conditional_future",
+   "row_count": 2,
+   "sum_value": 63.6,
+   "neg_sum": null,
+   "pos_sum": 63.6
+  },
+  {
+   "region_code": "europe",
+   "tonnage_kind": "ongoing_nominal",
+   "row_count": 1,
+   "sum_value": 7.5,
+   "neg_sum": null,
+   "pos_sum": 7.5
+  },
+  {
+   "region_code": "europe",
+   "tonnage_kind": "realized_delta",
+   "row_count": 1,
+   "sum_value": 8.9,
+   "neg_sum": null,
+   "pos_sum": 8.9
+  },
+  {
+   "region_code": "europe",
+   "tonnage_kind": "stock_base",
+   "row_count": 1,
+   "sum_value": -18.5,
+   "neg_sum": -18.5,
+   "pos_sum": null
+  },
+  {
+   "region_code": "gcc",
+   "tonnage_kind": "conditional_future",
+   "row_count": 1,
+   "sum_value": 6.7,
+   "neg_sum": null,
+   "pos_sum": 6.7
+  },
+  {
+   "region_code": "gcc",
+   "tonnage_kind": "snapshot_shock",
+   "row_count": 3,
+   "sum_value": -206.76,
+   "neg_sum": -206.76,
+   "pos_sum": null
+  },
+  {
+   "region_code": "northAmerica",
+   "tonnage_kind": "conditional_future",
+   "row_count": 1,
+   "sum_value": 75.0,
+   "neg_sum": null,
+   "pos_sum": 75.0
+  },
+  {
+   "region_code": "northAmerica",
+   "tonnage_kind": "in_shell",
+   "row_count": 2,
+   "sum_value": -1.0,
+   "neg_sum": -17.0,
+   "pos_sum": 16.0
+  },
+  {
+   "region_code": "northAmerica",
+   "tonnage_kind": "stock_base",
+   "row_count": 1,
+   "sum_value": -25.2,
+   "neg_sum": -25.2,
+   "pos_sum": null
+  },
+  {
+   "region_code": "oceania",
+   "tonnage_kind": "ongoing_nominal",
+   "row_count": 1,
+   "sum_value": 3.0,
+   "neg_sum": null,
+   "pos_sum": 3.0
+  },
+  {
+   "region_code": "southAmerica",
+   "tonnage_kind": "conditional_future",
+   "row_count": 1,
+   "sum_value": 5.4,
+   "neg_sum": null,
+   "pos_sum": 5.4
+  }
+ ],
+ "capImpactTotalValue": 499.54,
+ "capImpactCount": 52
+}

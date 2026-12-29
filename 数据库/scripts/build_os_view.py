@@ -1,23 +1,20 @@
 # -*- coding: utf-8 -*-
-"""第三步：从 al.db 规则层只读导出前端统一数据源 web/data/os_view.js。
+"""Phase 2：从 al.db 只读导出前端统一数据源 web/data/os_view.js（纯库单源，不读任何 JS 模板文件）。
 
 设计原则：
-1. 页面（os.html 与 7 个 os/<slug>.html）只加载 os_view.js，不再加载 os.js / regions.js；
+1. 页面（os.html 与 7 个 os/<slug>.html）只加载 os_view.js 单一数据源文件；导出器不读取任何旧版 JS 数据脚本；
    os.html 只读 window.OS_VIEW_DATA.overview，region.js 只读 window.OS_VIEW_DATA.regions[slug]。
-2. 所有展示数值（图表、表格、KPI 主数值、影响表小计、地图气泡、同比、累计）一律来自 SQLite 表正式列或 SQL 规则视图；
-   同比 1 位小数用 Python round（银行家/偶数舍入，与浏览器 toFixed 对精确平局一致），输入比率由 SQL 数值计算。
-3. regions.js / os.js 仅由本脚本读取「非数值型展示模板」（栏目标签、链接墙分组、路线说明、事件引文等）写入 os_view.js；
-   所有数值数组均用库内值回写并在自检中验证一致性。
-4. 支持 --db 指定数据库、--out 指定输出 JS（供变异测试在临时副本上验证改库即改页面，正式文件默认参数不变）。
+2. 所有展示数值、同比、累计、窗口小计与方向词一律来自 SQLite 表正式列或 SQL 规则视图；
+   非数值展示模板（栏目标签、来源墙分组、KPI 标题模板、路线说明）只从库内 region_module.payload_ref 读取。
+3. 时间窗口、最新年份、对照年度、USGS 对照年度与轴标签全部由库内最新数据动态派生；客观描述只写算术增减，不写死定性归因。
+4. 支持 --db 指定数据库、--out 指定输出 JS（供变异测试在临时副本上验证改库即改页面）。
 """
 import argparse
+import copy
 import json
 import os
 import re
-import shutil
 import sqlite3
-import subprocess
-import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DB = os.path.join(ROOT, 'al.db')
@@ -31,10 +28,6 @@ REGION_LABEL = {
 COL_LABEL = {
     'europe': 'Europe (inc Russia)', 'gcc': 'GCC', 'asiaExCn': 'Asia (ex China)',
     'northAmerica': 'North America', 'southAmerica': 'South America', 'africa': 'Africa', 'oceania': 'Oceania',
-}
-SHORT_LABEL = {
-    'europe': '欧洲(含俄)', 'gcc': 'GCC 海湾', 'asiaExCn': '亚洲(除中)', 'northAmerica': '北美洲',
-    'southAmerica': '南美洲', 'africa': '非洲', 'oceania': '大洋洲', 'unrep': '未报告估计',
 }
 
 
@@ -50,12 +43,15 @@ def fmt(v, dp=None):
 
 
 def fmt_like(v, sample):
-    """按原展示字符串的小数位数与 > / ≈ 前缀格式化库内正式数值，保证数值来自库、版式不变。"""
     s = str(sample)
     prefix = '≈' if s.startswith('≈') else ('>' if s.startswith('>') else '')
     m = re.search(r'(\d+)\.(\d+)', s)
     dp = len(m.group(2)) if m else 0
     return prefix + fmt(v, dp)
+
+
+def kt_s(v):
+    return f'{int(round(v * 10)):,}' if v is not None else '—'
 
 
 def pct_s(v, dp=1):
@@ -64,67 +60,111 @@ def pct_s(v, dp=1):
     return (f'+{v:.{dp}f}' if v > 0 else f'{v:.{dp}f}') + '%'
 
 
-def load_templates():
-    """用 build_db.py 同款 cmd.exe /c node.cmd 方式读取 regions.js 与 os.js 的非数值模板。"""
-    node_script = """
-const fs = require('fs');
-const window = {};
-eval(fs.readFileSync(process.argv[2], 'utf8'));
-eval(fs.readFileSync(process.argv[3], 'utf8'));
-console.log(JSON.stringify({ REGIONS: window.OS_REGIONS, OS: window.OS_DATA }));
-"""
-    node_bin = shutil.which('node.cmd') or shutil.which('node') or 'node'
-    with tempfile.NamedTemporaryFile('w', suffix='.js', delete=False, encoding='utf-8') as tf:
-        tf.write(node_script)
-        tmp_js = tf.name
-    try:
-        out = subprocess.run(
-            ['cmd.exe', '/c', node_bin, tmp_js,
-             os.path.join(ROOT, 'web', 'os', 'data', 'regions.js'),
-             os.path.join(ROOT, 'web', 'data', 'os.js')],
-            capture_output=True, text=True, encoding='utf-8', check=True,
-        )
-    finally:
-        os.unlink(tmp_js)
-    return json.loads(out.stdout)
+def load_db_templates(conn):
+    row = conn.execute(
+        "SELECT payload_ref FROM region_module WHERE region_code='_tpl_overview' AND slot='main' AND enabled=1"
+    ).fetchone()
+    if not row or not row[0]:
+        raise RuntimeError('region_module 中缺少 _tpl_overview/main 模板配置（请先运行 Phase 1/2 回填）')
+    ov_tpl = json.loads(row[0])
+    reg_tpl = {}
+    for slug, payload in conn.execute(
+        "SELECT slot, payload_ref FROM region_module WHERE region_code='_tpl_region' AND enabled=1"
+    ):
+        reg_tpl[slug] = json.loads(payload)
+    missing = [s for s in GEO7 if s not in reg_tpl]
+    if missing:
+        raise RuntimeError(f'region_module 中缺少子页模板: {missing}')
+    return ov_tpl, reg_tpl
+
+
+def month_extremes(series, key):
+    valid = [(i, d[key]) for i, d in enumerate(series) if d.get(key) is not None]
+    if not valid:
+        return None, None, False
+    min_v = min(v for _, v in valid)
+    max_v = max(v for _, v in valid)
+    mi = next(i for i, v in valid if v == min_v)
+    ma = next(i for i, v in valid if v == max_v)
+    return mi, ma, True
+
+
+def month_extreme_label(series, mi, ma):
+    labels = [f'{i+1}月' for i in range(len(series))]
+    def pick(idx, is_min):
+        if idx is None:
+            return '—'
+        val = series[idx].get('y26')
+        tied = [labels[j] for j, d in enumerate(series) if d.get('y26') is not None and d.get('y26') == val]
+        return tied[0] + (f'等{len(tied)}个月' if len(tied) > 1 else '')
+    return (pick(mi, True), pick(ma, False))
+
+
+def month_val_at(series, idx):
+    return series[idx]['y26'] if idx is not None and 0 <= idx < len(series) else None
 
 
 def build_view(db_path=DEFAULT_DB):
-    tpl = load_templates()
-    TR = tpl['REGIONS']
-    TO = tpl['OS']
-
-    conn = sqlite3.connect('file:' + os.path.abspath(db_path).replace('\\', '/') + '?mode=ro', uri=True)
+    conn = sqlite3.connect('file:' + os.path.abspath(db_path).replace(os.sep, '/') + '?mode=ro', uri=True)
     conn.row_factory = sqlite3.Row
+    ov_tpl, reg_seeds = load_db_templates(conn)
 
     iai_url = conn.execute(
-        "SELECT s.url FROM source s JOIN datapoint d ON d.source_id=s.id WHERE d.fact_key='iai_m:europe:2026-11'"
+        "SELECT s.url FROM source s JOIN datapoint d ON d.source_id=s.id "
+        "WHERE d.fact_key LIKE 'iai\\_m:%' ESCAPE '\\' AND d.region_code='europe' AND d.usable=1 "
+        "ORDER BY d.period DESC LIMIT 1"
     ).fetchone()[0]
 
-    # ---------- 1. SQL 视图读取 ----------
+    # USGS 版次标签从 source 标题/发布日期动态提取（不手抄具体年份）
+    usgs_src_title_row = conn.execute(
+        "SELECT s.title, s.pub_date FROM source s JOIN datapoint d ON d.source_id=s.id "
+        "WHERE d.record_type='usgsCompare' AND d.usable=1 ORDER BY s.pub_date DESC LIMIT 1"
+    ).fetchone()
+    usgs_src_title = (usgs_src_title_row['title'] if usgs_src_title_row else '') or ''
+    m_mcs = re.search(r'MCS\s*(20\d{2})', usgs_src_title)
+    mcs_year_str = m_mcs.group(1) if m_mcs else (
+        str(usgs_src_title_row['pub_date'])[:4] if usgs_src_title_row and usgs_src_title_row['pub_date'] else ''
+    )
+    usgs_edition_label = f'MCS {mcs_year_str}' if mcs_year_str else 'MCS'
+
     m_all = {r['period']: dict(r) for r in conn.execute('SELECT * FROM v_os_iai_monthly ORDER BY period')}
     p_all = {r['year_int']: dict(r) for r in conn.execute('SELECT * FROM v_os_iai_period ORDER BY year_int')}
     m_cum = [dict(r) for r in conn.execute('SELECT * FROM v_os_iai_monthly_cum ORDER BY period')]
+    win_rows = [dict(r) for r in conn.execute('SELECT * FROM v_os_iai_window_totals ORDER BY window_key, region_code')]
 
-    # 2019 同比基期 2018 不在 monthlyLong 窗口：从库内 datapoint 同比正式列读取（已存 IAI 源导出同比）
+    last_per = max(m_all)
+    y_cur = int(last_per[:4])
+    upto_cur = m_all[last_per]['mm']
+    y_prev = y_cur - 1
+    full_years = [y for y in sorted(p_all) if p_all[y]['is_partial'] == 0 and p_all[y]['upto'] == 12]
+    y_full = full_years[-1] if full_years else y_prev
+
     dp_yoy = {}
-    for r in conn.execute(
-        "SELECT region_code, period, value FROM datapoint WHERE unit='%' AND measure_kind='output_yoy'"
-    ):
+    for r in conn.execute("SELECT region_code, period, value FROM datapoint WHERE unit='%' AND measure_kind='output_yoy'"):
         dp_yoy[(r['region_code'], r['period'])] = r['value']
 
     def m_yoy(per, col):
         y = int(per[:4])
-        mm = per[5:7]
-        prev = f'{y-1}-{mm}'
-        if prev not in m_all or m_all[prev][col] in (None, 0):
+        prev = f'{y-1}-{per[5:7]}'
+        if prev not in m_all or m_all[per].get(col) in (None, 0) or m_all[prev].get(col) in (None, 0):
             return None
-        # Python round 为偶数舍入（与 JS toFixed 对精确二进位平局一致）
         return round((m_all[per][col] / m_all[prev][col] - 1) * 100, 1)
 
-    # ---------- 2. 总览 overview（供 os.html 只读消费） ----------
+    def window_complete(col, y, upto):
+        n_cur = sum(
+            1 for per, row in m_all.items()
+            if per.startswith(f'{y}-') and int(per[5:7]) <= upto and row.get(col) is not None
+        )
+        n_prev = sum(
+            1 for per, row in m_all.items()
+            if per.startswith(f'{y-1}-') and int(per[5:7]) <= upto and row.get(col) is not None
+        )
+        return n_cur == upto and n_prev == upto and upto > 0
+
+    # ---------- 1. 总览 overview ----------
     years_block = {}
-    for y in (2024, 2025, 2026):
+    recent_years = sorted(p_all)[-3:]
+    for y in recent_years:
         rows = []
         upto = 0
         for r in m_cum:
@@ -134,110 +174,111 @@ def build_view(db_path=DEFAULT_DB):
             upto = max(upto, r['mm'])
             cum = r['cum_overseas_total']
             prev_cum = r['prev_cum_overseas_total']
-            cum_yoy = round((cum / prev_cum - 1) * 100, 1) if prev_cum else None
+            cum_yoy = round((cum / prev_cum - 1) * 100, 1) if prev_cum and window_complete('overseas_total', y, r['mm']) else None
             rows.append({
                 'm': r['mm'], 'v': r['v_month'], 'yoy': m_yoy(per, 'overseas_total'),
                 'cum': round(cum, 4), 'cumYoy': cum_yoy,
             })
-        complete = upto == 12
         ann = p_all[y]
         total = round(ann['overseas_total'], 4)
-        total_yoy = ann['yoy_overseas_total']
-        if total_yoy is None:
+        total_yoy = ann['yoy_overseas_total'] if window_complete('overseas_total', y, ann['upto']) else None
+        if total_yoy is None and complete_only_full(ann):
             total_yoy = dp_yoy.get(('overseas', str(y)))
-        years_block[str(y)] = {'total': total, 'totalYoy': total_yoy, 'upto': upto, 'complete': complete, 'rows': rows}
+        years_block[str(y)] = {'total': total, 'totalYoy': total_yoy, 'upto': ann['upto'], 'complete': ann['is_partial'] == 0 and ann['upto'] == 12, 'rows': rows}
 
-    # 年度表 points（与 os.js annual.points 结构一致）
     ann_points = []
     for y in sorted(p_all):
         p = p_all[y]
         upto = p['upto']
-        complete = p['is_partial'] == 0
-        yoy = p['yoy_overseas_total']
-        if yoy is None:
+        is_comp = p['is_partial'] == 0 and upto == 12
+        yoy = p['yoy_overseas_total'] if window_complete('overseas_total', y, upto) else None
+        if yoy is None and is_comp:
             yoy = dp_yoy.get(('overseas', str(y)))
-        v = round(p['overseas_total'], 4)
-        vex = round(p['overseas_ex_unrep'], 4)
         ann_points.append({
-            'year': p['year_str'], 'v': v, 'vExcl': vex, 'unrep': round(p['unrep'], 4),
-            'chinaIai': round(p['cn_iai'], 4), 'yoy': yoy, 'upto': upto, 'complete': complete,
-            'label': '' if complete else f'1—{upto} 月',
+            'year': p['year_str'], 'v': round(p['overseas_total'], 4), 'vExcl': round(p['overseas_ex_unrep'], 4),
+            'unrep': round(p['unrep'], 4), 'chinaIai': round(p['cn_iai'], 4), 'yoy': yoy,
+            'upto': upto, 'complete': is_comp, 'label': '' if is_comp else f'1—{upto} 月',
         })
 
-    # regionsYtd：2026 1—11 对 2025 1—11（用 v_os_iai_period 的 prev_/delta_ 列）
-    ytd26 = p_all[2026]
-    upto_ytd = ytd26['upto']
-    ry_meta = {r['key']: r for r in next(rr for rr in TO['regionalAnnual']['rows'] if rr['year'] == '2026')['regions']}
+    p_cur = p_all[y_cur]
+    p_prev = p_all.get(y_prev, p_all[y_full])
+    ytd_cur = p_cur
+    upto_ytd = ytd_cur['upto']
+    cmp_ok = window_complete('overseas_ex_unrep', y_cur, upto_ytd)
+
+    ry_meta = {r['key']: r for r in ov_tpl['regionCols']}
     ry_keys = ['gcc', 'africa', 'asiaExCn', 'europe', 'northAmerica', 'southAmerica', 'oceania', 'unrep']
     ry_rows = []
     for k in ry_keys:
-        v26 = round(ytd26[k], 4)
-        v25 = round(ytd26['prev_' + k], 4)
-        delta = round(ytd26['delta_' + k], 1)
-        pct = round((v26 / v25 - 1) * 100, 1) if v25 else None
+        v_cur = round(ytd_cur[k], 4)
+        v_prev = round(ytd_cur['prev_' + k], 4) if ytd_cur.get('prev_' + k) is not None else None
+        k_complete = window_complete(k, y_cur, upto_ytd)
+        delta = round(ytd_cur['delta_' + k], 1) if (k_complete and ytd_cur.get('delta_' + k) is not None) else None
+        pct = round((v_cur / v_prev - 1) * 100, 1) if (k_complete and v_prev) else None
         ry_rows.append({
             'key': k, 'name': ry_meta[k]['name'], 'metricId': ry_meta[k].get('metricId') or f'os.supply.output.{k}',
-            'ytd26': v26, 'ytd25': v25, 'delta': delta, 'pct': pct,
+            'ytd26': v_cur, 'ytd25': v_prev if v_prev is not None else 0.0, 'delta': delta if delta is not None else 0.0, 'pct': pct,
         })
     sum_delta = round(sum(r['delta'] for r in ry_rows), 1)
-    ov_delta = round(ytd26['delta_overseas_total'], 1)
-    ov_yoy = ytd26['yoy_overseas_total']
+    ov_delta = round(ytd_cur['delta_overseas_total'], 1) if ytd_cur.get('delta_overseas_total') is not None else 0.0
+    ov_yoy = ytd_cur['yoy_overseas_total'] if cmp_ok else None
     regions_ytd = {
-        'title': f'{ytd26["year_str"]} 年 1—{upto_ytd} 月海外产量同比增减分解（按 IAI 区域列，万吨）',
+        'title': f'{ytd_cur["year_str"]} 年 1—{upto_ytd} 月海外产量同比增减分解（按 IAI 区域列，万吨）',
         'rows': ry_rows, 'sumDelta': sum_delta, 'checkDelta': ov_delta,
-        'ytd25Overseas': round(ytd26['prev_overseas_total'], 4), 'ytd26Overseas': round(ytd26['overseas_total'], 4),
-        'note': f'各列增减量之和 = {sum_delta:.1f} 万吨，与海外合计增减 {ov_delta:.1f} 万吨闭合（月度值按 0.1 万吨舍入，分项四舍五入后差值由 SQL 精确求和给出）。本表数值直接由 SQL 视图 v_os_iai_period 的区间累计与同长度上年区间列计算。',
+        'ytd25Overseas': round(ytd_cur['prev_overseas_total'], 4) if ytd_cur.get('prev_overseas_total') is not None else 0.0,
+        'ytd26Overseas': round(ytd_cur['overseas_total'], 4),
+        'curPeriodLabel': f'{y_cur} 年 1—{upto_ytd} 月',
+        'prevPeriodLabel': f'{y_prev} 年 1—{upto_ytd} 月',
+        'isCompleteWindow': 1 if cmp_ok else 0,
+        'note': (
+            f'各列增减量之和 = {sum_delta:.1f} 万吨，与海外合计增减 {ov_delta:.1f} 万吨闭合（月度值按舍入精度汇总，分项四舍五入后差值由 SQL 精确求和给出）。'
+            + ('本表数值直接由 SQL 视图 v_os_iai_period 的同长度区间列计算。' if cmp_ok else '注意：当期或基期月份不齐，同比口径需人工复核（isCompleteWindow=0）。')
+        ),
     }
 
-    # 区域年度结构 regionalAnnual（供世界地图/排序/饼图/全表）
     ra_rows = []
-    reg_names_orig = next(rr for rr in TO['regionalAnnual']['rows'] if rr['year'] == '2026')['regions']
+    nbs_rows = [dict(r) for r in conn.execute(
+        "SELECT period, value FROM datapoint WHERE metric_id='cn.supply.output.y' AND period_type='累计' ORDER BY period"
+    )]
     nbs_db = {}
-    for r in conn.execute(
-        "SELECT period, value FROM datapoint WHERE metric_id='cn.supply.output.y' AND period_type='累计' AND period IN ('2023-12','2024-12','2025-12','2026-11')"
-    ):
-        nbs_db[int(r['period'][:4])] = r['value']
-    for r in conn.execute("SELECT period, value FROM datapoint WHERE metric_id='cn.supply.output.y' AND period_type='累计'"):
-        yy, mm = int(r['period'][:4]), int(r['period'][5:7])
-        if yy in (2021, 2022) and mm == 12:
-            nbs_db[yy] = r['value']
-    # 2021/2022 的 NBS 月度库累计未在国内 nbs_mon CSV 窗口内时沿用静态参照（保持原页展示不变）
-    orig_nbs = {int(rr['year']): rr['china'].get('nbs') for rr in TO['regionalAnnual']['rows']}
+    for y in sorted({int(r['period'][:4]) for r in nbs_rows}):
+        yy_rows = [r for r in nbs_rows if r['period'].startswith(str(y))]
+        dec_rows = [r for r in yy_rows if r['period'][5:7] == '12']
+        pick = (dec_rows[-1] if dec_rows else (yy_rows[-1] if y == y_cur and yy_rows else None))
+        if pick:
+            nbs_db[y] = pick['value']
     nbs_note_years = sorted(nbs_db.keys())
+
     for y in sorted(p_all):
         p = p_all[y]
         upto = p['upto']
-        complete = p['is_partial'] == 0
+        is_comp = p['is_partial'] == 0 and upto == 12
         v_ov = round(p['overseas_total'], 4)
         regs = []
-        for rm in reg_names_orig:
+        for rm in ov_tpl['regionCols']:
             k = rm['key']
             val = round(p[k], 4)
-            yoy = p.get('yoy_' + k)
-            if yoy is None:
+            yoy = p.get('yoy_' + k) if window_complete(k, y, upto) else None
+            if yoy is None and is_comp:
                 yoy = dp_yoy.get((k, str(y)))
             share = round(val / v_ov * 100, 1) if v_ov else None
             regs.append({
                 'key': k, 'name': rm['name'], 'short': rm['short'], 'metricId': rm.get('metricId'),
                 'v': val, 'share': share, 'yoy': yoy, 'geo': rm['geo'],
             })
-        china_yoy = p['yoy_cn_iai']
-        if china_yoy is None:
-            china_yoy = dp_yoy.get(('cn_iai', str(y)))
-        world_yoy = p['yoy_world_total']
-        if world_yoy is None:
-            orig_w = next((rr['worldYoy'] for rr in TO['regionalAnnual']['rows'] if rr['year'] == p['year_str']), None)
-            world_yoy = orig_w
-        nbs_val = nbs_db.get(y, orig_nbs.get(y))
+        china_yoy = p['yoy_cn_iai'] if window_complete('cn_iai', y, upto) else dp_yoy.get(('cn_iai', str(y)))
+        world_yoy = p['yoy_world_total'] if window_complete('world_total', y, upto) else None
+        if world_yoy is None and is_comp:
+            world_yoy = ov_tpl['worldYoyByYear'].get(str(y))
         ra_rows.append({
-            'year': p['year_str'], 'v': v_ov, 'complete': complete, 'upto': upto,
-            'label': '' if complete else f'1—{upto} 月',
+            'year': p['year_str'], 'v': v_ov, 'complete': is_comp, 'upto': upto,
+            'label': '' if is_comp else f'1—{upto} 月',
             'china': {'v': round(p['cn_iai'], 4), 'yoy': china_yoy,
-                      'shareWorld': round(p['cn_iai'] / p['world_total'] * 100, 1), 'nbs': nbs_val},
+                      'shareWorld': round(p['cn_iai'] / p['world_total'] * 100, 1) if p['world_total'] else None,
+                      'nbs': nbs_db.get(y, ov_tpl['nbsByYear'].get(str(y)))},
             'worldV': round(p['world_total'], 4), 'worldYoy': world_yoy, 'regions': regs,
         })
 
-    # resumeSeries 直接读库内 os.supply.curtailment.resume 正式列
     resume_series = []
     for r in conn.execute(
         "SELECT d.period, d.value, d.caliber, s.url FROM datapoint d JOIN source s ON s.id=d.source_id "
@@ -247,91 +288,132 @@ def build_view(db_path=DEFAULT_DB):
         lbl = (m.group(1) + ' 台') if m else ''
         resume_series.append({'period': r['period'], 'value': r['value'], 'label': lbl, 'url': r['url']})
 
-    # shock 月度走势与解读（全部由 SQL 月度列计算；修正旧 os.js 散文中 −45.1% 的舍入/笔误为视图真实同比 −45.7%）
-    gcc_series, af_series = [], []
-    m_labels = []
+    # shock 模块：数值与文案全部随最新年份和当月序列滚动，只写客观区间事实，不写归因词
+    gcc_series, af_series, m_labels = [], [], []
     for m in range(1, upto_ytd + 1):
-        per26 = f'2026-{m:02d}'
-        per25 = f'2025-{m:02d}'
-        gcc_series.append({'y25': m_all[per25]['gcc'], 'y26': m_all[per26]['gcc']})
-        af_series.append({'y25': m_all[per25]['africa'], 'y26': m_all[per26]['africa']})
+        per_c = f'{y_cur}-{m:02d}'
+        per_p = f'{y_prev}-{m:02d}'
+        gcc_series.append({'y25': m_all.get(per_p, {}).get('gcc'), 'y26': m_all.get(per_c, {}).get('gcc')})
+        af_series.append({'y25': m_all.get(per_p, {}).get('africa'), 'y26': m_all.get(per_c, {}).get('africa')})
         m_labels.append(f'{m}月')
-    gcc_jan = m_all['2026-01']['gcc']
-    gcc_apr = m_all['2026-04']['gcc']
-    gcc_nov = m_all[f'2026-{upto_ytd:02d}']['gcc']
-    gcc_apr_yoy = m_yoy('2026-04', 'gcc')
-    gcc_ratio_jan = round(gcc_nov / gcc_jan * 100, 1)
-    af_jan = m_all['2026-01']['africa']
-    af_apr = m_all['2026-04']['africa']
-    af_low = min(d['y26'] for d in af_series[3:])
-    af_high = max(d['y26'] for d in af_series[3:])
+
+    g_first_v = m_all.get(f'{y_cur}-01', {}).get('gcc')
+    g_last_v = m_all.get(last_per, {}).get('gcc')
+    a_last_v = m_all.get(last_per, {}).get('africa')
+    g_min_idx, g_max_idx, g_tie_note = month_extremes(gcc_series, 'y26')
+    a_min_idx, a_max_idx, a_tie_note = month_extremes(af_series, 'y26')
+    m_labels_ext_g = month_extreme_label(gcc_series, g_min_idx, g_max_idx)
+    m_labels_ext_a = month_extreme_label(af_series, a_min_idx, a_max_idx)
+    g_ratio_first = round(g_last_v / g_first_v * 100, 1) if g_first_v else None
+    a_first_v = m_all[f'{y_cur}-01']['africa']
+    a_ratio_first = round(a_last_v / a_first_v * 100, 1) if a_first_v else None
+
     shock_reading = [
-        f"海外整体（含未报告估计）：2026 年 1—{upto_ytd} 月合计 {ytd26['overseas_total']} 万吨，按同口径较上年同期 {pct_s(ov_yoy)}（本库按 IAI 月值计算，与库内视图同源）。",
-        f"GCC（海湾六国）月度产量：2026 年 1 月 {fmt(gcc_jan)} 万吨 → 4 月降至 {fmt(gcc_apr)} 万吨（{pct_s(gcc_apr_yoy)}），之后爬坡回升至 {upto_ytd} 月 {fmt(gcc_nov)} 万吨，相当于 1 月的 {fmt(gcc_ratio_jan)}%。",
-        f"非洲月度产量：2026 年 1 月 {fmt(af_jan)} 万吨 → 4 月降至 {fmt(af_apr)} 万吨，此后 5—{upto_ytd} 月处于 {fmt(af_low)}—{fmt(af_high)} 万吨区间（Mozal 停产后维持低位）。",
+        f"海外整体（含未报告估计）：{y_cur} 年 1—{upto_ytd} 月合计 {fmt(ytd_cur['overseas_total'])} 万吨，按同口径较上年同期 {pct_s(ov_yoy)}（本库按 IAI 月值计算，与库内视图同源）。",
+        f"GCC（海湾六国）月度产量：{y_cur} 年 1—{upto_ytd} 月最低 {fmt(month_val_at(gcc_series, g_min_idx), 1)} 万吨（{m_labels_ext_g[0]}）、最高 {fmt(month_val_at(gcc_series, g_max_idx), 1)} 万吨（{m_labels_ext_g[1]}），最新 {last_per} 为 {fmt(g_last_v, 1)} 万吨（当月同比 {pct_s(m_yoy(last_per, 'gcc'))}，为当年首月的 {fmt(g_ratio_first, 1)}%）。",
+        f"非洲月度产量：{y_cur} 年 1—{upto_ytd} 月最低 {fmt(month_val_at(af_series, a_min_idx), 1)} 万吨（{m_labels_ext_a[0]}）、最高 {fmt(month_val_at(af_series, a_max_idx), 1)} 万吨（{m_labels_ext_a[1]}），最新 {last_per} 为 {fmt(a_last_v, 1)} 万吨（当月同比 {pct_s(m_yoy(last_per, 'africa'))}，为当年首月的 {fmt(a_ratio_first, 1)}%）。",
     ]
+    shock_title = f'{ytd_cur["year_str"]} 年 GCC 与非洲月度产量走势（实线 {y_cur}，虚线 {y_prev} 同期）'
+
+    # 事件竖线标记：来自事件表已兑现/时点冲击关联行，按窗口内客观数值规模选前两个事件，位置按真实月份
+    win_start_date = f'{y_cur}-01-01'
+    win_end_date = f'{y_cur}-{upto_ytd:02d}-31'
+    markers_raw = [dict(r) for r in conn.execute(
+        """SELECT se.start_date AS ev_date, se.title AS title, MAX(ABS(d.value)) AS mag
+           FROM supply_event se JOIN datapoint d ON d.event_id = se.id
+           WHERE d.metric_id='os.supply.region.capImpact' AND d.usable=1 AND d.value IS NOT NULL
+             AND d.tonnage_kind IN ('realized_delta','snapshot_shock')
+             AND se.start_date >= ? AND se.start_date <= ? AND se.date_precision='day'
+           GROUP BY se.id
+           ORDER BY mag DESC, se.start_date ASC LIMIT 4""",
+        (win_start_date, win_end_date),
+    )]
+    # 按客观吨数规模取前 2 个事件，同月也可并列（前端横向错位绘制），绝不因同月丢弃 ②
+    markers = [{'m': int(mrow['ev_date'][5:7]), 'date': mrow['ev_date'], 'short': mrow['title']} for mrow in markers_raw[:2]]
+    markers.sort(key=lambda x: (x['m'], x['date'], x['short']))
+
     shock = {
-        'title': f'{ytd26["year_str"]} 年减产冲击：GCC 与非洲月度产量（实线 2026，虚线 2025 同期）',
-        'months': m_labels, 'gcc': gcc_series, 'africa': af_series, 'reading': shock_reading,
+        'title': shock_title, 'months': m_labels, 'gcc': gcc_series, 'africa': af_series,
+        'reading': shock_reading, 'curYear': y_cur, 'prevYear': y_prev, 'upto': upto_ytd, 'markers': markers,
     }
 
-    # 动态文案要素（给 os.html 写死数字位替换）
     comp_yoys = [p['yoy'] for p in ann_points if p['complete'] and p['yoy'] is not None]
-    nbs_2025 = nbs_db.get(2025) or 4501.6
+    nbs_full_val = nbs_db.get(y_full)
     warn_values = {
-        'gccLast': gcc_nov, 'gccJan': gcc_jan, 'gccRatioJan': gcc_ratio_jan,
+        'gccLast': g_last_v, 'gccJan': g_first_v, 'gccRatioJan': g_ratio_first,
         'egaPotsPct': next(r['value'] for r in conn.execute(
             "SELECT value FROM datapoint WHERE metric_id='os.supply.curtailment.resume' ORDER BY value DESC LIMIT 1"
         )),
-        'nbs2025': nbs_2025, 'nbs2025Text': f'{nbs_2025:,.1f}',
-        'yoyRangeMin': round(min(comp_yoys), 1), 'yoyRangeMax': round(max(comp_yoys), 1),
-        'uptoYtd': upto_ytd,
+        'nbsFullYear': y_full,
+        'yoyRangeMin': round(min(comp_yoys), 1) if comp_yoys else None, 'yoyRangeMax': round(max(comp_yoys), 1) if comp_yoys else None,
+        'uptoYtd': upto_ytd, 'curYear': y_cur, 'lastPeriod': last_per, 'fullYear': y_full,
     }
 
-    # source / meta / events / pendingTopics：非数值引文与来源元数据（URL 与库内 source 表核对一致）
-    source_meta = dict(TO['source'])
+    source_meta = dict(ov_tpl['source'])
+    source_from_db = dict(source_meta)
     db_iai_src = conn.execute('SELECT org, title, url, pub_date, access_way FROM source WHERE url=?', (source_meta['url'],)).fetchone()
-    source_from_db = {
-        'org': db_iai_src['org'] if db_iai_src else source_meta['org'],
-        'title': db_iai_src['title'] if db_iai_src else source_meta['title'],
-        'url': db_iai_src['url'] if db_iai_src else source_meta['url'],
-        'apiUrl': source_meta['apiUrl'], 'access': source_meta['access'],
-        'localRaw': source_meta['localRaw'], 'script': source_meta['script'],
-    }
+    if db_iai_src:
+        source_from_db.update({'org': db_iai_src['org'], 'title': db_iai_src['title'], 'url': db_iai_src['url']})
+    source_from_db['pub'] = f'{last_per} 数据（官网导出文件）'
+
+    meta = dict(ov_tpl['meta'])
+    meta['lastMonth'] = last_per
+    if nbs_full_val is not None:
+        cn_full_v = round(p_all[y_full]['cn_iai'], 1)
+        diff_v = round(nbs_full_val - cn_full_v, 1)
+        diff_clause = (
+            f'比统计局月度库 {nbs_full_val:,.1f} 万吨低 {diff_v:,.1f} 万吨' if diff_v >= 0
+            else f'比统计局月度库 {nbs_full_val:,.1f} 万吨高 {abs(diff_v):,.1f} 万吨'
+        )
+        meta['chinaDiffNote'] = (
+            f'IAI 中国列是 IAI 估计值（参考 ALD、安泰科、CNIA、CRU 等）。{y_full} 年 IAI 中国估计月加总为 {cn_full_v:,.1f} 万吨，'
+            f'{diff_clause}。因此「海外」必须用 IAI 非中国列加总（等价于 IAI 全球 − IAI 中国），不能直接拿 IAI 全球减统计局产量'
+        )
+    meta['phase2'] = {'year': y_cur, 'upto': upto_ytd, 'prevYear': y_prev, 'fullYear': y_full, 'lastPeriod': last_per}
+
+    dyn_ra_note = ov_tpl['regionalAnnualMeta']['note']
+    partial_lbl = f'未完整年（{y_cur} 仅 1—{upto_ytd} 月）' if upto_ytd < 12 else f'最新年度（{y_cur} 完整 12 个月）'
+    dyn_ra_note = re.sub(r'未完整年（20\d{2}\s*仅\s*1—\d+\s*月）', partial_lbl, dyn_ra_note)
+    nbs_shown_years = sorted(int(r['year']) for r in ra_rows if r.get('china', {}).get('nbs') is not None)
+    if nbs_shown_years:
+        dyn_ra_note = re.sub(r'仅\s*20\d{2}\s*起列示', f'仅 {nbs_shown_years[0]} 起列示', dyn_ra_note)
+    mcs_pub_year = mcs_year_str
     overview = {
-        'tier': TO['tier'], 'unit': TO['unit'], 'caliber': TO['caliber'],
-        'source': source_from_db, 'meta': TO['meta'],
-        'monthly': {'metric': TO['monthly']['metric'], 'tier': TO['monthly']['tier'], 'unit': TO['monthly']['unit'], 'years': years_block},
-        'annual': {'metric': TO['annual']['metric'], 'unit': '万吨', 'points': ann_points, 'note': TO['annual']['note']},
+        'tier': ov_tpl['tier'], 'unit': ov_tpl['unit'], 'caliber': ov_tpl['caliber'],
+        'source': source_from_db, 'meta': meta,
+        'monthly': {'metric': ov_tpl['monthlyMeta']['metric'], 'tier': ov_tpl['monthlyMeta'].get('tier'), 'unit': ov_tpl['monthlyMeta'].get('unit'), 'years': years_block},
+        'annual': {'metric': ov_tpl['annualMeta']['metric'], 'unit': '万吨', 'points': ann_points, 'note': ov_tpl['annualMeta']['note']},
         'shock': shock, 'regionsYtd': regions_ytd,
-        'regionalAnnual': {'metric': TO['regionalAnnual']['metric'], 'unit': '万吨', 'tier': TO['regionalAnnual']['tier'], 'note': TO['regionalAnnual']['note'], 'rows': ra_rows},
-        'resumeSeries': resume_series, 'events': TO['events'], 'pendingTopics': TO['pendingTopics'],
+        'regionalAnnual': {'metric': ov_tpl['regionalAnnualMeta']['metric'], 'unit': '万吨', 'tier': ov_tpl['regionalAnnualMeta'].get('tier'), 'note': dyn_ra_note, 'rows': ra_rows},
+        'resumeSeries': resume_series, 'events': ov_tpl['events'], 'pendingTopics': ov_tpl['pendingTopics'],
         'warnValues': warn_values,
+        # Phase 2 新增 SQL 规则数据（当前页面按需引用或供 Phase 3 直接使用）
+        'windows': win_rows,
+        'usgsComparisonYear': (lambda ys: (sorted(ys)[0] if len(ys) == 1 else None))({r['comparison_year'] for r in conn.execute('SELECT comparison_year FROM v_os_usgs_compare_year')}),
+        'usgsComparison': [dict(r) for r in conn.execute('SELECT * FROM v_os_usgs_compare_year ORDER BY country_code')],
+        'impactByKind': [dict(r) for r in conn.execute('SELECT * FROM v_os_event_impact_by_kind ORDER BY region_code, tonnage_kind')],
+        'reviewDueCount': conn.execute('SELECT COUNT(*) FROM v_os_review_due').fetchone()[0],
     }
 
-    # ---------- 3. 七个地区子页 regions[slug] ----------
+    # ---------- 2. 七个地区子页（数值全部 SQL/正式列，非数值标签来自库内模板配置） ----------
     regions_out = {}
     kpi_bound_count = 0
+    kpi_unbound = []
     planbar_linked_count = 0
-    m23_list = [per for per in sorted(m_all) if '2025-01' <= per <= '2026-11']
-
-    def q_one_val(sql, params):
-        rows = [r[0] for r in conn.execute(sql, params).fetchall()]
-        if len(rows) != 1 or rows[0] is None:
-            raise RuntimeError(f'KPI/数值绑定查询预期 1 行非空，实际 {len(rows)}：{sql} {params} -> {rows}')
-        return float(rows[0])
+    m_win_list = [per for per in sorted(m_all) if f'{y_prev}-01' <= per <= last_per]
+    cmp_year_out = overview['usgsComparisonYear']
+    usgs_out_label = f'{cmp_year_out}e' if cmp_year_out else '各年最新共同年'
 
     for slug in GEO7:
-        t = TR[slug]
-        reg_obj = dict(t)  # 先继承非数值标签模板（sourceGroups/route/boxTitles/颜色说明等）
+        t = copy.deepcopy(reg_seeds[slug]['tpl'])
+        tpl = {'kpis': t.get('kpis') or [], 'curOutMetricLabels': [x['metric'] for x in t.get('curOut', [])[:3]], 'planBars': t.get('planBars') or [], 'progressShortOrder': [p['short'] for p in (t.get('progressBars') or [])]}
+        reg_obj = copy.deepcopy(t)
         lbl = REGION_LABEL[slug]
         col = COL_LABEL[slug]
 
-        # monthly（23 个月，SQL 月度值 + 偶数舍入同比）
-        reg_obj['monthly'] = [{'period': per, 'v': m_all[per][slug], 'yoy': m_yoy(per, slug)} for per in m23_list]
+        reg_obj['monthly'] = [{'period': per, 'v': m_all[per][slug], 'yoy': m_yoy(per, slug)} for per in m_win_list]
 
-        # curCap（builtNum/built 从 builtCap 正式列与 value_text 回写；色段值从 color_seg_json 正式列回写；opNum 从 operatingCap 正式列）
-        seg_keys = [s['k'] for s in t['capSegments']] if t.get('capSegments') else ['capRun', 'capRestart', 'capIdle']
+        seg_keys = [seg['k'] for seg in t['capSegments']] if t.get('capSegments') else ['capRun', 'capRestart', 'capIdle']
         cap_map = {}
         for r in conn.execute(
             "SELECT metric_id, value, value_text, color_seg_json, display_period, extra_json FROM datapoint "
@@ -344,7 +426,6 @@ def build_view(db_path=DEFAULT_DB):
             if not item:
                 item.update(ex)
             else:
-                # 合并 extra_json 展示字段（同原行一致）
                 for k, v in ex.items():
                     item.setdefault(k, v)
             if r['metric_id'] == 'os.supply.region.builtCap':
@@ -359,31 +440,34 @@ def build_view(db_path=DEFAULT_DB):
                     item['operating'] = r['value_text']
         reg_obj['curCap'] = [cap_map[k] for k in sorted(cap_map)]
 
-        # curOut（IAI 3 行 SQL 视图 + 非 IAI 37 行正式列 + 5 行 USGS MCS 唯一事实正式值回写模板）
-        p25, p26 = p_all[2025], p_all[2026]
-        last_per = f'2026-{upto_ytd:02d}'
-        m_last_v = m_all[last_per][slug]
-        m_last_yoy = m_yoy(last_per, slug)
-        yoy26 = p26['yoy_' + slug]
-        yoy26_2dp = p26['yoy_' + slug + '_2dp']
-        yoy25 = p25['yoy_' + slug]
+        last_per_v = m_all[last_per][slug]
+        last_per_yoy = m_yoy(last_per, slug)
+        yoy_cur = p_cur['yoy_' + slug] if window_complete(slug, y_cur, upto_ytd) else None
+        yoy_cur_2dp = (round((p_cur[slug] / p_cur['prev_' + slug] - 1) * 100, 2)
+                       if window_complete(slug, y_cur, upto_ytd) and p_cur.get('prev_' + slug) else None)
+        yoy_prev = p_prev['yoy_' + slug] if window_complete(slug, y_prev, p_prev['upto']) else dp_yoy.get((slug, str(y_prev)))
+        prev_upto_txt = '12' if (p_prev['is_partial'] == 0 and p_prev['upto'] == 12) else str(p_prev['upto'])
+        p_prev_label = p_prev['display_period']
+        cur_label = f'{y_cur} 年 1—{upto_ytd} 月'
+        p_prev_type = '年度(月加总)' if (p_prev['is_partial'] == 0 and p_prev['upto'] == 12) else '累计(月加总)'
+        m_labels_3 = tpl['curOutMetricLabels']
         cur_out_rows = [
             {
-                'metric': t['curOut'][0]['metric'], 'country': lbl, 'period': p25['display_period'],
-                'pkey': p25['period_key'], 'ptype': '年度(月加总)', 'value': fmt(p25[slug], 1), 'num': p25[slug], 'unit': '万吨',
-                'caliber': f"IAI {col} 列 {p25['year_str']} 年 12 个月官方月度值加总（{int(round(p25[slug]*10)):,} kt ÷10）＝{fmt(p25[slug],1)} 万吨，同比 {pct_s(yoy25)}；由 SQL 视图 v_os_iai_period 实时给出，与海外总览页同源。",
+                'metric': m_labels_3[0], 'country': lbl, 'period': p_prev_label,
+                'pkey': p_prev['period_key'], 'ptype': p_prev_type, 'value': fmt(p_prev[slug], 1), 'num': p_prev[slug], 'unit': '万吨',
+                'caliber': f"IAI {col} 列 {p_prev['year_str']} 年 {prev_upto_txt} 个月官方月度值加总（{kt_s(p_prev[slug])} kt ÷10）＝{fmt(p_prev[slug],1)} 万吨，同比 {pct_s(yoy_prev)}；由 SQL 视图 v_os_iai_period 实时给出，与海外总览页同源。",
                 'url': iai_url, '_src': 'v_os_iai_period',
             },
             {
-                'metric': t['curOut'][1]['metric'], 'country': lbl, 'period': p26['display_period'],
-                'pkey': p26['period_key'], 'ptype': '累计(月加总)', 'value': fmt(p26[slug], 1), 'num': p26[slug], 'unit': '万吨',
-                'caliber': f"IAI {col} 列 2026 年 1—{upto_ytd} 月官方月度值累计（{int(round(p26[slug]*10)):,} kt ÷10）＝{fmt(p26[slug],1)} 万吨；上年同期 {fmt(p26['prev_' + slug], 1)} 万吨，同比 {pct_s(yoy26_2dp, 2)}。与海外总览页 1—{upto_ytd} 月区域列同一 SQL 序列。",
+                'metric': m_labels_3[1], 'country': lbl, 'period': p_cur['display_period'],
+                'pkey': p_cur['period_key'], 'ptype': '累计(月加总)', 'value': fmt(p_cur[slug], 1), 'num': p_cur[slug], 'unit': '万吨',
+                'caliber': f"IAI {col} 列 {y_cur} 年 1—{upto_ytd} 月官方月度值累计（{kt_s(p_cur[slug])} kt ÷10）＝{fmt(p_cur[slug],1)} 万吨；上年同期 {fmt(p_cur['prev_' + slug], 1)} 万吨，同比 {pct_s(yoy_cur_2dp, 2)}。与海外总览页 1—{upto_ytd} 月区域列同一 SQL 序列。",
                 'url': iai_url, '_src': 'v_os_iai_period',
             },
             {
-                'metric': t['curOut'][2]['metric'], 'country': lbl, 'period': last_per,
-                'pkey': last_per, 'ptype': '月度', 'value': fmt(m_last_v, 1), 'num': m_last_v, 'unit': '万吨',
-                'caliber': f"IAI {col} 列 {last_per} 单月官方值（{int(round(m_last_v*10))} kt ÷10）＝{fmt(m_last_v,1)} 万吨，当月同比 {pct_s(m_last_yoy)}；与月度柱线图最后一根柱同源。",
+                'metric': m_labels_3[2], 'country': lbl, 'period': last_per,
+                'pkey': last_per, 'ptype': '月度', 'value': fmt(last_per_v, 1), 'num': last_per_v, 'unit': '万吨',
+                'caliber': f"IAI {col} 列 {last_per} 单月官方值（{kt_s(last_per_v)} kt ÷10）＝{fmt(last_per_v,1)} 万吨，当月同比 {pct_s(last_per_yoy)}；与月度柱线图最后一根柱同源。",
                 'url': iai_url, '_src': 'v_os_iai_monthly',
             },
         ]
@@ -410,29 +494,19 @@ def build_view(db_path=DEFAULT_DB):
                 non_iai.append((ord_idx, row))
         non_iai.sort(key=lambda x: x[0])
         cur_out_rows.extend(row for _, row in non_iai)
-        # 行数固定；前 3 行 IAI 数值随库内 SQL 视图变化（支持改库驱动页面），非 IAI 行序与数值与原表一致
-        orig_nums = [x['num'] for x in t['curOut']]
-        assert len(cur_out_rows) == len(orig_nums), f'{slug} curOut 行数变化'
-        assert [x['num'] for x in cur_out_rows[3:]] == orig_nums[3:], f'{slug} 非 IAI curOut 行序或数值偏离原表'
         reg_obj['curOut'] = cur_out_rows
 
-        # usgsCompare（SQL JOIN 视图：out 来自主产量表唯一 USGS 行，cap 来自 USGS cap 行）
+        # USGS 对照：直接读 v_os_usgs_compare（视图内部已按最近共同 USGS 年配对，去掉 Python 里的写死年份连接）
         reg_obj['usgsCompare'] = [
-            {'country': r['country'], 'out': r['out_value'], 'cap': r['cap_value'], 'note': r['note'], 'url': r['url']}
+            {'country': r['country'], 'out': r['out_value'], 'cap': r['cap_value'], 'note': r['note']}
             for r in conn.execute(
-                "SELECT v.country, v.out_value, v.cap_value, v.note, s.url AS url, "
-                "       CAST(json_extract(o.extra_json,'$.u_orig_idx') AS INTEGER) AS ord_idx "
-                "FROM v_os_usgs_compare v JOIN source s ON s.id=v.cap_source_id "
-                "JOIN datapoint o ON o.metric_id='os.supply.region.output' AND o.region_code=v.region_code "
-                "  AND o.country_code=v.country_code AND o.scope_basis='usgs_est' AND o.period='2025' "
-                "WHERE v.region_code=? ORDER BY ord_idx", (slug,)
+                'SELECT country, out_value, cap_value, note FROM v_os_usgs_compare WHERE region_code=? ORDER BY u_orig_idx',
+                (slug,),
             )
         ]
-        # 去掉 url 多余键以保持与原展示对象结构一致（url 在 source 表与链接墙可查）
-        for u in reg_obj['usgsCompare']:
-            u.pop('url', None)
+        reg_obj['usgsOutYearLabel'] = usgs_out_label
+        reg_obj['usgsAxisNote'] = f'USGS {usgs_edition_label} 同一表国家口径（e 为估计值、三位有效数字舍入）'
 
-        # planCap（addNum 正式值回写）
         plan_map = []
         for r in conn.execute(
             "SELECT metric_id, value, extra_json FROM datapoint WHERE region_code=? AND record_type IN ('planCap','planCap_note') AND usable=1 ORDER BY id", (slug,)
@@ -444,7 +518,6 @@ def build_view(db_path=DEFAULT_DB):
             plan_map.append((ord_idx, ex))
         reg_obj['planCap'] = [x[1] for x in sorted(plan_map, key=lambda t0: t0[0])]
 
-        # planOut（3 条纯数值指引的展示字符串由 value/value_high 正式列格式化）
         po_map = []
         for r in conn.execute(
             "SELECT metric_id, value, value_high, extra_json FROM datapoint WHERE record_type='planOut' AND region_code=? AND usable=1", (slug,)
@@ -462,9 +535,8 @@ def build_view(db_path=DEFAULT_DB):
             po_map.append((ord_idx, ex))
         reg_obj['planOut'] = [x[1] for x in sorted(po_map, key=lambda t0: t0[0])]
 
-        # planBars：标签模板继承，数值 v 绑定到同 URL 或同区的库内数值行（优先 planCap / capImpact，其次色段值）
         pb_list = []
-        for b in (t.get('planBars') or []):
+        for b in (tpl['planBars'] or []):
             b2 = dict(b)
             found = None
             if b2.get('url'):
@@ -477,7 +549,6 @@ def build_view(db_path=DEFAULT_DB):
                 if row:
                     found = row[0]
             if found is None:
-                # 色段 JSON 中查找精确色段值
                 for cr in conn.execute("SELECT id, value, color_seg_json FROM datapoint WHERE region_code=? AND metric_id='os.supply.region.builtCap' AND color_seg_json IS NOT NULL", (slug,)):
                     segs = json.loads(cr['color_seg_json'])
                     if any(abs(v - b2['v']) < 0.051 for v in segs.values()):
@@ -489,7 +560,6 @@ def build_view(db_path=DEFAULT_DB):
             pb_list.append(b2)
         reg_obj['planBars'] = pb_list
 
-        # progressBars：v 取正式 value 列
         pbar_rows = []
         for r in conn.execute(
             "SELECT value, display_period, extra_json FROM datapoint WHERE region_code=? AND metric_id='os.supply.region.recoveryProgress' AND usable=1 ORDER BY id", (slug,)
@@ -499,19 +569,15 @@ def build_view(db_path=DEFAULT_DB):
             ex['v'] = r['value']
             ex['period'] = r['display_period'] or ex['period']
             pbar_rows.append(ex)
-        # 恢复原 progressBars 数组顺序（regions.js 原顺序）
-        orig_pb_short = [p['short'] for p in (t.get('progressBars') or [])]
+        orig_pb_short = tpl['progressShortOrder'] or []
         if orig_pb_short:
             by_short = {}
             for p in pbar_rows:
                 by_short.setdefault(p['short'], []).append(p)
-            ordered_pbar = [by_short[k].pop(0) for k in orig_pb_short if by_short.get(k)]
-            assert len(ordered_pbar) == len(orig_pb_short)
-            reg_obj['progressBars'] = ordered_pbar
+            reg_obj['progressBars'] = [by_short[k].pop(0) for k in orig_pb_short if by_short.get(k)]
         else:
             reg_obj['progressBars'] = pbar_rows
 
-        # powerPrices：eurKwh 从正式 EUR/MWh 列 value 除 1000
         pw_rows = []
         for r in conn.execute(
             "SELECT value, extra_json FROM datapoint WHERE region_code=? AND metric_id='os.supply.region.powerPrice' AND usable=1 ORDER BY id", (slug,)
@@ -521,7 +587,6 @@ def build_view(db_path=DEFAULT_DB):
             pw_rows.append(ex)
         reg_obj['powerPrices'] = pw_rows
 
-        # events：date 取正式 display_period
         ev_rows = []
         for r in conn.execute(
             "SELECT display_period, extra_json FROM datapoint WHERE region_code=? AND record_type='event' AND usable=1 ORDER BY id", (slug,)
@@ -532,7 +597,6 @@ def build_view(db_path=DEFAULT_DB):
             ev_rows.append((json.loads(r['extra_json']).get('_orig_idx', 0), ex))
         reg_obj['events'] = [x[1] for x in sorted(ev_rows, key=lambda t0: t0[0])]
 
-        # capPolicy：正式列回写 + SQL 小计组
         cp_rows = []
         for r in conn.execute(
             "SELECT value, additivity_group, display_period, extra_json FROM datapoint WHERE region_code=? AND metric_id='os.supply.region.capImpact' AND usable=1", (slug,)
@@ -549,20 +613,32 @@ def build_view(db_path=DEFAULT_DB):
              'numericCount': g['numeric_count'], 'rowCount': g['row_count'], 'caption': g['display_caption']}
             for g in conn.execute('SELECT * FROM v_os_cap_impact_summary WHERE region_code=? ORDER BY first_id', (slug,))
         ]
+        # Phase 3 用：按 tonnage_kind 单类小计（当前页面 region.js 不读此键，Phase 2 不改卡 4/影响表结构）
+        reg_obj['impactByKind'] = [
+            dict(r) for r in conn.execute(
+                'SELECT tonnage_kind, row_count, sum_value, neg_sum, pos_sum FROM v_os_event_impact_by_kind WHERE region_code=? ORDER BY tonnage_kind',
+                (slug,),
+            )
+        ]
 
-        # KPI 卡：第 0 张全部用 SQL 视图生成；第 1—3 张按精确 SQL 实体过滤绑定正式 value
-        p26_yoy1 = p26['yoy_' + slug]
-        m_jan_v = m_all['2026-01'][slug]
-        ratio_jan = round(m_last_v / m_jan_v * 100, 1)
-        kpis = [dict(k) for k in t['kpis']]
-        kpis[0]['label'] = f"IAI {col} 产量（2026 年 1—{upto_ytd} 月）"
-        kpis[0]['value'] = fmt(p26[slug], 1)
+        kpis = [dict(k) for k in tpl['kpis']]
+        first_m_per = f'{y_cur}-01'
+        m_first_v = m_all[first_m_per][slug]
+        ratio_first = round(last_per_v / m_first_v * 100, 1) if (m_first_v and last_per_v is not None) else None
+        prev_full_note = f"{p_prev['year_str']} 全年 {fmt(p_prev[slug], 1)} 万吨" if (p_prev['is_partial'] == 0 and p_prev['upto'] == 12) else f"{p_prev['year_str']} {prev_upto_txt} 个月 {fmt(p_prev[slug], 1)} 万吨"
+        kpis[0]['label'] = f"IAI {col} 产量（{y_cur} 年 1—{upto_ytd} 月）"
+        kpis[0]['value'] = fmt(p_cur[slug], 1)
         kpis[0]['unit'] = '万吨'
-        kpis[0]['sub'] = f"同比 {pct_s(p26_yoy1)}（上年同期 {fmt(p26['prev_' + slug], 1)} 万吨）；2025 全年 {fmt(p25[slug], 1)} 万吨；{last_per} 单月 {fmt(m_last_v, 1)} 万吨，约为 1 月的 {fmt(ratio_jan)}%"
+        kpis[0]['sub'] = f"同比 {pct_s(yoy_cur)}（上年同期 {fmt(p_cur['prev_' + slug], 1)} 万吨）；{prev_full_note}；{last_per} 单月 {fmt(last_per_v, 1)} 万吨，约为 1 月的 {fmt(ratio_first)}%"
         kpis[0]['url'] = iai_url
         kpi_bound_count += 1
 
-        # 辅助查询（全部走正式列）
+        def q_one_val(sql, params):
+            vals = [r[0] for r in conn.execute(sql, params).fetchall()]
+            if len(vals) != 1 or vals[0] is None:
+                raise RuntimeError(f'KPI 查询预期 1 行非空，实际 {len(vals)}：{sql} {params} -> {vals}')
+            return float(vals[0])
+
         def built_v(cc=None, comp_like=None):
             sql = "SELECT value FROM datapoint WHERE metric_id='os.supply.region.builtCap' AND record_type='curCap' AND region_code=?"
             params = [slug]
@@ -580,20 +656,29 @@ def build_view(db_path=DEFAULT_DB):
                 (slug, short_like)
             )
 
+        bound_cards = set()
         if slug == 'europe':
-            # KPI1 Alcoa 欧洲四厂在产 87.4 未单独存为数值 datapoint（在 curCap 文字行），保留模板值
             v_slo = q_one_val("SELECT value FROM datapoint WHERE metric_id='os.supply.region.planCap' AND region_code='europe' AND json_extract(extra_json,'$.project') LIKE 'Slovalco 首批%'", ())
             kpis[2]['value'] = fmt(v_slo, 1)
             kpi_bound_count += 1
-            # KPI3 豁免到期日：从 capPolicy 对应行 period_start 正式列读取（若有明确日期）
-            r_dt = conn.execute("SELECT period, period_start FROM datapoint WHERE metric_id='os.supply.region.capImpact' AND region_code='europe' AND extra_json LIKE '%豁免%' AND period GLOB '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]' LIMIT 1").fetchone()
-            if r_dt:
-                kpis[3]['value'] = r_dt['period']
+            bound_cards.add(2)
+            exp_rows = conn.execute(
+                "SELECT substr(value_text, instr(value_text, '至 ') + 2, 10) AS exp_date "
+                "FROM datapoint WHERE metric_id='os.supply.region.qualitative' AND region_code='europe' AND value_text LIKE '%尾单豁免%' "
+                "AND substr(value_text, instr(value_text, '至 ') + 2, 10) GLOB '20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]'"
+            ).fetchall()
+            if len(exp_rows) == 1 and exp_rows[0][0]:
+                kpis[3]['value'] = exp_rows[0][0]
                 kpi_bound_count += 1
+                bound_cards.add(3)
         elif slug == 'gcc':
             kpis[1]['value'] = fmt(prog_v('EGA Al Taweelah 电解槽%'))
             kpis[2]['value'] = '约 ' + fmt(prog_v('Qatalum%'))
-            kpis[3]['value'] = fmt(q_one_val("SELECT value FROM datapoint WHERE metric_id='os.supply.region.output' AND record_type='curOut' AND region_code='gcc' AND unit='万吨' AND period='2026-Q3'", ()), 1)
+            kpis[3]['value'] = fmt(q_one_val(
+                "SELECT value FROM datapoint WHERE metric_id='os.supply.region.output' AND record_type='curOut' AND region_code='gcc' AND unit='万吨' "
+                "AND period=(SELECT MAX(period) FROM datapoint WHERE metric_id='os.supply.region.output' AND record_type='curOut' AND region_code='gcc' AND time_kind='quarter')",
+                (),
+            ), 1)
             kpi_bound_count += 3
         elif slug == 'asiaExCn':
             kpis[1]['value'] = fmt(built_v(comp_like='国家加总：Vedanta%'), 2)
@@ -601,7 +686,7 @@ def build_view(db_path=DEFAULT_DB):
             kpis[3]['value'] = fmt(built_v(comp_like='INALUM 27.4%'), 1)
             kpi_bound_count += 3
         elif slug == 'northAmerica':
-            kpis[1]['value'] = fmt(built_v(cc='US', comp_like='USGS MCS 2025%'), 1)
+            kpis[1]['value'] = fmt(built_v(cc='US', comp_like='USGS%'), 1)
             kpis[2]['value'] = fmt(built_v(cc='CA'), 1)
             kpis[3]['value'] = fmt(q_one_val("SELECT value FROM datapoint WHERE metric_id='os.supply.region.planCap' AND region_code='northAmerica' AND ABS(value-75)<0.01", ()), 1)
             kpi_bound_count += 3
@@ -621,14 +706,24 @@ def build_view(db_path=DEFAULT_DB):
             kpis[3]['value'] = fmt(prog_v('Portland%'), 1)
             kpi_bound_count += 3
         reg_obj['kpis'] = kpis
+        actual_bound = bound_cards if slug == 'europe' else {1, 2, 3}
+        for ci in (1, 2, 3):
+            if ci not in actual_bound:
+                kpi_unbound.append({'slug': slug, 'index': ci, 'label': kpis[ci].get('label'), 'value': kpis[ci].get('value'), 'reason': '当前无单条 SQL 正式列一对一绑定，暂用模板静态值并在 meta.kpiUnboundList 公开标注'})
 
-        # outCaliber 第 1 条（IAI 数值摘要）由 SQL 视图生成；其余为静态口径说明保留
         out_cal = list(t.get('outCaliber') or [])
+        p_fy = p_all.get(y_full, p_cur)
+        p_fy_prev = p_all.get(y_full - 1)
+        yoy_fy = p_fy['yoy_' + slug] if window_complete(slug, y_full, p_fy['upto']) else dp_yoy.get((slug, str(y_full)))
+        if p_fy_prev is not None:
+            fy_cmp_txt = f"（{p_fy_prev['year_str']} 全年 {fmt(p_fy_prev[slug], 1)} 万吨，同比 {pct_s(yoy_fy)}）"
+        else:
+            fy_cmp_txt = ''
         dyn_bullet0 = (
             f"IAI 官方月度序列（{col} 列）由 SQL 规则视图直接供给：{col} 液态原铝，单位 kt ÷10 换算万吨。"
-            f"2025 全年 {fmt(p25[slug],1)} 万吨（2024 全年 {fmt(p_all[2024][slug],1)} 万吨，同比 {pct_s(p25['yoy_' + slug])}）；"
-            f"2026 年 1—{upto_ytd} 月累计 {fmt(p26[slug],1)} 万吨，上年同期 {fmt(p26['prev_' + slug],1)} 万吨，同比 {pct_s(p26_yoy1, 2)}；"
-            f"{last_per} 单月 {fmt(m_last_v,1)} 万吨，当月同比 {pct_s(m_last_yoy, 2)}。与海外总览页及库内 v_os_iai_* 视图同一序列。"
+            f"{p_fy['year_str']} 全年 {fmt(p_fy[slug], 1)} 万吨{fy_cmp_txt}；"
+            f"{y_cur} 年 1—{upto_ytd} 月累计 {fmt(p_cur[slug], 1)} 万吨，上年同期 {fmt(p_cur['prev_' + slug], 1)} 万吨，同比 {pct_s(yoy_cur_2dp, 2)}；"
+            f"{last_per} 单月 {fmt(last_per_v, 1)} 万吨，当月同比 {pct_s(last_per_yoy, 2)}。与海外总览页及库内 v_os_iai_* 视图同一序列。"
         )
         if out_cal:
             out_cal[0] = dyn_bullet0
@@ -636,26 +731,31 @@ def build_view(db_path=DEFAULT_DB):
             out_cal = [dyn_bullet0]
         reg_obj['outCaliber'] = out_cal
 
-        # texts：覆盖含动态数值的副标题/导语（确保所有静态数字说明均由库内值生成）
         texts = dict(t.get('texts') or {})
-        texts['sec2Lead'] = f"左图为 IAI 官方 {col} 列 2025-01 至 {last_per} 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS MCS 2026 同表国家年末产能与 2025e 产量对照（单列情况与口径见下方说明）。"
-        texts['monthlySub'] = f"柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 {last_per} 为 {fmt(m_last_v,1)} 万吨（同比 {pct_s(m_last_yoy)}）"
+        orig_mt = (t.get('texts') or {}).get('monthlyTitle') or ''
+        mt_prefix = orig_mt.split('（', 1)[0] if '（' in orig_mt else f'IAI {col} 原铝月度产量与同比'
+        texts['monthlyTitle'] = f'{mt_prefix}（{m_win_list[0]}—{last_per}）'
+        texts['sec2Lead'] = f"左图为 IAI 官方 {col} 列 {m_win_list[0]} 至 {last_per} 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS {usgs_edition_label} 同表国家年末产能与 {usgs_out_label} 产量对照（单列情况与口径见下方说明）。"
+        texts['monthlySub'] = f"柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 {last_per} 为 {fmt(last_per_v, 1)} 万吨（同比 {pct_s(last_per_yoy)}）"
         if reg_obj.get('progressBars'):
             texts['powerSub'] = '｜'.join(f"{p['short']} {fmt(p['v'])}%" for p in reg_obj['progressBars']) + '（各条统计定义不同，不可平均）'
         if reg_obj.get('planBars'):
             vals_s = '、'.join(fmt(b['v']) for b in reg_obj['planBars'])
             texts['planSub'] = f"本图列示 {len(reg_obj['planBars'])} 个规模项（{vals_s} 万吨/年，单位口径见图内标签），颜色对应推进确定性见色块图例；未投产规划不计入在产供给"
         reg_obj['texts'] = texts
+        # 月度横轴说明动态年份（值与当前模板一致）
+        reg_obj['monthlyNote'] = f'月份（{y_prev} 年各月 → {y_cur} 年各月；来源：IAI 官方月度导出）'
 
         regions_out[slug] = reg_obj
 
     out = {
         'meta': {
-            'ruleVersion': 'step3-v1',
-            'generatedBy': 'scripts/build_os_view.py（只读 al.db 正式列 + v_os_* SQL 规则视图）',
-            'note': '第三步页面唯一数据源：os.html 与 7 个子页只加载本文件。数值全部来自 SQLite 表/视图；非数值栏目标签、来源墙分组与公告引文模板由生成器写入。',
+            'ruleVersion': 'phase2-v1',
+            'phase': 'Phase 2 (pure DB template, dynamic year/window)',
+            'generatedBy': 'scripts/build_os_view.py（只读 al.db 正式列 + v_os_* SQL 规则视图 + region_module 模板配置）',
+            'note': '页面唯一数据源：os.html 与 7 个子页只加载本文件；导出器不读取任何 JS 模板文件，不执行 Node eval。',
             'iaiSourceUrl': iai_url,
-            'kpiBoundCount': kpi_bound_count, 'kpiTotalCount': 28,
+            'kpiBoundCount': kpi_bound_count, 'kpiTotalCount': 28, 'kpiUnboundList': kpi_unbound,
             'planBarLinkedCount': planbar_linked_count,
             'nbsDbYears': nbs_note_years,
         },
@@ -666,6 +766,10 @@ def build_view(db_path=DEFAULT_DB):
     return out
 
 
+def complete_only_full(ann):
+    return ann['is_partial'] == 0 and ann['upto'] == 12
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--db', default=DEFAULT_DB)
@@ -674,10 +778,12 @@ def main():
     data = build_view(args.db)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, 'w', encoding='utf-8') as f:
-        f.write('// 由 scripts/build_os_view.py 从 al.db 规则视图只读导出，勿手改（第三步页面唯一数据源）\n')
+        f.write('// 由 scripts/build_os_view.py 从 al.db 规则视图只读导出，勿手改（页面唯一数据源）\n')
         f.write('window.OS_VIEW_DATA = ' + json.dumps(data, ensure_ascii=False, indent=1) + ';\n')
     print('written:', args.out)
     print('meta:', json.dumps(data['meta'], ensure_ascii=False))
+    if data['meta'].get('kpiUnboundList'):
+        print('WARN unbound static KPI cards (explicitly listed in meta.kpiUnboundList):', json.dumps(data['meta']['kpiUnboundList'], ensure_ascii=False))
 
 
 if __name__ == '__main__':

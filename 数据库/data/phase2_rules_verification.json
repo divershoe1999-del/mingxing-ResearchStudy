@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "exporterHardcodeYearLiterals": 0,
+  "newViewsChecked": 9,
+  "countryCapWhitelistRows": 32,
+  "impactLedgerAntiDoubleCount": {
+    "ledgerSum": 499.54,
+    "capImpactOnlySum": 499.54,
+    "planCapExcludedSum": 889.4
+  },
+  "usgsCompareDynamicViewRows": 11,
+  "mutationTests": {
+    "missing_month_yoy_null_and_window_flag": true,
+    "valueless_policy_overdue_detected": true
+  },
+  "reviewRegressionTests": {
+    "usgs_partial_roll_us_2026_keeps_11_rows": {
+      "us_pair_2026": [
+        77.0,
+        140.0
+      ],
+      "total_rows": 11
+    },
+    "usgs_no_common_year_keeps_row_null_out": true,
+    "null_current_month_shock_no_crash_and_clean_decimal": "GCC（海湾六国）月度产量：2026 年 1—11 月最低 27.4 万吨（4月）、最高 49.9 万吨（1月），最新 2026-11 为 36.8 万吨（当月同比 -27.6%，为当年首月的 73.7%）。",
+    "shock_markers_count_two": [
+      {
+        "m": 3,
+        "date": "2026-03-15",
+        "short": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养"
+      },
+      {
+        "m": 3,
+        "date": "2026-03-28",
+        "short": "EGA Al Taweelah 遇袭受损，全厂设施进入紧急停产"
+      }
+    ],
+    "guidance_bucket_fixed": true,
+    "dom_year_buttons_and_legend_on_next_year": "{\"segHtml\":\"<button type=\\\"button\\\" data-y=\\\"2027\\\" class=\\\"on\\\">2027</button><button type=\\\"button\\\" data-y=\\\"2026\\\">2026</button><button type=\\\"button\\\" data-y=\\\"2025\\\">2025</button><button data-y=\\\"cmp\\\">26/27 对比</button>\",\"monthlyLegend\":\"<span><i class=\\\"\\\" style=\\\"background:#8fd8d1\\\"></i>2026 月度产量</span><span><i class=\\\"\\\" style=\\\"background:#0d9488\\\"></i>2027 月度产量</span>\"}",
+    "next_year_period": "2027-01"
+  }
+}

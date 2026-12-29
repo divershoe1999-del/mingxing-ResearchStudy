@@ -1,0 +1,24 @@
+{
+  "pure_db_export_from_foreign_cwd_identical": true,
+  "roll_full_year_test": {
+    "lastPeriod": "2026-12",
+    "upto": 12,
+    "shockMonthsLen": 12,
+    "shockTitle": "2026 年 GCC 与非洲月度产量走势（实线 2026，虚线 2025 同期）",
+    "deltaTitle": "2026 年 1—12 月海外产量同比增减分解（按 IAI 区域列，万吨）",
+    "europeKpiLabel": "IAI Europe (inc Russia) 产量（2026 年 1—12 月）"
+  },
+  "roll_next_year_test": {
+    "lastPeriod": "2027-01",
+    "curYear": 2027,
+    "shockTitle": "2027 年 GCC 与非洲月度产量走势（实线 2027，虚线 2026 同期）",
+    "deltaTitle": "2027 年 1—1 月海外产量同比增减分解（按 IAI 区域列，万吨）",
+    "europeKpiLabel": "IAI Europe (inc Russia) 产量（2027 年 1—1 月）",
+    "europeMonthlyLastPeriod": "2027-01",
+    "europeCurOutPeriods": [
+      "2026",
+      "2027 年 1—1 月",
+      "2027-01"
+    ]
+  }
+}

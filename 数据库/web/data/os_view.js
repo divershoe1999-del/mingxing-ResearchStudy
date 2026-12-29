@@ -1,12 +1,22 @@
-// 由 scripts/build_os_view.py 从 al.db 规则视图只读导出，勿手改（第三步页面唯一数据源）
+// 由 scripts/build_os_view.py 从 al.db 规则视图只读导出，勿手改（页面唯一数据源）
 window.OS_VIEW_DATA = {
  "meta": {
-  "ruleVersion": "step3-v1",
-  "generatedBy": "scripts/build_os_view.py（只读 al.db 正式列 + v_os_* SQL 规则视图）",
-  "note": "第三步页面唯一数据源：os.html 与 7 个子页只加载本文件。数值全部来自 SQLite 表/视图；非数值栏目标签、来源墙分组与公告引文模板由生成器写入。",
+  "ruleVersion": "phase2-v1",
+  "phase": "Phase 2 (pure DB template, dynamic year/window)",
+  "generatedBy": "scripts/build_os_view.py（只读 al.db 正式列 + v_os_* SQL 规则视图 + region_module 模板配置）",
+  "note": "页面唯一数据源：os.html 与 7 个子页只加载本文件；导出器不读取任何 JS 模板文件，不执行 Node eval。",
   "iaiSourceUrl": "https://international-aluminium.org/statistics/primary-aluminium-production/",
-  "kpiBoundCount": 26,
+  "kpiBoundCount": 27,
   "kpiTotalCount": 28,
+  "kpiUnboundList": [
+   {
+    "slug": "europe",
+    "index": 1,
+    "label": "Alcoa 欧洲四厂在产产能（2026-09-30）",
+    "value": "87.4",
+    "reason": "当前无单条 SQL 正式列一对一绑定，暂用模板静态值并在 meta.kpiUnboundList 公开标注"
+   }
+  ],
   "planBarLinkedCount": 15,
   "nbsDbYears": [
    2023,
@@ -24,6 +34,7 @@ window.OS_VIEW_DATA = {
    "title": "Primary Aluminium Production · 官方月度全量导出",
    "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
    "apiUrl": "https://alvis.international-aluminium.org/api/publication/primary-aluminium-production/export/",
+   "pub": "2026-11 数据（官网导出文件）",
    "access": "IAI 官方图表 Export All Data 接口导出 CSV/XLSX（公开接口，无需登录）",
    "localRaw": "数据库/data/raw/iai/IAI_primary_aluminium_all_data.csv 与 .xlsx",
    "script": "数据库/scripts/fetch_iai.py"
@@ -34,7 +45,14 @@ window.OS_VIEW_DATA = {
    "monthlyYoyNote": "月度同比与累计同比为本库按 IAI 官方月度区域加总值计算的绝对值同比（非 IAI 单列公布同比）；区域列为整数 kt，舍入误差 ≤0.1 万吨",
    "europeRule": "2025-01 起 IAI 仅发布合并列 Europe (inc Russia)，原 Western & Central Europe 与 Russia & Eastern Europe 两列归零；跨年比较采用「合并列 / 此前两列之和」的可比拼接",
    "gccRule": "IAI 自 2010 年起将巴林、阿曼、卡塔尔、沙特、阿联酋单列在 Gulf Cooperation Council（GCC），不再计入 Asia (ex China)，故 Asia (ex China) 不含海湾国家，两列相加不会重复",
-   "chinaDiffNote": "IAI 中国列是 IAI 估计值（参考 ALD、安泰科、CNIA、CRU 等）。2025 年 IAI 中国估计月加总为 4,421.9 万吨，比统计局月度库 4,501.6 万吨低 79.7 万吨。因此「海外」必须用 IAI 非中国列加总（等价于 IAI 全球 − IAI 中国），不能直接拿 IAI 全球减统计局产量"
+   "chinaDiffNote": "IAI 中国列是 IAI 估计值（参考 ALD、安泰科、CNIA、CRU 等）。2025 年 IAI 中国估计月加总为 4,421.9 万吨，比统计局月度库 4,501.6 万吨低 79.7 万吨。因此「海外」必须用 IAI 非中国列加总（等价于 IAI 全球 − IAI 中国），不能直接拿 IAI 全球减统计局产量",
+   "phase2": {
+    "year": 2026,
+    "upto": 11,
+    "prevYear": 2025,
+    "fullYear": 2025,
+    "lastPeriod": "2026-11"
+   }
   },
   "monthly": {
    "metric": "海外原铝月度产量（含 IAI 未报告估计）",
@@ -408,7 +426,7 @@ window.OS_VIEW_DATA = {
    "note": "年度值为 IAI 月度区域列加总（截至本次导出日的修订状态），非 IAI 另发年度修订表；完整年与未完整年（斜纹）不可直接比较，同比列按同长度区间（上年同期）计算。"
   },
   "shock": {
-   "title": "2026 年减产冲击：GCC 与非洲月度产量（实线 2026，虚线 2025 同期）",
+   "title": "2026 年 GCC 与非洲月度产量走势（实线 2026，虚线 2025 同期）",
    "months": [
     "1月",
     "2月",
@@ -516,8 +534,23 @@ window.OS_VIEW_DATA = {
    ],
    "reading": [
     "海外整体（含未报告估计）：2026 年 1—11 月合计 2567.8 万吨，按同口径较上年同期 -5.8%（本库按 IAI 月值计算，与库内视图同源）。",
-    "GCC（海湾六国）月度产量：2026 年 1 月 49.9 万吨 → 4 月降至 27.4 万吨（-45.7%），之后爬坡回升至 11 月 36.8 万吨，相当于 1 月的 73.7%。",
-    "非洲月度产量：2026 年 1 月 13.2 万吨 → 4 月降至 9 万吨，此后 5—11 月处于 8.6—9.3 万吨区间（Mozal 停产后维持低位）。"
+    "GCC（海湾六国）月度产量：2026 年 1—11 月最低 27.4 万吨（4月）、最高 49.9 万吨（1月），最新 2026-11 为 36.8 万吨（当月同比 -27.6%，为当年首月的 73.7%）。",
+    "非洲月度产量：2026 年 1—11 月最低 8.6 万吨（9月等2个月）、最高 13.2 万吨（1月），最新 2026-11 为 8.6 万吨（当月同比 -35.3%，为当年首月的 65.2%）。"
+   ],
+   "curYear": 2026,
+   "prevYear": 2025,
+   "upto": 11,
+   "markers": [
+    {
+     "m": 3,
+     "date": "2026-03-15",
+     "short": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养"
+    },
+    {
+     "m": 3,
+     "date": "2026-03-28",
+     "short": "EGA Al Taweelah 遇袭受损，全厂设施进入紧急停产"
+    }
    ]
   },
   "regionsYtd": {
@@ -600,7 +633,10 @@ window.OS_VIEW_DATA = {
    "checkDelta": -159.0,
    "ytd25Overseas": 2726.8,
    "ytd26Overseas": 2567.8,
-   "note": "各列增减量之和 = -159.0 万吨，与海外合计增减 -159.0 万吨闭合（月度值按 0.1 万吨舍入，分项四舍五入后差值由 SQL 精确求和给出）。本表数值直接由 SQL 视图 v_os_iai_period 的区间累计与同长度上年区间列计算。"
+   "curPeriodLabel": "2026 年 1—11 月",
+   "prevPeriodLabel": "2025 年 1—11 月",
+   "isCompleteWindow": 1,
+   "note": "各列增减量之和 = -159.0 万吨，与海外合计增减 -159.0 万吨闭合（月度值按舍入精度汇总，分项四舍五入后差值由 SQL 精确求和给出）。本表数值直接由 SQL 视图 v_os_iai_period 的同长度区间列计算。"
   },
   "regionalAnnual": {
    "metric": "分地区原铝年度产量（IAI 区域列，本库按月度官方值加总）",
@@ -1479,12 +1515,802 @@ window.OS_VIEW_DATA = {
    "gccJan": 49.9,
    "gccRatioJan": 73.7,
    "egaPotsPct": 75.0,
-   "nbs2025": 4501.6,
-   "nbs2025Text": "4,501.6",
+   "nbsFullYear": 2025,
    "yoyRangeMin": 0.5,
    "yoyRangeMax": 1.9,
-   "uptoYtd": 11
-  }
+   "uptoYtd": 11,
+   "curYear": 2026,
+   "lastPeriod": "2026-11",
+   "fullYear": 2025
+  },
+  "windows": [
+   {
+    "window_key": "cur_ytd",
+    "region_code": "africa",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 107.8,
+    "prev_value": 147.8,
+    "delta_value": -40.0,
+    "yoy_pct": -27.06,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "asiaExCn",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 455.5,
+    "prev_value": 444.4,
+    "delta_value": 11.1,
+    "yoy_pct": 2.5,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "cn_iai",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 4148.3,
+    "prev_value": 4044.4,
+    "delta_value": 103.9,
+    "yoy_pct": 2.57,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "europe",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 683.1,
+    "prev_value": 644.9,
+    "delta_value": 38.2,
+    "yoy_pct": 5.92,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "gcc",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 393.2,
+    "prev_value": 563.8,
+    "delta_value": -170.6,
+    "yoy_pct": -30.26,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "northAmerica",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 358.2,
+    "prev_value": 360.5,
+    "delta_value": -2.3,
+    "yoy_pct": -0.64,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "oceania",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 175.8,
+    "prev_value": 171.6,
+    "delta_value": 4.2,
+    "yoy_pct": 2.45,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "overseas_ex_unrep",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 2315.8,
+    "prev_value": 2474.8,
+    "delta_value": -159.0,
+    "yoy_pct": -6.42,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "overseas_total",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 2567.8,
+    "prev_value": 2726.8,
+    "delta_value": -159.0,
+    "yoy_pct": -5.83,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "southAmerica",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 142.2,
+    "prev_value": 141.8,
+    "delta_value": 0.4,
+    "yoy_pct": 0.28,
+    "is_complete": 1
+   },
+   {
+    "window_key": "cur_ytd",
+    "region_code": "unrep",
+    "cur_start": "2026-01",
+    "cur_end": "2026-11",
+    "prev_start": "2025-01",
+    "prev_end": "2025-11",
+    "expected_months": 11,
+    "cur_months": 11,
+    "prev_months": 11,
+    "cur_value": 252.0,
+    "prev_value": 252.0,
+    "delta_value": 0.0,
+    "yoy_pct": 0.0,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "africa",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 121.5,
+    "prev_value": 161.6,
+    "delta_value": -40.1,
+    "yoy_pct": -24.81,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "asiaExCn",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 497.0,
+    "prev_value": 485.3,
+    "delta_value": 11.7,
+    "yoy_pct": 2.41,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "cn_iai",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 4525.8,
+    "prev_value": 4417.8,
+    "delta_value": 108.0,
+    "yoy_pct": 2.44,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "europe",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 744.1,
+    "prev_value": 705.6,
+    "delta_value": 38.5,
+    "yoy_pct": 5.46,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "gcc",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 445.3,
+    "prev_value": 617.8,
+    "delta_value": -172.5,
+    "yoy_pct": -27.92,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "northAmerica",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 391.5,
+    "prev_value": 394.3,
+    "delta_value": -2.8,
+    "yoy_pct": -0.71,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "oceania",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 192.0,
+    "prev_value": 187.3,
+    "delta_value": 4.7,
+    "yoy_pct": 2.51,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "overseas_ex_unrep",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 2546.9,
+    "prev_value": 2706.7,
+    "delta_value": -159.8,
+    "yoy_pct": -5.9,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "overseas_total",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 2822.3,
+    "prev_value": 2980.0,
+    "delta_value": -157.7,
+    "yoy_pct": -5.29,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "southAmerica",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 155.5,
+    "prev_value": 154.8,
+    "delta_value": 0.7,
+    "yoy_pct": 0.45,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_12m",
+    "region_code": "unrep",
+    "cur_start": "2025-12",
+    "cur_end": "2026-11",
+    "prev_start": "2024-12",
+    "prev_end": "2025-11",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 275.4,
+    "prev_value": 273.3,
+    "delta_value": 2.1,
+    "yoy_pct": 0.77,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "africa",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 161.5,
+    "prev_value": 157.6,
+    "delta_value": 3.9,
+    "yoy_pct": 2.47,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "asiaExCn",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 485.9,
+    "prev_value": 481.2,
+    "delta_value": 4.7,
+    "yoy_pct": 0.98,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "cn_iai",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 4421.9,
+    "prev_value": 4339.6,
+    "delta_value": 82.3,
+    "yoy_pct": 1.9,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "europe",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 705.9,
+    "prev_value": 699.6,
+    "delta_value": 6.3,
+    "yoy_pct": 0.9,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "gcc",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 615.9,
+    "prev_value": 634.6,
+    "delta_value": -18.7,
+    "yoy_pct": -2.95,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "northAmerica",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 393.8,
+    "prev_value": 398.3,
+    "delta_value": -4.5,
+    "yoy_pct": -1.13,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "oceania",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 187.8,
+    "prev_value": 186.3,
+    "delta_value": 1.5,
+    "yoy_pct": 0.81,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "overseas_ex_unrep",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 2705.9,
+    "prev_value": 2709.7,
+    "delta_value": -3.8,
+    "yoy_pct": -0.14,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "overseas_total",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 2981.3,
+    "prev_value": 2961.3,
+    "delta_value": 20.0,
+    "yoy_pct": 0.68,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "southAmerica",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 155.1,
+    "prev_value": 152.1,
+    "delta_value": 3.0,
+    "yoy_pct": 1.97,
+    "is_complete": 1
+   },
+   {
+    "window_key": "last_full_year",
+    "region_code": "unrep",
+    "cur_start": "2025-01",
+    "cur_end": "2025-12",
+    "prev_start": "2024-01",
+    "prev_end": "2024-12",
+    "expected_months": 12,
+    "cur_months": 12,
+    "prev_months": 12,
+    "cur_value": 275.4,
+    "prev_value": 251.6,
+    "delta_value": 23.8,
+    "yoy_pct": 9.46,
+    "is_complete": 1
+   }
+  ],
+  "usgsComparisonYear": "2025",
+  "usgsComparison": [
+   {
+    "comparison_year": "2025",
+    "country_code": "AE",
+    "out_value": 270.0,
+    "cap_value": 279.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1608,
+    "cap_dp_id": 1609
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "AU",
+    "out_value": 150.0,
+    "cap_value": 173.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1610,
+    "cap_dp_id": 1611
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "BH",
+    "out_value": 160.0,
+    "cap_value": 162.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1612,
+    "cap_dp_id": 1613
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "BR",
+    "out_value": 120.0,
+    "cap_value": 128.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1614,
+    "cap_dp_id": 1615
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "CA",
+    "out_value": 330.0,
+    "cap_value": 331.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1616,
+    "cap_dp_id": 1617
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "IN",
+    "out_value": 420.0,
+    "cap_value": 420.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1618,
+    "cap_dp_id": 1619
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "IS",
+    "out_value": 75.0,
+    "cap_value": 88.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1620,
+    "cap_dp_id": 1621
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "MY",
+    "out_value": 110.0,
+    "cap_value": 108.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1622,
+    "cap_dp_id": 1623
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "NO",
+    "out_value": 130.0,
+    "cap_value": 146.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1624,
+    "cap_dp_id": 1625
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "RU",
+    "out_value": 390.0,
+    "cap_value": 408.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1626,
+    "cap_dp_id": 1627
+   },
+   {
+    "comparison_year": "2025",
+    "country_code": "US",
+    "out_value": 66.0,
+    "cap_value": 131.0,
+    "out_is_estimate": 1,
+    "out_scope_basis": "usgs_est",
+    "out_period": "2025",
+    "cap_period": "2025-12-31",
+    "out_dp_id": 1628,
+    "cap_dp_id": 1629
+   }
+  ],
+  "impactByKind": [
+   {
+    "region_code": "africa",
+    "tonnage_kind": "realized_delta",
+    "row_count": 1,
+    "sum_value": -58.0,
+    "neg_sum": -58.0,
+    "pos_sum": null
+   },
+   {
+    "region_code": "asiaExCn",
+    "tonnage_kind": "conditional_future",
+    "row_count": 2,
+    "sum_value": 400.0,
+    "neg_sum": null,
+    "pos_sum": 400.0
+   },
+   {
+    "region_code": "asiaExCn",
+    "tonnage_kind": "in_shell",
+    "row_count": 3,
+    "sum_value": 141.5,
+    "neg_sum": null,
+    "pos_sum": 141.5
+   },
+   {
+    "region_code": "asiaExCn",
+    "tonnage_kind": "ongoing_nominal",
+    "row_count": 2,
+    "sum_value": 97.4,
+    "neg_sum": null,
+    "pos_sum": 97.4
+   },
+   {
+    "region_code": "europe",
+    "tonnage_kind": "conditional_future",
+    "row_count": 2,
+    "sum_value": 63.6,
+    "neg_sum": null,
+    "pos_sum": 63.6
+   },
+   {
+    "region_code": "europe",
+    "tonnage_kind": "ongoing_nominal",
+    "row_count": 1,
+    "sum_value": 7.5,
+    "neg_sum": null,
+    "pos_sum": 7.5
+   },
+   {
+    "region_code": "europe",
+    "tonnage_kind": "realized_delta",
+    "row_count": 1,
+    "sum_value": 8.9,
+    "neg_sum": null,
+    "pos_sum": 8.9
+   },
+   {
+    "region_code": "europe",
+    "tonnage_kind": "stock_base",
+    "row_count": 1,
+    "sum_value": -18.5,
+    "neg_sum": -18.5,
+    "pos_sum": null
+   },
+   {
+    "region_code": "gcc",
+    "tonnage_kind": "conditional_future",
+    "row_count": 1,
+    "sum_value": 6.7,
+    "neg_sum": null,
+    "pos_sum": 6.7
+   },
+   {
+    "region_code": "gcc",
+    "tonnage_kind": "snapshot_shock",
+    "row_count": 3,
+    "sum_value": -206.76,
+    "neg_sum": -206.76,
+    "pos_sum": null
+   },
+   {
+    "region_code": "northAmerica",
+    "tonnage_kind": "conditional_future",
+    "row_count": 1,
+    "sum_value": 75.0,
+    "neg_sum": null,
+    "pos_sum": 75.0
+   },
+   {
+    "region_code": "northAmerica",
+    "tonnage_kind": "in_shell",
+    "row_count": 2,
+    "sum_value": -1.0,
+    "neg_sum": -17.0,
+    "pos_sum": 16.0
+   },
+   {
+    "region_code": "northAmerica",
+    "tonnage_kind": "stock_base",
+    "row_count": 1,
+    "sum_value": -25.2,
+    "neg_sum": -25.2,
+    "pos_sum": null
+   },
+   {
+    "region_code": "oceania",
+    "tonnage_kind": "ongoing_nominal",
+    "row_count": 1,
+    "sum_value": 3.0,
+    "neg_sum": null,
+    "pos_sum": 3.0
+   },
+   {
+    "region_code": "southAmerica",
+    "tonnage_kind": "conditional_future",
+    "row_count": 1,
+    "sum_value": 5.4,
+    "neg_sum": null,
+    "pos_sum": 5.4
+   }
+  ],
+  "reviewDueCount": 93
  },
  "regions": {
   "europe": {
@@ -2315,7 +3141,7 @@ window.OS_VIEW_DATA = {
     "未画进本图的产能：铸造、重熔/再生铝、碳阳极与废铝分选产能一律不计（如 Høyanger 15.6 万吨铸造、ALRO 12.4 万吨再生与 31.3 万吨铸造、TRIMET Hamm 4 万吨废铝分选中心、Century Vlissingen 碳阳极厂）。波黑、黑山无可靠 2026 一手吨数未画柱；意大利原铝序列自 2014-09 起终止。"
    ],
    "outCaliber": [
-    "IAI 官方月度序列（Europe (inc Russia) 列）由 SQL 规则视图直接供给：Europe (inc Russia) 液态原铝，单位 kt ÷10 换算万吨。2025 全年 705.9 万吨（2024 全年 699.6 万吨，同比 +0.9%）；2026 年 1—11 月累计 683.1 万吨，上年同期 644.9 万吨，同比 +5.90%；2026-11 单月 62.6 万吨，当月同比 +7.20%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（Europe (inc Russia) 列）由 SQL 规则视图直接供给：Europe (inc Russia) 液态原铝，单位 kt ÷10 换算万吨。2025 全年 705.9 万吨（2024 全年 699.6 万吨，同比 +0.9%）；2026 年 1—11 月累计 683.1 万吨，上年同期 644.9 万吨，同比 +5.92%；2026-11 单月 62.6 万吨，当月同比 +7.20%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "** 未报告国口径（最关键）：IAI 注释 ** 表示该国生产企业未向 IAI 报告（构成 Estimated Unreported），其估算放进全球单列 Estimated Unreported to IAI（2025 全球 275.4 万吨），不加回欧洲报告列。罗马尼亚（ALRO）、荷兰、英国、匈牙利、波兰、波黑、克罗地亚等均为 ** 国，因此 IAI 705.9 万吨（2025）和月度折线不代表地理欧洲全部产量。土耳其被 IAI 归入 Asia (ex China) 列而非欧洲列。",
     "企业 KPI 与全国口径分开：下方核对表中的罗马尼亚（ALRO 2026H1 电解铝 3.8814 万吨）与希腊（METLEN 2026 年 1—9 月原铝 13.5 万吨）是该国主体生产商的公司披露数（罗马尼亚属 ** 未报告国、其吨数不在左图折线中），且统计期间与年度值不同，不能直接相加。ALRO 首页 139,658 吨是含重熔/回收料的产品口径，已剔除。",
     "USGS 三国 2025e 与左图 2025 全年 IAI 值的区别：俄罗斯全国口径（USGS）含全国所有厂家，而 IAI 欧洲列里俄罗斯是报告国（计入）；两者差异来自 USGS 估计舍入与统计时点，见右图说明。"
@@ -2442,6 +3268,8 @@ window.OS_VIEW_DATA = {
      "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"
     }
    ],
+   "usgsOutYearLabel": "2025e",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "progressBars": [],
    "capPolicyGroups": [
     {
@@ -2485,11 +3313,43 @@ window.OS_VIEW_DATA = {
      "caption": "本组数值行加总（共 0 行带数字）"
     }
    ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "conditional_future",
+     "row_count": 2,
+     "sum_value": 63.6,
+     "neg_sum": null,
+     "pos_sum": 63.6
+    },
+    {
+     "tonnage_kind": "ongoing_nominal",
+     "row_count": 1,
+     "sum_value": 7.5,
+     "neg_sum": null,
+     "pos_sum": 7.5
+    },
+    {
+     "tonnage_kind": "realized_delta",
+     "row_count": 1,
+     "sum_value": 8.9,
+     "neg_sum": null,
+     "pos_sum": 8.9
+    },
+    {
+     "tonnage_kind": "stock_base",
+     "row_count": 1,
+     "sum_value": -18.5,
+     "neg_sum": -18.5,
+     "pos_sum": null
+    }
+   ],
    "texts": {
+    "monthlyTitle": "IAI Europe (inc Russia) 原铝月度产量与同比（2025-01—2026-11）",
     "sec2Lead": "左图为 IAI 官方 Europe (inc Russia) 列 2025-01 至 2026-11 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS MCS 2026 同表国家年末产能与 2025e 产量对照（单列情况与口径见下方说明）。",
     "monthlySub": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 62.6 万吨（同比 +7.2%）",
     "planSub": "本图列示 4 个规模项（8.9、7.5、10、53.6 万吨/年，单位口径见图内标签），颜色对应推进确定性见色块图例；未投产规划不计入在产供给"
-   }
+   },
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）"
   },
   "gcc": {
    "name": "GCC 海湾六国",
@@ -2502,7 +3362,7 @@ window.OS_VIEW_DATA = {
     "capChartTitle": "海湾五国现有原铝产能结构（建成 / 名义口径汇总，万吨/年）",
     "capChartSub": "单位：万吨/年；色段按产线状态归属并加总等于该国建成口径（各段内含爬坡比例，详见下方图例与口径框）",
     "sec2Lead": "左图为 IAI 官方 GCC 列 2025-01 至 2026-11 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS MCS 2026 同表国家年末产能与 2025e 产量对照（单列情况与口径见下方说明）。",
-    "monthlyTitle": "IAI 海湾 GCC 原铝月度产量（万吨/月）",
+    "monthlyTitle": "IAI 海湾 GCC 原铝月度产量（2025-01—2026-11）",
     "usgsTitle": "外部官方锚点（USGS）：海湾两国年末产能 vs 2025e 产量",
     "sec3Title": "复产规划、恢复进度与事件时间线",
     "sec3Lead": "左图比较复产/恢复事项的名义规模与条件性技改上限；右图并列三项公司官方披露的运行/恢复比例（统计定义不同，不可混读）。下方影响表把正、负产能影响单列以便按性质小计。",
@@ -2698,7 +3558,7 @@ window.OS_VIEW_DATA = {
      "yoy": -27.6
     }
    ],
-   "monthlyNote": "2025-01 → 2026-11（柱：IAI GCC 列 kt÷10；线：本库按官方同月值计算同比，2025 各月亦全部补齐）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "usgsCompare": [
     {
      "country": "巴林",
@@ -2713,7 +3573,7 @@ window.OS_VIEW_DATA = {
      "note": "USGS MCS 2026 p.2：2025 年末产能 2,790 kt、2025e 产量 2,700 kt"
     }
    ],
-   "usgsAxisNote": "USGS MCS 2026 原表口径（e 为估计值、三位有效数字舍入；仅海湾两国被单列）",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "capByCountry": true,
    "curCap": [
     {
@@ -2940,7 +3800,7 @@ window.OS_VIEW_DATA = {
     }
    ],
    "outCaliber": [
-    "IAI 官方月度序列（GCC 列）由 SQL 规则视图直接供给：GCC 液态原铝，单位 kt ÷10 换算万吨。2025 全年 615.9 万吨（2024 全年 634.6 万吨，同比 -2.9%）；2026 年 1—11 月累计 393.2 万吨，上年同期 563.8 万吨，同比 -30.30%；2026-11 单月 36.8 万吨，当月同比 -27.60%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（GCC 列）由 SQL 规则视图直接供给：GCC 液态原铝，单位 kt ÷10 换算万吨。2025 全年 615.9 万吨（2024 全年 634.6 万吨，同比 -2.9%）；2026 年 1—11 月累计 393.2 万吨，上年同期 563.8 万吨，同比 -30.26%；2026-11 单月 36.8 万吨，当月同比 -27.60%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "同比来源：IAI 网页/导出提供的是月度绝对值序列，本页 2025 和 2026 年全部 23 个月的同比均由本库按 IAI 官方 CSV 同月原始 kt 值逐一计算（一位小数）。2025 年各月同比已小幅为负（−6.7% 至 −1.9%），全年 615.9 万吨较 2024 年 634.6 万吨下降 2.9%。",
     "产量不能跨企业口径相加：EGA 公布的是铸金属总产量（全球原铝与再生铝厂全部成品，含海外和再生料），Alba 是净成品产量（Net Finished Production），Qatalum 表内是 Hydro 50% 权益份额（未翻倍），Ma’aden 是原铝产量 kmt。上表各行只用于分别对照趋势，严禁把企业行加总后与 IAI GCC 区域列对账。",
     "恢复节奏判断：IAI GCC 月产从 1 月 49.9 万吨降至 4 月低点 27.4 万吨（同比 −45.7%），随后 5—11 月连续回升至 36.8 万吨；但 11 月同比仍为 −27.6%、绝对量只有 1 月的 73.7%，说明海湾供给恢复明显滞后于槽数重启比例（75%）等宣传指标。"
@@ -3429,6 +4289,7 @@ window.OS_VIEW_DATA = {
      ]
     }
    ],
+   "usgsOutYearLabel": "2025e",
    "capPolicyGroups": [
     {
      "group": "3月减产冲击时点规模",
@@ -3462,6 +4323,22 @@ window.OS_VIEW_DATA = {
      "rowCount": 1,
      "caption": "本组数值行加总（共 0 行带数字）"
     }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "conditional_future",
+     "row_count": 1,
+     "sum_value": 6.7,
+     "neg_sum": null,
+     "pos_sum": 6.7
+    },
+    {
+     "tonnage_kind": "snapshot_shock",
+     "row_count": 3,
+     "sum_value": -206.76,
+     "neg_sum": -206.76,
+     "pos_sum": null
+    }
    ]
   },
   "asiaExCn": {
@@ -3470,7 +4347,7 @@ window.OS_VIEW_DATA = {
    "metricId": "os.supply.output.asiaExCn",
    "lead": "本页已按一手公开来源复核修订（核对日 2026-12-25）：现有产能按国家整合，用色块图例区分正常在产装机与装机内新建爬坡；月度序列取自 IAI 官方 CSV，外部锚点用 USGS MCS 2026 同年末产能/产量对照；右下用官方披露的运行/负荷比例替代无统一公开序列的区域电价。未来扩建、远期概念、装机内爬坡与受损恢复分表分组加总，全部数值均可点击官方原文链接核对。",
    "capChartNote": "画柱范围：印度、印度尼西亚、马来西亚、伊朗、哈萨克斯坦五国已核到一手年产能吨数，合计 805.47 万吨/年（绿＋蓝段）；土耳其与塔吉克斯坦因口径问题只列下方折叠核对表不画柱。蓝段是「已含在现有装机内的新建调试/爬坡产线」，不是未来新增产能。",
-   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出 Asia (ex China) 列，2026 至 11 月）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "kpis": [
     {
      "label": "IAI Asia (ex China) 产量（2026 年 1—11 月）",
@@ -3645,7 +4522,7 @@ window.OS_VIEW_DATA = {
     }
    ],
    "capAxisNote": "建成 / 名义年产能（万吨/年）：绿色＋蓝色＝当前装机合计，蓝段已含在装机内",
-   "usgsAxisNote": "USGS MCS 2026 同表国家口径（万吨；e 为估计值、三位有效数字舍入）",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "planBars": [
     {
      "label": "Mempawah 冶炼厂（已动工）",
@@ -3737,7 +4614,7 @@ window.OS_VIEW_DATA = {
     "capChartTitle": "亚洲（除中/GCC）主要国家现有原铝产能（万吨/年）",
     "capChartSub": "单位：万吨/年；每根柱总长＝该国当前建成/名义装机，蓝段是从装机中拆出的新建爬坡部分（见色块图例与下方口径框）",
     "sec2Lead": "左图为 IAI 官方 Asia (ex China) 列 2025-01 至 2026-11 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS MCS 2026 同表国家年末产能与 2025e 产量对照（单列情况与口径见下方说明）。",
-    "monthlyTitle": "IAI 亚洲（除中国、不含 GCC）原铝月度产量（万吨/月）",
+    "monthlyTitle": "IAI 亚洲（2025-01—2026-11）",
     "monthlySub": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 41.7 万吨（同比 +4.5%）",
     "usgsTitle": "外部官方锚点（USGS）：印度、马来西亚年末产能 vs 2025e 产量",
     "sec3Title": "扩建规划、运行负荷与事件时间线",
@@ -4420,6 +5297,7 @@ window.OS_VIEW_DATA = {
      ]
     }
    ],
+   "usgsOutYearLabel": "2025e",
    "powerPrices": [],
    "capPolicyGroups": [
     {
@@ -4454,6 +5332,29 @@ window.OS_VIEW_DATA = {
      "rowCount": 1,
      "caption": "本组数值行加总（共 0 行带数字）"
     }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "conditional_future",
+     "row_count": 2,
+     "sum_value": 400.0,
+     "neg_sum": null,
+     "pos_sum": 400.0
+    },
+    {
+     "tonnage_kind": "in_shell",
+     "row_count": 3,
+     "sum_value": 141.5,
+     "neg_sum": null,
+     "pos_sum": 141.5
+    },
+    {
+     "tonnage_kind": "ongoing_nominal",
+     "row_count": 2,
+     "sum_value": 97.4,
+     "neg_sum": null,
+     "pos_sum": 97.4
+    }
    ]
   },
   "northAmerica": {
@@ -4462,7 +5363,7 @@ window.OS_VIEW_DATA = {
    "metricId": "os.supply.output.northAmerica",
    "lead": "按 IAI「North America」列覆盖的加拿大、美国两国整合原铝产能与产量（不含墨西哥）。全部数值取自 IAI 官方 CSV、USGS（MCS 与 2024 矿产年鉴）、SEC 法定披露（10-K / 10-Q / 20-F / 6-K）与公司/政府官网原文；本地不留大体积原件，各模块下方口径框、核对表与来源墙均可点击原文追溯（复核修订日 2026-12-28）。",
    "capChartNote": "注：柱长为国家年末产能基准口径（美国为 USGS 2025 年末产能 131.0 万吨/年；加拿大为公司年报 100% 厂级铭牌加总 329.6 万吨/年，USGS 2025 年末对照 331.0）。美国绿色色段为 4 座有产冶炼厂铭牌加总（内部仍含部分槽限产），橙色色段为 2 座整厂停产冶炼厂铭牌；具体含义见图上色块图例。",
-   "monthlyNote": "月份（2025 年各月 → 2026 年 1—11 月；来源：IAI 官方月度导出 CSV 的 North America 列，kt÷10 换算万吨）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "kpis": [
     {
      "label": "IAI North America 产量（2026 年 1—11 月）",
@@ -4624,7 +5525,7 @@ window.OS_VIEW_DATA = {
      "note": "USGS MCS 2026：加拿大 2025e 产量 3,300 kt（330.0 万吨）、2025e 年末产能 3,310 kt（331.0 万吨/年）；2024 为 3,320 kt（USGS 2024 加拿大矿产年鉴报告精确值 3,314,960 t＝331.496 万吨）。MCS 产能数据与公司和政府报告核对后修订。"
     }
    ],
-   "usgsAxisNote": "USGS MCS 2026 同表（kt 换算万吨）：2025e 年末产能 vs 2025e 产量；e = Estimated 估计值",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "planBars": [
     {
      "label": "Mt. Holly 复产对照",
@@ -4764,7 +5665,7 @@ window.OS_VIEW_DATA = {
     "USGS 加拿大矿产年鉴设施表为何不直接照抄：USGS 2024 Canada Minerals Yearbook（2026-08 出版，p.11）设施表虽给出总量背景，但部分冶炼厂容量陈旧或与年报不符（如把 Alcoa Baie-Comeau 写 235,000 t、Deschambault 235,000 t、Bécancour 207,000 t，Alouette 写 602,000 t 且挂在 Rio Tinto 100% 名下；其原铝产量表 2024 精确值 3,314,960 t 则与总量吻合）。因此本页产量表引用该年鉴的 2024 报告产量，而产能柱采用 Alcoa 10-K、Rio Tinto 20-F 的最新法定设施容量加 USGS MCS 总量锚点，各口径差异如实披露不强行凑齐。"
    ],
    "outCaliber": [
-    "IAI 官方月度序列（North America 列）由 SQL 规则视图直接供给：North America 液态原铝，单位 kt ÷10 换算万吨。2025 全年 393.8 万吨（2024 全年 398.3 万吨，同比 -1.1%）；2026 年 1—11 月累计 358.2 万吨，上年同期 360.5 万吨，同比 -0.60%；2026-11 单月 32.3 万吨，当月同比 +0.30%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（North America 列）由 SQL 规则视图直接供给：North America 液态原铝，单位 kt ÷10 换算万吨。2025 全年 393.8 万吨（2024 全年 398.3 万吨，同比 -1.1%）；2026 年 1—11 月累计 358.2 万吨，上年同期 360.5 万吨，同比 -0.64%；2026-11 单月 32.3 万吨，当月同比 +0.30%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "本表「原铝产量」指标防重复纪律：① USGS MCS 2026 的 2025e 产量（美国 66.0 万吨、加拿大 330.0 万吨）只通过右图 usgsCompare 落库一次（pkey=2025e），不在下表重复列示（Hy 初稿曾两边各放一次导致库内重复）；② 公司数据按国家/主体整合列示，Century 只列美国两厂合计 37.8 万吨一行，不再把 Sebree 21.7 与 Mt. Holly 16.1 子项重复列出（Hy 初稿三行同列会使 SQL SUM 翻倍）；③ 加一行 USGS 2024 加拿大矿产年鉴报告精确产量 331.496 万吨（3,314,960 t，不带 e）作 2024 年国家官方锚点，与 IAI 区域值年份和口径区分明确。",
     "公司与国家口径对照（不跨口径相加）：Century 2025 10-K 美国两厂 Sebree 217,000 t＋Mt. Holly 161,000 t＝378,000 t（37.8 万吨，Sebree 铭牌 22.0 万吨对应产量 21.7 万吨；Mt. Holly 铭牌 23.0 万吨对应 2025 年产量 16.1 万吨）。Century 另一冶炼厂 Grundartangi 在冰岛（2025 实际产量 260,000 t、产能 320,000 t），不属北美。Alcoa 10-K 不单列各冶炼厂产量，故美国全国产量锚点采用 USGS 官方统计。IAI 北美 2025 393.8 万吨与 USGS 2025e 美加合计 396.0 万吨（66.0+330.0）相差 2.2 万吨，源于 USGS 估计舍入与统计口径差异，并列呈现。",
     "2026 年最新季度交叉背景：力拓 Q3 运营报告（SEC 6-K 附件）披露其加拿大冶炼体系 Q3 2026（100% 厂级，kt）Alma 123、Alouette 158（全厂）、Arvida 老厂 0、Arvida AP60 22、Bécancour 115（全厂）、Grande-Baie 58、Kitimat 110、Laterrière 63；可清晰看到老 Arvida 关停（Q2 13 kt → Q3 0 kt）与 AP60 爬坡（Q2 17 kt → Q3 22 kt）的接续过程。"
@@ -5192,6 +6093,7 @@ window.OS_VIEW_DATA = {
      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf"
     }
    ],
+   "usgsOutYearLabel": "2025e",
    "powerPrices": [],
    "capPolicyGroups": [
     {
@@ -5234,6 +6136,29 @@ window.OS_VIEW_DATA = {
      "rowCount": 2,
      "caption": "本组数值行加总（共 0 行带数字）"
     }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "conditional_future",
+     "row_count": 1,
+     "sum_value": 75.0,
+     "neg_sum": null,
+     "pos_sum": 75.0
+    },
+    {
+     "tonnage_kind": "in_shell",
+     "row_count": 2,
+     "sum_value": -1.0,
+     "neg_sum": -17.0,
+     "pos_sum": 16.0
+    },
+    {
+     "tonnage_kind": "stock_base",
+     "row_count": 1,
+     "sum_value": -25.2,
+     "neg_sum": -25.2,
+     "pos_sum": null
+    }
    ]
   },
   "southAmerica": {
@@ -5242,7 +6167,7 @@ window.OS_VIEW_DATA = {
    "metricId": "os.supply.output.southAmerica",
    "lead": "按 IAI「South America」列覆盖的阿根廷、巴西、委内瑞拉（历史区间另含墨西哥至 2003-12、苏里南至 2001-07）整合原铝产能与产量。全部数值取自 IAI、USGS（MCS 与 2024 矿产年鉴）、SEC 法定披露及公司年报/官网季报 PDF；本地不保留大体积原件，每个模块下方口径框与页面底部来源墙均可直接点开原文核对（复核日 2026-12-28）。",
    "capChartNote": "注：柱长为各国 100% 厂级产能口径加总（巴西、阿根廷为公司披露当前在产口径；委内瑞拉为 USGS 2024 矿产年鉴设施表口径，全部属非正常运行段）；悬停色块查看构成，国家口径差异见本模块下方口径框。",
-   "monthlyNote": "月份（2025 年各月 → 2026 年 1—11 月；来源：IAI 官方月度导出 CSV 的 South America 列，kt÷10 为万吨）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "kpis": [
     {
      "label": "IAI South America 产量（2026 年 1—11 月）",
@@ -5485,7 +6410,7 @@ window.OS_VIEW_DATA = {
     }
    ],
    "capAxisNote": "原铝产能（万吨/年，100% 厂级/设施口径；巴西、阿根廷为公司当前在产口径，委内瑞拉为 USGS 2024 年鉴设施表口径，详见下方口径框）",
-   "usgsAxisNote": "USGS MCS 2026 同表（千吨换算万吨）：巴西 2025e 年末产能 1,280 kt、2025e 产量 1,200 kt；南美其他国家未在 MCS 单列",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "planLegend": [
     {
      "color": "#d97706",
@@ -5514,7 +6439,7 @@ window.OS_VIEW_DATA = {
     "地理边界排除：Mozal 铝厂位于莫桑比克 Maputo（South32 持 63.7%，2026 年 3 月进入维护保养 care and maintenance），属于非洲，不在 IAI South America 列内，本页产能、产量与规划图表均不纳入（仅在并购事项中注明交易范围「不含 Mozal」）。"
    ],
    "outCaliber": [
-    "IAI 官方月度序列（South America 列）由 SQL 规则视图直接供给：South America 液态原铝，单位 kt ÷10 换算万吨。2025 全年 155.1 万吨（2024 全年 152.1 万吨，同比 +2.0%）；2026 年 1—11 月累计 142.2 万吨，上年同期 141.8 万吨，同比 +0.30%；2026-11 单月 12.9 万吨，当月同比 +0.80%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（South America 列）由 SQL 规则视图直接供给：South America 液态原铝，单位 kt ÷10 换算万吨。2025 全年 155.1 万吨（2024 全年 152.1 万吨，同比 +2.0%）；2026 年 1—11 月累计 142.2 万吨，上年同期 141.8 万吨，同比 +0.28%；2026-11 单月 12.9 万吨，当月同比 +0.80%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "公司披露产量须按各自口径分开看（不能与 IAI 自然年合计直接相加）：① Hydro Albras 2025 原铝产量 44.8 万吨（448 kmt，100% 厂级自然年口径；铸造产量 370 kmt 不是原铝，不并入）；② South32 Brazil Aluminium FY26（2025-07—2026-06）产量 14.4 万吨（144 kt，为 40% 非运营权益口径，FY25 为 138 kt），2026 年 7—9 月（1Q FY27）同口径产量 4.0 万吨（40 kt，同比 +8%），官方未乘 2.5 推算全厂自然年产量；③ Aluar Puerto Madryn FY2026（2025-07—2026-06）液态铝产量 45.0677 万吨（450,677 t，同比 +5,350 t）；④ CBA 3T26（2026Q3）液态铝产量 9.4 万吨（94 kt，3T25 为 93 kt、2T26 为 94 kt）。",
     "重要更正与防误读：CBA 3T26 演示 p.10 上方的 72 / 73 / 73 kt 是「Primários」原铝销量（73+31+28 与 34/31/31、26/27/28 分别加总为 132/131/132 kt 总销量），而右下方「Volume de Produção de Alumínio Líquido (kt)」才是液态铝产量（93 / 94 / 94 kt），CBA 官方 3T26 业绩发布稿 p.3 文字亦确认「alumínio líquido de 94 mil toneladas」。CBA 每季液态铝约 94 kt，年化约 37.6 万吨，与其当前 376 ktpa 产能吻合。",
     "为什么 IAI 南美 155.1 万吨与 USGS 巴西 120.0 万吨相差 35.1 万吨：这 35.1 万吨同时受①阿根廷与委内瑞拉的产出、②IAI 报告企业覆盖口径与③USGS 对巴西 2025e 的三位有效数字估计差异共同影响，且年份/财年区间不完全一致（例如单 Aluar 一个财年液态铝就达 45.07 万吨），因此不能把 35.1 万吨简单等同于阿根廷＋委内瑞拉的精确产量。",
@@ -6057,6 +6982,7 @@ window.OS_VIEW_DATA = {
      "url": "https://www.cvg.com.ve/"
     }
    ],
+   "usgsOutYearLabel": "2025e",
    "powerPrices": [],
    "capPolicyGroups": [
     {
@@ -6091,6 +7017,15 @@ window.OS_VIEW_DATA = {
      "rowCount": 3,
      "caption": "本组数值行加总（共 0 行带数字）"
     }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "conditional_future",
+     "row_count": 1,
+     "sum_value": 5.4,
+     "neg_sum": null,
+     "pos_sum": 5.4
+    }
    ]
   },
   "africa": {
@@ -6099,7 +7034,7 @@ window.OS_VIEW_DATA = {
    "metricId": "os.supply.output.africa",
    "lead": "按 IAI「Africa」列覆盖的喀麦隆、埃及、加纳、莫桑比克、尼日利亚、南非六国整合原铝产能与产量。全部数值取自 IAI 官方 CSV、USGS（MCS 与 2024 矿产年鉴分国卷）、SEC 法定文件（Alcoa 10-Q）及 South32、Egyptalum、加纳 GIADEC 官方公告；2026 年非洲供给最大冲击为 Mozal 自 3 月 15 日起停产维护保养（莫桑比克 58.0 万吨/年设施产能全部退出当期产出）。本地不留大体积原件，全部可点原文链接核对（复核修订日 2026-12-28）。",
    "capChartNote": "注：柱长为各国 100% 设施/名义产能（万吨/年）。南非 72.0 与埃及 32.0 处正常运营；莫桑比克 58.0（Mozal）自 2026-03-15 起整厂停产维护保养；加纳 20.0 与喀麦隆 10.0 仍低负荷运行但官方未披露精确在产吨数，由图例中的「低负荷运行」统一色块表示（不硬拆在产吨数）；尼日利亚因 USGS 年鉴未列铝产能/产量且无一手精确锚点只列定性表行、不画柱。",
-   "monthlyNote": "月份（2025 年各月 → 2026 年 1—11 月；来源：IAI 官方月度导出 CSV 的 Africa 列，kt÷10 换算万吨；3 月起断崖对应 Mozal 停产）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "kpis": [
     {
      "label": "IAI Africa 产量（2026 年 1—11 月）",
@@ -6350,7 +7285,7 @@ window.OS_VIEW_DATA = {
     "尼日利亚不画柱的官方数据缺口解释：USGS《2024 Minerals Yearbook: Nigeria》（2026-08 出版，7.5 页级短卷，产量表注数据收录截至 2026-03-19）通篇无铝冶炼条目——PRODUCTION TABLE 无 Aluminum, primary 行，FACILITIES TABLE 也无原铝产能行（已全文检索 aluminum/aluminium/ALSCON 核实为 0）。虽然 IAI Includes 文字清单含 Nigeria（10/1997–Present，说明 IAI 有企业向 IAI 报告并并入 Africa 合计），但 IAI 不单列尼日利亚产量，而媒体常引的 ALSCON 铭牌数字未能在当前可核的 USGS 年鉴或 SEC/政府一手文件中确认，故本页遵循纪律保留 Nigeria 定性表行（builtNum 为空）、不画柱也不填产量数。"
    ],
    "outCaliber": [
-    "IAI 官方月度序列（Africa 列）由 SQL 规则视图直接供给：Africa 液态原铝，单位 kt ÷10 换算万吨。2025 全年 161.5 万吨（2024 全年 157.6 万吨，同比 +2.5%）；2026 年 1—11 月累计 107.8 万吨，上年同期 147.8 万吨，同比 -27.10%；2026-11 单月 8.6 万吨，当月同比 -35.30%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（Africa 列）由 SQL 规则视图直接供给：Africa 液态原铝，单位 kt ÷10 换算万吨。2025 全年 161.5 万吨（2024 全年 157.6 万吨，同比 +2.5%）；2026 年 1—11 月累计 107.8 万吨，上年同期 147.8 万吨，同比 -27.06%；2026-11 单月 8.6 万吨，当月同比 -35.30%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "公司产量严格区分财年、权益与厂级口径：① Hillside 为 100% 厂级财年口径，FY26（2025-07—2026-06）可销售产量 71.7 万吨（717 kt，South32 June 2026 季报 p.8/p.11；FY25 为 718 kt）；② Mozal 表中 24.8 万吨（248 kt）是 South32 63.7% 股东权益口径且对应 FY26 截至 2026-03 停产的期间（FY25 同期 355 kt＝35.5 万吨，South32 季报 p.1 表头 South32 share 列示 248 vs FY25 355）——两者一个厂级、一个权益，绝不能直接相加后当作非洲总供给，也不与自然年 IAI 相加。USGS 2024 年鉴中 Mozal 100% 全国原铝产量为 51.18 万吨（见下条），可与 63.7% 权益口径对照理解。",
     "USGS 2024 矿产年鉴补齐五国 2024 官方产量（pkey 均为 2024、ptype 标年度(USGS年鉴)，只进本表一次、不进右图 usgsCompare 以免被误标为 2025e）：南非 72.3 万吨（723,000 t，报告值，正文确认 Hillside 2024 产 723,000 t vs 2023 716,000 t）、莫桑比克 51.18 万吨（511,800 t，报告值；2023 为 516,500 t）、埃及 30.0 万吨（300,000e t，e 估计；2023 为 320,000e）、加纳 1.4 万吨（14,000e t，e 估计；2023 为 42,000e）、喀麦隆 2.86 万吨（28,600 t，报告值）。五国相加 = 157.74 万吨，与 IAI Africa 2024 全年 157.6 万吨（1,576 kt）仅差 0.14 万吨（约 0.09%）——说明 USGS 五国已覆盖 IAI 非洲报告产量主体，细微差额来自估计值舍入与统计时点差异，交叉验证高度一致。",
     "2024 年基准与 2026 年现状的差异必须分开读：2024 年五国合计约 157.6—157.74 万吨时 Mozal 仍在生产（USGS 2024 莫桑比克产量 51.18 万吨/年，月均约 4.3 万吨）；而 2026 年 3 月 15 日 Mozal 停产后，IAI 非洲月产量从 2025 年/2026 年初的约 11.6—13.5 万吨平台跌到 8.6—9.3 万吨平台（11 月同比 −35.3%）。因此看当前有效供给应以 IAI 2026 月度序列（11.2→9.0 万吨断崖）为准，不能拿 2024 年总产量代表 2026 年产能状态。"
@@ -6844,6 +7779,8 @@ window.OS_VIEW_DATA = {
      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/"
     }
    ],
+   "usgsOutYearLabel": "2025e",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "powerPrices": [],
    "capPolicyGroups": [
     {
@@ -6870,6 +7807,15 @@ window.OS_VIEW_DATA = {
      "rowCount": 2,
      "caption": "本组数值行加总（共 0 行带数字）"
     }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "realized_delta",
+     "row_count": 1,
+     "sum_value": -58.0,
+     "neg_sum": -58.0,
+     "pos_sum": null
+    }
    ]
   },
   "oceania": {
@@ -6878,7 +7824,7 @@ window.OS_VIEW_DATA = {
    "metricId": "os.supply.output.oceania",
    "lead": "按 IAI「Oceania」列覆盖的澳大利亚、新西兰两国整合原铝产能与产量。产能图只画两根国家整合柱：澳大利亚四大冶炼厂 100% 厂级铭牌加总 172.7 万吨/年（Tomago 59.0 + Boyne 58.4 + Portland 35.8 + Bell Bay 19.5，采用力拓 20-F 与美铝 10-K 精确法定值，USGS 2025e 年末产能对照 173.0）；新西兰 Tiwai Point 恢复后全厂约 36.0 万吨/年拆为当前在产约 33.0 + Line 4 闲置待重启约 3.0。全部数据取自 IAI、USGS、SEC 法定披露（20-F/6-K/10-K/10-Q）与公司官网公告，链接可点击追溯（复核修订日 2026-12-28）。",
    "capChartNote": "注：柱长为国家 100% 厂级产能口径（澳大利亚为四大厂 20-F / 10-K 铭牌加总；新西兰为力拓公告恢复后约 36.0 规模，其中 Line 4 对应约 3.0 万吨/年自 2020-04 闲置单列）。各段含义见图上色块图例，不要把不同口径数值相加。",
-   "monthlyNote": "月份（2025 年各月 → 2026 年 1—11 月；来源：IAI 官方月度导出 CSV 的 Oceania 列，kt÷10 换算万吨）",
+   "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）",
    "kpis": [
     {
      "label": "IAI Oceania 产量（2026 年 1—11 月）",
@@ -7128,7 +8074,7 @@ window.OS_VIEW_DATA = {
     }
    ],
    "capAxisNote": "原铝产能（万吨/年，100% 厂级口径）：澳大利亚为 20-F / 10-K 铭牌加总；新西兰为力拓公告恢复后约 36.0 的拆分（33.0 在产 + 3.0 闲置对应）",
-   "usgsAxisNote": "USGS MCS 2026 同表（kt 换算万吨）：澳大利亚 2025e 年末产能 1,730 kt、2025e 产量 1,500 kt；新西兰未在 MCS 单列",
+   "usgsAxisNote": "USGS MCS 2026 同一表国家口径（e 为估计值、三位有效数字舍入）",
    "planAxisNote": "待重启规模（万吨/年）：已签过渡电力协议但预计 2027-12 才满产，不计入当前在产",
    "progressAxisNote": "单位：%（产量÷铭牌与期末权益未限产比例定义、时点不同，不可求均值）",
    "capPolicyNoteText": "加总说明：数字列只填纯数字（单位万吨/年），可直接复制到 Excel 求和。「复产 / 新增产能」「长期电力协议 / 延寿」「限电 / 闲置约束」性质互斥，底部只对每组非空数字给组内小计，无数值组显示「—」而不写 0，不提供跨组混合净合计。长期电力协议是保住既有产能（延寿）而非新增产能，Portland 权益内闲置与 Line 4 重启对应吨数要么属存量运行负荷、要么已在第一组计列，均不重复填入数值列。SQL 复核：SELECT period_type, COUNT(value) AS n_val, SUM(value) AS sum_wt FROM datapoint WHERE metric_id='os.supply.region.capImpact' AND caliber LIKE '[reg:oceania]%' GROUP BY period_type;",
@@ -7147,7 +8093,7 @@ window.OS_VIEW_DATA = {
     "新西兰约 36.0 万吨/年的拆分与多官方口径并列：① 主图锚点采用力拓 2026-11-17 Line 4 重启公告原文——「Once fully operational, the restart is expected to increase aluminium production by approximately 30,000 tonnes per year. This restores the smelter to its production capacity of approximately 360,000 tonnes per annum」（恢复后全厂生产产能约 36.0 万吨/年，Line 4 带来约 3.0 万吨/年产量增量），因此 `builtNum` 取 36.0，`capIdle` 取 Line 4 对应的 3.0，`capRun` 取现有在产对应值 36.0−3.0 = 33.0（两段相加严格等于 36.0，无灰色残差图例）。② 并列官方交叉值：Rio Tinto 20-F 设施表 Tiwai Point 列 323,000 t/y（32.3 万吨）（与 33.0 的约数差 0.7 万吨，因公告用 approximately 约数口径），USGS 2024 新西兰矿产年鉴设施表列 NZAS Tiwai Point 产能 350,000e t（35.0 万吨，e 估计）。因三者均为官方来源但精度/定义不同，本页如实并列不强行抹平。③ 股权与状态：力拓 20-F 确认 NZAS 当前 Rio Tinto 权益 100%、Tiwai Point 100% 产量；Line 4 自 2020 年 4 月起闲置（公告原文 Line 4 has been idle since April 2020），目前属已签过渡电力协议、待 2027 年重启状态，不是已投运产能。"
    ],
    "outCaliber": [
-    "IAI 官方月度序列（Oceania 列）由 SQL 规则视图直接供给：Oceania 液态原铝，单位 kt ÷10 换算万吨。2025 全年 187.8 万吨（2024 全年 186.3 万吨，同比 +0.8%）；2026 年 1—11 月累计 175.8 万吨，上年同期 171.6 万吨，同比 +2.40%；2026-11 单月 16.0 万吨，当月同比 +2.60%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
+    "IAI 官方月度序列（Oceania 列）由 SQL 规则视图直接供给：Oceania 液态原铝，单位 kt ÷10 换算万吨。2025 全年 187.8 万吨（2024 全年 186.3 万吨，同比 +0.8%）；2026 年 1—11 月累计 175.8 万吨，上年同期 171.6 万吨，同比 +2.45%；2026-11 单月 16.0 万吨，当月同比 +2.60%。与海外总览页及库内 v_os_iai_* 视图同一序列。",
     "本表与库内防重复纪律（本次修正 Hy 两处污染）：① USGS 澳大利亚 2025e 产量 150.0 万吨只在右图 `usgsCompare` 落库一次（`pkey=2025e`），不再同时放进 `curOut`（Hy 初稿两边各放一次导致库内两条 150.0）；② 删除 Hy 放入 `curOut` 的「Rio Tinto 集团权益原铝产量（全球）338.0 万吨」——该数（3,380 kt，20-F 核实）是力拓全球权益口径（含加拿大、冰岛、巴西等海外权益），混入大洋洲 `output` 指标属于严重口径污染；本页不再把它放进任何产量行。③ 公司产量按国家主体整合：力拓澳三厂（Tomago+Boyne+Bell Bay）2025 合计 126.8 万吨只列一行（单厂数写进 caliber 不另立子行，防止 SQL SUM 翻倍），Portland 2025 产量未在 Alcoa 10-K 单列故不自行估算补齐；NZAS 单列新西兰 2025 产量 31.5 万吨（力拓 20-F 同表 Total 100% 口径，力拓全球权益表因 NZAS 100% 持股而相等）。",
     "2025 年公司 100% 厂级产量与产能利用率细节（全部出自 Rio Tinto 20-F 同一年报表，100% Total 列）：Tomago 2025 产量 57.4 万吨（574 kt，2024 为 587 kt）÷ 铭牌 59.0 = 97.3% 负荷水平（供参考，未单独画比例条）；Boyne Island 50.4 万吨（504 kt，2024 为 507 kt）÷ 铭牌 58.4 = 86.3%；Bell Bay 19.0 万吨（190 kt，2024 为 187 kt）÷ 20-F 铭牌 19.5 = 97.4%（Bell Bay 官网资产页另显示 189 kt 整数，公告约 190,000 t/y，差异为四舍五入/约数）。澳三厂相加 57.4+50.4+19.0 = 126.8 万吨（1,268 kt），加上未单列的 Portland 才是澳大利亚全国产量——这也解释了为什么 USGS 澳大利亚 2025e 产量 150.0 万吨与 IAI 澳新合计 187.8 万吨之间存在缺口（USGS 150.0 + NZAS 31.5 = 181.5 万吨，仍比 IAI 187.8 少 6.3 万吨，源于 USGS 估计舍入与 IAI 报告覆盖口径差异，不强行闭合）。",
     "2024 年与 2025 年分国官方锚点对照（USGS 矿产年鉴补位）：USGS 2024 澳大利亚矿产年鉴（p.10）原铝产量 1,575,895 t（157.5895 万吨，报告精确值，不带 e）（2020—2023 为 1,582,947 / 1,558,529 / 1,509,646 / 1,555,474 t；MCS 表 2024 列 1,570 kt 为三位有效数字舍入）。USGS 2024 新西兰矿产年鉴（p.4）原铝产量 290,000 t（29.0 万吨，报告值）（2020—2023 为 333,000 / 333,000 / 336,000 / 334,000 t），与力拓 20-F 同表 Tiwai Point 2024 Total 290 kt 完全一致！2024 新西兰产量明显低于往年，而 2025 年 NZAS 回升至 31.5 万吨（+2.5 万吨）——注意 2024（29.0）与 2025（31.5）年份不同，不可直接相减当长期缺口，恰好说明 2024 低基数在 2025 得到修复。"
@@ -7528,6 +8474,7 @@ window.OS_VIEW_DATA = {
      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/"
     }
    ],
+   "usgsOutYearLabel": "2025e",
    "powerPrices": [],
    "capPolicyGroups": [
     {
@@ -7553,6 +8500,15 @@ window.OS_VIEW_DATA = {
      "numericCount": 0,
      "rowCount": 2,
      "caption": "本组数值行加总（共 0 行带数字）"
+    }
+   ],
+   "impactByKind": [
+    {
+     "tonnage_kind": "ongoing_nominal",
+     "row_count": 1,
+     "sum_value": 3.0,
+     "neg_sum": null,
+     "pos_sum": 3.0
     }
    ]
   }
