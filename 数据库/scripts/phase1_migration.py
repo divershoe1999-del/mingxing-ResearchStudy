@@ -282,7 +282,7 @@ def apply_phase1(conn, write_report=False):
         members_sorted = sorted(members, key=lambda x: (0 if x['metric_id'] == 'os.supply.region.capImpact' else 1, x['id']))
         primary = members_sorted[0]
         ex = json.loads(primary['extra_json'] or '{}')
-        title = ex.get('item') or ex.get('title') or primary['value_text'] or primary['metric_id']
+        title = ex.get('item') or ex.get('title') or ex.get('project') or (primary['value_text'] if primary['value_text'] and len(str(primary['value_text'])) < 60 and 'metric_id' not in str(primary['value_text']) else None) or str(primary['fact_key'])
 
         ov = None
         for m in members_sorted:
@@ -364,7 +364,8 @@ def apply_phase1(conn, write_report=False):
             'note': ev_note,
         })
 
-    # country 维表 upsert
+    # country 维表 upsert（覆盖全部 datapoint.country_code 与事件国码，保证维表外键与中文名完整）
+    used_codes.update(r['country_code'] for r in rows if r.get('country_code'))
     for cc in sorted(used_codes):
         assert cc in COUNTRY_META, f'缺少国家元数据: {cc}'
         zh, en, reg = COUNTRY_META[cc]
@@ -446,6 +447,38 @@ def apply_phase1(conn, write_report=False):
                    ON CONFLICT(region_code, slot) DO UPDATE SET payload_ref=excluded.payload_ref""",
                 (slug, json.dumps(reg_tpl, ensure_ascii=False))
             )
+
+    # source_locator：用各地区 source_register.json 中真实已核 key_facts 填充（按精确 URL 匹配 source.id，不编造页码）
+    import glob as _glob
+    reg_loc_facts = {}
+    for reg_file in sorted(_glob.glob(os.path.join(BASE, 'data', 'raw', '*', 'source_register.json'))):
+        reg_name = os.path.basename(os.path.dirname(reg_file))
+        reg_data = json.load(open(reg_file, encoding='utf-8'))
+        for item in reg_data.get('sources', []):
+            u = item.get('url')
+            kf = item.get('key_facts') or []
+            if isinstance(kf, str):
+                kf = [kf]
+            if not u or not kf:
+                continue
+            row_s = conn.execute('SELECT id FROM source WHERE url=?', (u,)).fetchall()
+            for (sid,) in row_s:
+                key = (sid, f'信源台账已核要点（{reg_name}）')
+                lst = reg_loc_facts.setdefault(key, [])
+                for fact in kf:
+                    fact_s = str(fact)
+                    if fact_s not in lst:
+                        lst.append(fact_s)
+    # 重建本模块负责的摘录行（幂等，杜绝旧未带地区标签行残留覆盖）
+    conn.execute("DELETE FROM source_locator WHERE locator LIKE '信源台账已核要点%'")
+    reg_loc_map = {k: '\n'.join(v) for k, v in reg_loc_facts.items()}
+    for (sid, loc_label), quote_txt in reg_loc_map.items():
+        conn.execute(
+            """INSERT INTO source_locator (source_id, locator, quote, quote_zh)
+               VALUES (?,?,?,NULL)
+               ON CONFLICT(source_id, locator) DO UPDATE SET quote=excluded.quote""",
+            (sid, loc_label, quote_txt)
+        )
 
     # asset_alias（confirmed=1 仅限单厂绑定行中直接出现的字符串；其余多厂合成/集团字符串 confirmed=0）
     conn.execute('DELETE FROM asset_alias')
@@ -617,6 +650,7 @@ def _verify_gates(conn, before_dp_cnt, before_cap_rows, before_sub28, cap_cols, 
     for v in ('v_os_quality_gate', 'v_os_iai_vs_datapoint_check', 'v_os_iai_yoy_vs_datapoint_check'):
         assert conn.execute(f'SELECT COUNT(*) FROM {v}').fetchone()[0] == 0, v
 
+    assert conn.execute('SELECT COUNT(*) FROM source_locator').fetchone()[0] >= 100, 'source_locator 应由真实信源台账播种'
     trig_count = conn.execute("SELECT COUNT(*) FROM sqlite_master WHERE type='trigger' AND name LIKE 'trg_p1_%'").fetchone()[0]
     assert trig_count == 10, trig_count
 

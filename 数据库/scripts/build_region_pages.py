@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""生成海外七个地区的子页面骨架（数据来自 web/os/data/regions.js）。
+"""[历史骨架生成器——Phase 3 起请勿直接运行覆盖页面；如需重生成请先同步 Phase 3 四入口导航] 生成海外七地区子页骨架。
 
 地区划分严格对应 IAI 七个地理区域列，不含 IAI「未报告产量估计」（非地理列）与中国。
 复现：python 数据库/scripts/build_region_pages.py
@@ -49,7 +49,7 @@ TPL = '''<!DOCTYPE html>
 <main>
 
 <section>
-  <h2><span class="num">00</span><span id="rName">{title}</span> <span class="tag os" id="rMetric"></span> <span class="tag skeleton">骨架待填</span></h2>
+  <h2><span class="num">00</span><span id="rName">{title}</span> <span class="tag os" id="rMetric"></span></h2>
   <p class="lead" id="rLead"></p>
   <p class="subnote" id="rSub"></p>
   <div id="rKpis" style="margin-top:8px"></div>
@@ -153,7 +153,7 @@ TPL = '''<!DOCTYPE html>
 </footer>
 
 <script src="data/regions.js"></script>
-<script src="region.js"></script>
+<script src="region_v2.js"></script>
 </body>
 </html>
 '''

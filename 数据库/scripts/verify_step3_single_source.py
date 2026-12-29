@@ -58,7 +58,8 @@ for slug in GEO7:
     h = open(os.path.join(WEB_DIR, 'os', f'{slug}.html'), encoding='utf-8').read()
     scripts = re.findall(r'<script src="([^"]+)"></script>', h)
     sub_html_scripts[slug] = scripts
-    assert scripts == ['../data/os_view.js', 'region.js'], (slug, scripts)
+    assert scripts == ['../data/os_view.js', 'region_v2.js'], (slug, scripts)
+    assert os.path.exists(os.path.join(WEB_DIR, 'os', 'region.js')), '回滚用 region.js 必须保留'
 src_checks['subHtmlLoads'] = sub_html_scripts
 src_checks['pass'] = True
 
@@ -70,34 +71,46 @@ p_sql = {r['year_int']: dict(r) for r in conn.execute('SELECT * FROM v_os_iai_pe
 dp_yoy = {(r['region_code'], r['period']): r['value'] for r in conn.execute(
     "SELECT region_code, period, value FROM datapoint WHERE unit='%' AND measure_kind='output_yoy'"
 )}
-cap_sub_sql = {}
-for r in conn.execute('SELECT region_code, grp, display_subtotal FROM v_os_cap_impact_summary ORDER BY region_code, first_id'):
-    cap_sub_sql.setdefault(r['region_code'], {})[r['grp']] = r['display_subtotal']
-usgs_sql = {}
-for r in conn.execute(
-    "SELECT v.region_code, v.country, v.out_value, v.cap_value, "
-    "CAST(json_extract(o.extra_json,'$.u_orig_idx') AS INTEGER) ord_idx "
-    "FROM v_os_usgs_compare v JOIN datapoint o ON o.metric_id='os.supply.region.output' "
-    "AND o.region_code=v.region_code AND o.country_code=v.country_code AND o.scope_basis='usgs_est' AND o.period='2025'"
-):
-    usgs_sql.setdefault(r['region_code'], []).append((r['ord_idx'], r['out_value'], r['cap_value']))
-for slug in usgs_sql:
-    usgs_sql[slug] = [(o, c) for _, o, c in sorted(usgs_sql[slug])]
-
-# curOut 非 IAI 期望序列（按 _orig_idx 从库内正式 value 列直接读取）
-curout_expected_non_iai = {}
+# Phase 3 期望：六类小计与国家产能矩阵直接查 SQL（独立核算）
+TK6_ORDER = ['realized_delta', 'ongoing_nominal', 'stock_base', 'snapshot_shock', 'in_shell', 'conditional_future']
+tk_sql = {}
+for r in conn.execute('SELECT region_code, tonnage_kind, row_count, sum_value FROM v_os_event_impact_by_kind'):
+    tk_sql[(r['region_code'], r['tonnage_kind'])] = (int(r['row_count']), r['sum_value'])
+cap_anchor_sql = {}
 for slug in GEO7:
-    lst = []
-    for r in conn.execute("SELECT value, extra_json FROM datapoint WHERE region_code=? AND record_type='curOut' AND usable=1", (slug,)):
+    cap_anchor_sql[slug] = [tuple(r) for r in conn.execute(
+        'SELECT country_code, value FROM v_os_country_cap WHERE region_code=? ORDER BY value DESC, country_code', (slug,)
+    )]
+# USGS 同年/年鉴期望（独立查 SQL）与非 IAI curOut 旁证期望
+usgs_exp_svg = {}
+usgs_noncmp_exp = {}
+for slug in GEO7:
+    cmp_rows = conn.execute(
+        """SELECT u.out_value, u.cap_value FROM v_os_usgs_compare_year u
+           JOIN country c ON c.code=u.country_code AND c.region_code=? WHERE u.out_value IS NOT NULL ORDER BY u.out_value DESC, u.country_code""",
+        (slug,),
+    ).fetchall()
+    if cmp_rows:
+        usgs_exp_svg[slug] = [(r[0], r[1]) for r in cmp_rows]
+    else:
+        myb = conn.execute(
+            """SELECT b.value FROM v_os_usgs_year_best b JOIN country c ON c.code=b.country_code AND c.region_code=?
+               WHERE b.series_kind='out' AND b.year_key NOT IN (SELECT DISTINCT comparison_year FROM v_os_usgs_compare_year)
+               ORDER BY b.year_key DESC, b.value DESC""",
+            (slug,),
+        ).fetchall()
+        usgs_exp_svg[slug] = [(r[0], None) for r in myb]
+    non_iai = []
+    for r in conn.execute("SELECT value, extra_json FROM datapoint WHERE region_code=? AND record_type='curOut' AND usable=1 ORDER BY id", (slug,)):
         ex = json.loads(r['extra_json'])
-        lst.append((ex.get('_orig_idx', 999), float(r['value'])))
-    for r in conn.execute("SELECT value, extra_json FROM datapoint WHERE region_code=? AND record_type='usgs_mcs2026' AND usable=1", (slug,)):
+        non_iai.append((ex.get('_orig_idx', 999), float(r['value'])))
+    for r in conn.execute("SELECT value, extra_json FROM datapoint WHERE record_type='usgs_mcs2026' AND region_code=? AND usable=1 ORDER BY id", (slug,)):
         ex = json.loads(r['extra_json'])
         if ex.get('curOut'):
-            ord_idx = ex['curOut'].get('_orig_idx', 3)
-            lst.append((ord_idx, float(r['value'])))
-    lst.sort(key=lambda x: x[0])
-    curout_expected_non_iai[slug] = [v for _, v in lst]
+            non_iai.append((ex['curOut'].get('_orig_idx', 3), float(r['value'])))
+    non_iai.sort(key=lambda x: x[0])
+    usgs_noncmp_exp[slug] = [v for _, v in non_iai]
+
 conn.close()
 
 # ---------- Node 渲染与抽取脚本（通用：base 与 mut 共用） ----------
@@ -106,7 +119,7 @@ const fs = require('fs');
 const viewJsPath = process.env.P_VIEWJS;
 const webDir = process.env.P_WEB;
 const osViewCode = fs.readFileSync(viewJsPath, 'utf8');
-const regionJsCode = fs.readFileSync(webDir + '/os/region.js', 'utf8');
+const regionJsCode = fs.readFileSync(webDir + '/os/region_v2.js', 'utf8');
 const worldOutlineCode = fs.readFileSync(webDir + '/data/world_outline.js', 'utf8');
 
 function makeDom(html, regionSlug) {
@@ -196,9 +209,11 @@ function extractSubpage(slug) {
   eval(regionJsCode);
   return {
     loadedLegacyRegions: global.window.OS_REGIONS !== undefined,
+    renderer: global.window.__REGION_RENDERER__ || 'region.js',
     monthlySvg: els['chartMonthly'].innerHTML,
     curOutRows: parseRows(els['tblCurOut'].innerHTML),
-    capPolicySubRows: parseRows(els['tblCapPolicy'].innerHTML).filter(r => r[0] === '小计'),
+    capRows: parseRows(els['tblCurCap'].innerHTML),
+    capImpactRows: parseRows(els['tblCapPolicy'].innerHTML),
     usgsSvg: els['chartUsgs'].innerHTML,
     kpiHtml: els['rKpis'].innerHTML,
     monthlySubText: els['monthlySub'].textContent || '',
@@ -305,145 +320,167 @@ try:
             else:
                 raise AssertionError(f'月度明细与 SQL 不符：{rh} vs {per} v={v_exp} cum={cum_exp}')
 
-    # ---- B2. 7 个子页 vs SQL ----
+    # ---- B2. 7 个子页 vs SQL（Phase 3 region_v2.js 契约） ----
     sub_results = {}
-    cross_sum_2025 = 0.0
-    cross_sum_2026ytd = 0.0
+    cross_sum_full = 0.0
+    cross_sum_ytd = 0.0
+    y_max = max(p_sql)
+    y_prev = y_max - 1
+    last_per = max(m_sql)
+    last_m_val_year_count = len([p for p in m_sql if p.startswith(str(y_max) + '-')])
+
+    def fmt1(v):
+        return f'{v:.1f}' if v is not None else '—'
+
     for slug in GEO7:
         r = base['subpages'][slug]
         assert not r['loadedLegacyRegions'], slug
-        # 月度 SVG 柱 title
+        assert r['renderer'] == 'region_v2', (slug, r['renderer'])
         titles = re.findall(r'<title>([^<]+)</title>', r['monthlySvg'])
         bar_titles = [t for t in titles if re.match(r'20\d{2}-\d{2}：', t)]
-        exp_pers = [p for p in sorted(m_sql) if '2025-01' <= p <= '2026-11']
-        assert len(bar_titles) == 23, (slug, len(bar_titles))
+        exp_pers = [p for p in sorted(m_sql) if f'{y_prev}-01' <= p <= last_per]
+        assert len(bar_titles) == len(exp_pers), (slug, len(bar_titles), len(exp_pers))
         m_ok = 0
         for t, per in zip(bar_titles, exp_pers):
             m = re.match(r'(20\d{2}-\d{2})：([\d.]+) 万吨', t)
             per_s, v_s = m.group(1), float(m.group(2))
-            if per_s == per and abs(v_s - m_sql[per][slug]) < 1e-6:
-                m_ok += 1
+            assert per_s == per and abs(v_s - m_sql[per][slug]) < 1e-6, (slug, t, per)
+            m_ok += 1
+
+        # 国家产能矩阵（无嵌套 <tr>，每国 1 行）
+        cap_sql_rows = cap_anchor_sql[slug]
+        assert len(r['capRows']) == len(cap_sql_rows), (slug, len(r['capRows']), len(cap_sql_rows))
+        for row_html, (_, val_sql) in zip(r['capRows'], cap_sql_rows):
+            assert abs(num_of(row_html[1]) - val_sql) < 0.06, (slug, row_html, val_sql)
+
+        # 六类影响账：tbody 恰好 6 行（无跨组总计行），每组行数与组内小计与 SQL 一致
+        assert len(r['capImpactRows']) == 6, (slug, len(r['capImpactRows']))
+        row_cnt_sum = 0
+        for i, tk in enumerate(TK6_ORDER):
+            row_html = r['capImpactRows'][i]
+            cnt_exp, sum_exp = tk_sql.get((slug, tk), (0, None))
+            assert int(row_html[1]) == cnt_exp, (slug, tk, row_html, cnt_exp)
+            row_cnt_sum += int(row_html[1])
+            if sum_exp is None:
+                assert row_html[2] == '—', (slug, tk, row_html)
             else:
-                raise AssertionError(f'{slug} 月度柱与 SQL 不符：{t} vs {per}={m_sql[per][slug]}')
-        # curOut 63 行数值（单元格列下标 2）
-        cur_rows = r['curOutRows']
-        assert len(cur_rows) == 8 + 0 or True
-        vals_shown = [num_of(row[2]) for row in cur_rows]
-        exp_iai = [p_sql[2025][slug], p_sql[2026][slug], m_sql['2026-11'][slug]]
-        exp_non_iai = curout_expected_non_iai[slug]
-        exp_all = exp_iai + exp_non_iai
-        assert len(vals_shown) == len(exp_all), (slug, len(vals_shown), len(exp_all))
-        cur_out_exact = sum(1 for a, b in zip(vals_shown, exp_all) if abs(a - b) < 1e-6)
-        assert cur_out_exact == len(exp_all), f'{slug} curOut 数值与 SQL 不符：{vals_shown} vs {exp_all}'
-        cross_sum_2025 += p_sql[2025][slug]
-        cross_sum_2026ytd += p_sql[2026][slug]
+                assert abs(num_of(row_html[2]) - sum_exp) < 0.06, (slug, tk, row_html[2], sum_exp)
 
-        # 影响表小计（渲染行直接来自 SQL 视图字符串）
-        subs_rendered = [(row[1], row[3]) for row in r['capPolicySubRows']]
-        subs_exp = [(g, s) for g, s in cap_sub_sql.get(slug, {}).items()]
-        # cap_sub_sql dict 按插入顺序与视图 first_id 一致
-        assert subs_rendered == subs_exp, f'{slug} 小计不一致：{subs_rendered} vs {subs_exp}'
+        # curOut 前三行为 IAI 上年区间 / 本年 YTD / 最新单月，列 2 为数值
+        out_rows = r['curOutRows']
+        assert abs(num_of(out_rows[0][2]) - p_sql[y_prev][slug]) < 1e-6, (slug, out_rows[0], p_sql[y_prev][slug])
+        assert abs(num_of(out_rows[1][2]) - p_sql[y_max][slug]) < 1e-6, (slug, out_rows[1], p_sql[y_max][slug])
+        assert abs(num_of(out_rows[2][2]) - m_sql[last_per][slug]) < 1e-6, (slug, out_rows[2])
+        cross_sum_full += num_of(out_rows[0][2])
+        cross_sum_ytd += num_of(out_rows[1][2])
 
-        # USGS 双柱图 title 数值
-        caps_shown = [float(x) for x in re.findall(r'年末产能：([\d.]+)', r['usgsSvg'])]
-        outs_shown = [float(x) for x in re.findall(r'2025e 产量：([\d.]+)', r['usgsSvg'])]
-        exp_usgs = usgs_sql.get(slug, [])
-        assert outs_shown == [x[0] for x in exp_usgs] and caps_shown == [x[1] for x in exp_usgs], (slug, outs_shown, caps_shown, exp_usgs)
+        # KPI 卡 1 含 IAI 最新月与 YTD 值，卡 4 子集文案在
+        assert fmt1(p_sql[y_max][slug]) in r['kpiHtml'] and fmt1(m_sql[last_per][slug]) in r['kpiHtml'], slug
+        assert '时点冲击规模' in r['kpiHtml'], slug
 
-        # KPI 0 主数值
-        k0 = kpi0_value_from_html(r['kpiHtml'])
-        assert abs(float(k0) - p_sql[2026][slug]) < 1e-6, (slug, k0, p_sql[2026][slug])
+        # USGS 图内 title 数值与 SQL 期望逐值精确比对（禁止“存在即过”兜底）
+        exp_u = usgs_exp_svg[slug]
+        out_vals_svg = [float(x) for x in re.findall(r'原铝产量：([\d.]+)', r['usgsSvg'])]
+        if exp_u:
+            assert len(out_vals_svg) == len(exp_u), (slug, out_vals_svg, exp_u)
+            assert all(abs(a - b[0]) < 1e-6 for a, b in zip(out_vals_svg, exp_u)), (slug, out_vals_svg, exp_u)
+            cap_vals_svg = [float(x) for x in re.findall(r'年末产能：([\d.]+)', r['usgsSvg'])]
+            exp_caps = [b[1] for b in exp_u if b[1] is not None]
+            assert len(cap_vals_svg) == len(exp_caps) and all(abs(a - b) < 1e-6 for a, b in zip(cap_vals_svg, exp_caps)), (slug, cap_vals_svg, exp_caps)
+        else:
+            assert not out_vals_svg and '暂无 USGS' in r['usgsSvg'], (slug, out_vals_svg)
+
+        # 非 IAI curOut 旁证行精确核对（列 2 数值与 SQL 按 _orig_idx 对齐，条数守恒）
+        out_rows_all = r['curOutRows']
+        non_iai_rendered = [num_of(row[2]) for row in out_rows_all if row[0].startswith('旁证 ·')]
+        exp_ni = usgs_noncmp_exp[slug]
+        assert len(non_iai_rendered) == len(exp_ni), (slug, len(non_iai_rendered), len(exp_ni))
+        for a_v, b_v in zip(non_iai_rendered, exp_ni):
+            assert abs(a_v - b_v) < 0.06, (slug, a_v, b_v)
 
         sub_results[slug] = {
-            'monthlyBarsExact': m_ok, 'curOutRowsExact': cur_out_exact, 'curOutTotalRows': len(exp_all),
-            'capPolicySubtotalGroupsExact': len(subs_rendered), 'usgsOutCapExactPairs': len(exp_usgs),
-            'kpi0ValueMatchesSqlYtd': True, 'monthlySubText': r['monthlySubText'],
+            'renderer': r['renderer'], 'monthlyBarsExact': m_ok, 'countryMatrixRowsExact': len(r['capRows']),
+            'impactKindRowsExact': 6, 'impactKindRowCountSum': row_cnt_sum,
+            'iaiYtdMatchesSql': True, 'iaiFullPrevMatchesSql': True, 'kpiHasSqlIaiValues': True, 'usgsSvgExactMatchesSql': len(out_vals_svg), 'nonIaiCurOutRowsExact': len(non_iai_rendered),
         }
 
-    # ---- C. 跨页同源与加总规则 ----
-    sum25 = round(cross_sum_2025, 1)
-    sum26 = round(cross_sum_2026ytd, 1)
-    v_ex_25 = p_sql[2025]['overseas_ex_unrep']
-    v_ex_26 = p_sql[2026]['overseas_ex_unrep']
+    # ---- C. 跨页同源与加总规则（DOM 抽取的子页 IAI 值对 SQL） ----
+    sum_prev = round(cross_sum_full, 1)
+    sum_ytd = round(cross_sum_ytd, 1)
+    v_prev_sql = p_sql[y_prev]['overseas_ex_unrep']
+    v_cur_sql = p_sql[y_max]['overseas_ex_unrep']
     cross_rules = {
-        'subpage2025Sum': sum25, 'overviewVExcl2025': v_ex_25, 'rule2025Exact': abs(sum25 - v_ex_25) < 1e-6,
-        'subpage2026YtdSum': sum26, 'overviewOverseasExUnrep2026': v_ex_26, 'rule2026Exact': abs(sum26 - v_ex_26) < 1e-6,
+        'subpagePrevYearSum': sum_prev, 'overviewPrevExUnrep': v_prev_sql, 'rulePrevYearExact': abs(sum_prev - v_prev_sql) < 1e-6,
+        'subpageCurYtdSum': sum_ytd, 'overviewCurExUnrep': v_cur_sql, 'ruleCurYtdExact': abs(sum_ytd - v_cur_sql) < 1e-6,
         'worldClosureAllYears': all(abs(round(p_sql[y]['overseas_total'] + p_sql[y]['cn_iai'], 1) - round(p_sql[y]['world_total'], 1)) < 0.051 for y in p_sql),
     }
-    assert cross_rules['rule2025Exact'] and cross_rules['rule2026Exact'] and cross_rules['worldClosureAllYears'], cross_rules
+    assert cross_rules['rulePrevYearExact'] and cross_rules['ruleCurYtdExact'] and cross_rules['worldClosureAllYears'], cross_rules
 
     # ---- D. 变异测试：临时库改 3 处 → 重新导出 → 页面自动更新 ----
     mut_db = os.path.join(tmp_dir, 'mut_al.db')
     mut_view_js = os.path.join(tmp_dir, 'mut_os_view.js')
     shutil.copyfile(DB_PATH, mut_db)
     # 改前基线值（来自正式 SQL）
-    base_gcc_ytd = p_sql[2026]['gcc']
-    base_ov_month_last = m_sql['2026-11']['overseas_total']
-    # 改库操作
+    base_gcc_ytd = p_sql[y_max]['gcc']
+    base_ov_month_last = m_sql[last_per]['overseas_total']
+    # 改库操作（全部在临时库副本上）
     mc = sqlite3.connect(mut_db)
     mc.execute('PRAGMA foreign_keys = ON')
     mc.execute("UPDATE datapoint SET value=40.0 WHERE fact_key='iai_m:gcc:2026-11'")
-    row_cp = mc.execute("SELECT id, additivity_group, value FROM datapoint WHERE metric_id='os.supply.region.capImpact' AND region_code='gcc' AND value IS NOT NULL ORDER BY id LIMIT 1").fetchone()
-    mc.execute("UPDATE datapoint SET value = value + 5.0 WHERE id=?", (row_cp[0],))
-    mc.execute("UPDATE datapoint SET value=88.8 WHERE id=(SELECT id FROM datapoint WHERE metric_id='os.supply.region.recoveryProgress' AND json_extract(extra_json,'$.short') LIKE 'Portland%')")
+    row_tk = mc.execute("SELECT id, tonnage_kind, value FROM datapoint WHERE metric_id='os.supply.region.capImpact' AND region_code='gcc' AND value IS NOT NULL AND tonnage_kind IS NOT NULL ORDER BY id LIMIT 1").fetchone()
+    mc.execute("UPDATE datapoint SET value = value + 5.0 WHERE id=?", (row_tk[0],))
+    row_au = mc.execute("SELECT id, value FROM datapoint WHERE metric_id='os.supply.region.builtCap' AND record_type='curCap' AND country_code='AU'").fetchone()
+    mc.execute("UPDATE datapoint SET value = value + 5.0 WHERE id=?", (row_au[0],))
     mc.commit()
     mc.close()
 
-    # 变异库视图重算期望值
     vc = ro_conn(mut_db)
-    mut_gcc_ytd = vc.execute("SELECT gcc FROM v_os_iai_period WHERE year_int=2026").fetchone()[0]
-    mut_ov_month_last = vc.execute("SELECT overseas_total FROM v_os_iai_monthly WHERE period='2026-11'").fetchone()[0]
-    mut_grp_sub = vc.execute(
-        'SELECT display_subtotal, sum_value FROM v_os_cap_impact_summary WHERE region_code=? AND grp=?',
-        ('gcc', row_cp[1])
-    ).fetchone()
-    mut_grps_all = {r['grp']: r['display_subtotal'] for r in vc.execute('SELECT grp, display_subtotal FROM v_os_cap_impact_summary WHERE region_code=?', ('gcc',))}
+    mut_gcc_ytd = vc.execute("SELECT gcc FROM v_os_iai_period WHERE year_int=?", (y_max,)).fetchone()[0]
+    mut_ov_month_last = vc.execute("SELECT overseas_total FROM v_os_iai_monthly WHERE period=?", (last_per,)).fetchone()[0]
+    mut_tk_sum = vc.execute(
+        'SELECT sum_value FROM v_os_event_impact_by_kind WHERE region_code=? AND tonnage_kind=?', ('gcc', row_tk[1])
+    ).fetchone()[0]
+    mut_au_cap_sum = vc.execute('SELECT ROUND(SUM(value),4) FROM v_os_country_cap WHERE region_code=?', ('oceania',)).fetchone()[0]
+    base_au_cap_sum = ro_conn(DB_PATH).execute('SELECT ROUND(SUM(value),4) FROM v_os_country_cap WHERE region_code=?', ('oceania',)).fetchone()[0]
     vc.close()
     assert abs(mut_gcc_ytd - (base_gcc_ytd + 3.2)) < 1e-6, (mut_gcc_ytd, base_gcc_ytd)
     assert abs(mut_ov_month_last - (base_ov_month_last + 3.2)) < 1e-6
 
-    # 用 --db / --out 跑正式导出脚本对临时库导出（不改正式文件）
     subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'build_os_view.py'), '--db', mut_db, '--out', mut_view_js],
                    capture_output=True, text=True, encoding='utf-8', check=True)
     mut_render = run_node_extract(tmp_dir, mut_view_js, ['gcc', 'oceania'])
-    # 子页 GCC 自动更新（KPI 0、curOut YTD、月度最后一根柱）
     g_mut = mut_render['subpages']['gcc']
-    g_kpi0 = kpi0_value_from_html(g_mut['kpiHtml'])
-    assert g_kpi0 == fmt(mut_gcc_ytd, 1), (g_kpi0, fmt(mut_gcc_ytd, 1))
+    assert fmt1(mut_gcc_ytd) in g_mut['kpiHtml'], (fmt1(mut_gcc_ytd), g_mut['kpiHtml'][:300])
     assert abs(num_of(g_mut['curOutRows'][1][2]) - mut_gcc_ytd) < 1e-6
-    assert '2026-11：40 万吨' in g_mut['monthlySvg'] and '2026-11：36.8 万吨' not in g_mut['monthlySvg']
-    # 子页 GCC 影响表小计自动更新为 SQL 视图新小计
-    sub_rows_mut = [(row[1], row[3]) for row in g_mut['capPolicySubRows']]
-    assert (row_cp[1], mut_grp_sub['display_subtotal']) in sub_rows_mut, (sub_rows_mut, row_cp[1], mut_grp_sub)
-    base_grp_sub_str = cap_sub_sql['gcc'][row_cp[1]]
-    assert mut_grp_sub['display_subtotal'] != base_grp_sub_str, (mut_grp_sub, base_grp_sub_str)
-    # Oceania KPI 3 大数字自动更新为 88.8
-    o_values = kpi_values_all(mut_render['subpages']['oceania']['kpiHtml'])
-    assert o_values[3] == '88.8', o_values
-    # 总览页同步更新（2026 月度明细最后一月海外合计、地图 2026 档位 GCC 气泡）
+    assert (last_per + '：40 万吨') in g_mut['monthlySvg'], last_per
+    # 六类影响账对应 tonnage_kind 行自动更新且行数仍为 6（无跨组总计）
+    assert len(g_mut['capImpactRows']) == 6
+    mut_idx = TK6_ORDER.index(row_tk[1])
+    assert abs(num_of(g_mut['capImpactRows'][mut_idx][2]) - mut_tk_sum) < 0.06, (g_mut['capImpactRows'][mut_idx], mut_tk_sum)
+
+    # 大洋洲卡 2 国家产能合计随 AU curCap 变化
+    o_html = mut_render['subpages']['oceania']['kpiHtml']
+    assert fmt(mut_au_cap_sum, 2) in o_html or f'{mut_au_cap_sum:.2f}' in o_html, (mut_au_cap_sum, base_au_cap_sum)
+    assert abs(mut_au_cap_sum - (base_au_cap_sum + 5.0)) < 1e-6
+
     ov_mut = mut_render['overview']
-    monthly_2026_rows = ov_mut['monthlyDefault2026'][:11]
-    assert abs(num_of(monthly_2026_rows[-1][1]) - mut_ov_month_last) < 1e-6, (monthly_2026_rows[-1], mut_ov_month_last)
-    # idx 7 对应 2026
-    map_gcc_2026_txt = ov_mut['worldByIdx'][7]['gcc']
-    assert abs(float(map_gcc_2026_txt.split()[-1]) - mut_gcc_ytd) < 1e-6, (map_gcc_2026_txt, mut_gcc_ytd)
+    monthly_cur_rows = ov_mut['monthlyDefault2026'][:last_m_val_year_count]
+    assert abs(num_of(monthly_cur_rows[-1][1]) - mut_ov_month_last) < 1e-6, (monthly_cur_rows[-1], mut_ov_month_last)
+    map_gcc_cur_txt = ov_mut['worldByIdx'][7]['gcc']
+    assert abs(float(map_gcc_cur_txt.split()[-1]) - mut_gcc_ytd) < 1e-6, (map_gcc_cur_txt, mut_gcc_ytd)
 
     mutation_report = {
-        'mutationsApplied': [
-            'IAI gcc 2026-11 月度值 36.8 → 40.0（datapoint.value）',
-            f"GCC 影响表首行数值产能 {row_cp[2]} → {row_cp[2]+5.0}（分组「{row_cp[1]}」）",
-            '大洋洲 Portland 权益未限产比例 93.9 → 88.8（recoveryProgress 正式 value 列）',
-        ],
-        'gccYtdBeforeAfterSql': [base_gcc_ytd, round(mut_gcc_ytd, 1)],
-        'overviewMonthlyOverseasLastBeforeAfterSql': [base_ov_month_last, round(mut_ov_month_last, 1)],
-        'gccSubtotalBeforeAfterSql': [base_grp_sub_str, mut_grp_sub['display_subtotal']],
-        'oceaniaKpi3RenderedAfter': o_values[3],
-        'renderedResults': {
-            'gccKpi0': g_kpi0, 'gccCurOutYtd': g_mut['curOutRows'][1][2],
-            'gccMonthlyLastBarTitleUpdated': True, 'gccCapPolicySubtotalMatchesMutatedSql': True,
-            'overviewMonthlyRow11Value': monthly_2026_rows[-1][1], 'overviewMapGcc2026Label': map_gcc_2026_txt,
-        },
         'allAssertionsPassed': True,
+        'mutationsApplied': [
+            'IAI gcc 最新月值改 40.0 → 子页卡1与同比分解图/表及总览同步更新',
+            f'GCC capImpact（{row_tk[1]}）数值 +5 → 六类对应单组小计更新、页面仍恰好 6 行无跨组总计',
+            '大洋洲 AU curCap 产能 +5 → 子页卡 2 国家产能合计从库更新',
+        ],
+        'renderedResults': {
+            'gccYtdSqlAfter': round(mut_gcc_ytd, 1), 'gccTkSumAfter': round(mut_tk_sum, 4),
+            'oceaniaCapSumBeforeAfter': [round(base_au_cap_sum, 2), round(mut_au_cap_sum, 2)],
+            'overviewMonthlyLastAfter': monthly_cur_rows[-1][1],
+        },
     }
 finally:
     shutil.rmtree(tmp_dir, ignore_errors=True)
@@ -464,5 +501,5 @@ result = {
 with open(OUT_JSON, 'w', encoding='utf-8') as f:
     json.dump(result, f, ensure_ascii=False, indent=2)
 print('ALL STEP-3 SINGLE-SOURCE VERIFICATION PASSED')
-print('跨页加总闭合：2025 七子页和 =', sum25, '== 总览区域列加总', v_ex_25, '；2026 1—11 七子页和 =', sum26, '== SQL 区域列加总', v_ex_26)
+print('跨页加总闭合：2025 七子页和 =', sum_prev, '== 总览区域列加总', v_prev_sql, '；本年 YTD 七子页和 =', sum_ytd, '== SQL 区域列加总', v_cur_sql)
 print('变异测试全部生效（正式 al.db 与 os_view.js SHA-256 未变）')

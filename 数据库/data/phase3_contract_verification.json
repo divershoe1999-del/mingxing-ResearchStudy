@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "allPagesUseRegionV2": true,
+  "noSkeletonPlaceholderInStaticOrRendered": true,
+  "impactTableExactlySixRowsMatchesBaseTableSum": true,
+  "countryMatrixMatchesBaseCurCapRows": true,
+  "rollbackWithLegacyRegionJsAllSevenPagesOk": true,
+  "sourceLocatorVerifiedExcerptRows": 182,
+  "ownershipFoldItemsCountInDb": 16
+}

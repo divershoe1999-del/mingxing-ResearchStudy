@@ -222,10 +222,16 @@
 
 <!-- ============ 03 减产与复产：公司一手公告 ============ -->
 <section id="s-os-events">
-  <h2><span class="num">03</span>减产与复产 · 公司一手公告核验 <span class="tag pri">EGA / South32 官网原文</span></h2>
+  <h2><span class="num">03</span>区域供给贡献台账与复产一手核验 <span class="tag pri">规模选样 + 公告原文</span></h2>
   <p class="lead">下面全部是已核读原文的公司一手公告（非媒体转述、非券商研报）。复产比例指 <b>EGA Al Taweelah 单一项目的电解槽台数重启占比</b>。</p>
 
   <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));gap:10px" id="resumeCards"></div>
+
+  <div class="panel" style="margin-top:14px">
+    <h3 class="pt">区域供给贡献事件台账（按已核吨数规模排序，六类性质标签分列）</h3>
+    <div class="psub">选样跟随客观吨数规模而不只盯单一公司；单位万吨/年。性质标签各异的行<b>不可跨类相加</b>，详情可进入对应地区子页核对。</div>
+    <div class="tw"><table id="tblContrib"></table></div>
+  </div>
 
   <div class="box warn" style="margin-top:10px" id="osWarnBox"></div>
 
@@ -801,6 +807,16 @@
             '<span style="color:#6b7684">'+esc(e.linkNote)+'</span> · <a href="'+e.url+'" target="_blank" rel="noopener">打开一手原文</a></td></tr>';
     });
     $('tblEvents').innerHTML = eh+'</tbody>';
+
+    if($('tblContrib')){
+      var ch = '<thead><tr><th style="text-align:left">区域/国家</th><th style="text-align:left">事件/项目</th><th>吨数性质</th><th>规模（万吨/年）</th><th>期间</th><th>原文</th></tr></thead><tbody>';
+      (D.contribEvents||[]).forEach(function(c){
+        var cls = c.value > 0 ? 'up' : (c.value < 0 ? 'down' : '');
+        ch += '<tr><td style="text-align:left">'+esc(c.place)+'</td><td style="text-align:left">'+esc(c.item)+'</td><td>'+esc(c.tonnage_label)+'</td>'+
+              '<td class="'+cls+'">'+(c.value>0?'+':'')+c.value+'</td><td>'+esc(c.display_period)+'</td><td><a href="'+c.url+'" target="_blank" rel="noopener">原文</a></td></tr>';
+      });
+      $('tblContrib').innerHTML = ch + '</tbody>';
+    }
 
     $('osRuleBox').innerHTML = '<b>IAI 海外口径的四条硬规则</b><ul class="plain" style="margin-top:4px">'+
       '<li><b>原铝定义</b>：电解槽液态原铝称重，不含合金添加剂与再生铝（不等于成品铝锭，也不含再生铝）。</li>'+

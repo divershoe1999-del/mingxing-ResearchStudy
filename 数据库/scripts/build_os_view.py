@@ -15,6 +15,10 @@ import json
 import os
 import re
 import sqlite3
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import build_region_v2_data as R2D
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DB = os.path.join(ROOT, 'al.db')
@@ -393,6 +397,7 @@ def build_view(db_path=DEFAULT_DB):
         'usgsComparison': [dict(r) for r in conn.execute('SELECT * FROM v_os_usgs_compare_year ORDER BY country_code')],
         'impactByKind': [dict(r) for r in conn.execute('SELECT * FROM v_os_event_impact_by_kind ORDER BY region_code, tonnage_kind')],
         'reviewDueCount': conn.execute('SELECT COUNT(*) FROM v_os_review_due').fetchone()[0],
+        'contribEvents': R2D.build_overview_contrib(conn),
     }
 
     # ---------- 2. 七个地区子页（数值全部 SQL/正式列，非数值标签来自库内模板配置） ----------
@@ -743,6 +748,7 @@ def build_view(db_path=DEFAULT_DB):
             vals_s = '、'.join(fmt(b['v']) for b in reg_obj['planBars'])
             texts['planSub'] = f"本图列示 {len(reg_obj['planBars'])} 个规模项（{vals_s} 万吨/年，单位口径见图内标签），颜色对应推进确定性见色块图例；未投产规划不计入在产供给"
         reg_obj['texts'] = texts
+        reg_obj['v2'] = R2D.build_region_v2(conn, slug, last_per, y_cur, upto_ytd, overview['usgsComparisonYear'])
         # 月度横轴说明动态年份（值与当前模板一致）
         reg_obj['monthlyNote'] = f'月份（{y_prev} 年各月 → {y_cur} 年各月；来源：IAI 官方月度导出）'
 

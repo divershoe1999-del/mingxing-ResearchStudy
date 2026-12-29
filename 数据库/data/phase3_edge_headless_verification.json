@@ -1,0 +1,72 @@
+{
+  "edgeBinary": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+  "pages": {
+    "europe": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "gcc": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "asiaExCn": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "northAmerica": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "southAmerica": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "africa": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    },
+    "oceania": {
+      "renderer": "region_v2",
+      "impactBodyRows": 6,
+      "hasSixKindText": true
+    }
+  },
+  "browserRollbackTest": {
+    "europe": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "gcc": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "asiaExCn": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "northAmerica": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "southAmerica": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "africa": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    },
+    "oceania": {
+      "scriptSwitchedBackTo": "region.js",
+      "edgeRenderOk": true
+    }
+  },
+  "overviewContribTableRendered": true,
+  "mixedGrayStateEurV2GccLegacyOk": true
+}

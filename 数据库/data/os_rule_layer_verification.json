@@ -1,7 +1,7 @@
 {
   "allPassed": true,
   "dbSha256Unchanged": true,
-  "dbSha256": "8905e9b9da87e7cef7f74a080cb5a118447a0a38957053a1ff410530d3a99121",
+  "dbSha256": "772d84c167eff0c20a1f31c8f9ff384d55f95e551649894085b1ef05fc2f2825",
   "sqlChecks": {
     "v_os_quality_gate": {
       "rowCount": 0,

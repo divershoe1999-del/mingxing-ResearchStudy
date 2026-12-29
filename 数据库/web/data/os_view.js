@@ -2310,7 +2310,205 @@ window.OS_VIEW_DATA = {
     "pos_sum": 5.4
    }
   ],
-  "reviewDueCount": 93
+  "reviewDueCount": 93,
+  "contribEvents": [
+   {
+    "id": 1469,
+    "region_code": "asiaExCn",
+    "place": "印度",
+    "tonnage_kind": "conditional_future",
+    "value": 300.0,
+    "unit": "万吨/年",
+    "display_period": "2026-03-31",
+    "item": "Vedanta 奥里萨邦 Dhenkanal/Rayagada 绿地 3 MTPA 电解铝项目",
+    "org": "Vedanta Aluminium Metal Limited",
+    "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/",
+    "tonnage_label": "远期 / 条件性规划",
+    "tonnage_note": "远期条件性规划，未满足前提不计供给增量"
+   },
+   {
+    "id": 1425,
+    "region_code": "gcc",
+    "place": "阿联酋",
+    "tonnage_kind": "snapshot_shock",
+    "value": -150.0,
+    "unit": "万吨/年",
+    "display_period": "2026-03-28",
+    "item": "EGA Al Taweelah 遇袭受损，全厂设施进入紧急停产",
+    "org": "Emirates Global Aluminium（EGA）",
+    "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+    "tonnage_label": "时点冲击规模（单列跟踪）",
+    "tonnage_note": "时点冲击名义规模，跟踪恢复、不叠加进子集"
+   },
+   {
+    "id": 1470,
+    "region_code": "asiaExCn",
+    "place": "印度尼西亚",
+    "tonnage_kind": "conditional_future",
+    "value": 100.0,
+    "unit": "万吨/年",
+    "display_period": "官网里程碑（2026-12 核）",
+    "item": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）",
+    "org": "PT Alamtri Minerals Indonesia Tbk（ADMR）",
+    "url": "https://adarominerals.id/pages/view/sejarah.html",
+    "tonnage_label": "远期 / 条件性规划",
+    "tonnage_note": "远期条件性规划，未满足前提不计供给增量"
+   },
+   {
+    "id": 1496,
+    "region_code": "northAmerica",
+    "place": "美国",
+    "tonnage_kind": "conditional_future",
+    "value": 75.0,
+    "unit": "万吨/年",
+    "display_period": "2026-01-26 / 2026-11-05",
+    "item": "EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂",
+    "org": "Century Aluminum Company（SEC EDGAR）",
+    "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+    "tonnage_label": "远期 / 条件性规划",
+    "tonnage_note": "远期条件性规划，未满足前提不计供给增量"
+   },
+   {
+    "id": 1467,
+    "region_code": "asiaExCn",
+    "place": "印度尼西亚",
+    "tonnage_kind": "ongoing_nominal",
+    "value": 60.0,
+    "unit": "万吨/年",
+    "display_period": "2026-02-06",
+    "item": "INALUM Mempawah 铝冶炼厂 60 万吨/年动工",
+    "org": "PT INALUM (Persero)",
+    "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah",
+    "tonnage_label": "进行中 / 在建名义规模",
+    "tonnage_note": "进行中名义规模，未全部兑现；不与已兑现混加"
+   },
+   {
+    "id": 1570,
+    "region_code": "africa",
+    "place": "莫桑比克",
+    "tonnage_kind": "realized_delta",
+    "value": -58.0,
+    "unit": "万吨/年",
+    "display_period": "2026-03-15（公告 2026-03-16）",
+    "item": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养",
+    "org": "South32 Limited（ASX / LSE / JSE 市场公告）",
+    "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0",
+    "tonnage_label": "当期已兑现增减（子集）",
+    "tonnage_note": "已核子集小计（万吨/年），非全量净平衡"
+   },
+   {
+    "id": 1378,
+    "region_code": "europe",
+    "place": "俄罗斯",
+    "tonnage_kind": "conditional_future",
+    "value": 53.6,
+    "unit": "万吨/年",
+    "display_period": "2025-12-31（年报时点）",
+    "item": "Taishet 冶炼厂二期（第二阶段）新建项目",
+    "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+    "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+    "tonnage_label": "远期 / 条件性规划",
+    "tonnage_note": "远期条件性规划，未满足前提不计供给增量"
+   },
+   {
+    "id": 1473,
+    "region_code": "asiaExCn",
+    "place": "印度尼西亚",
+    "tonnage_kind": "in_shell",
+    "value": 50.0,
+    "unit": "万吨/年",
+    "display_period": "2025 年末起调试",
+    "item": "KAI 北加里曼丹一期 50 万吨/年调试爬坡（装机内规模）",
+    "org": "PT Alamtri Minerals Indonesia Tbk（ADMR）",
+    "url": "https://adarominerals.id/pages/view/sejarah.html",
+    "tonnage_label": "装机内爬坡与项目内置换",
+    "tonnage_note": "已含现有装机或项目内净置换，不外推为新增长"
+   },
+   {
+    "id": 1474,
+    "region_code": "asiaExCn",
+    "place": "印度尼西亚",
+    "tonnage_kind": "in_shell",
+    "value": 48.0,
+    "unit": "万吨/年",
+    "display_period": "2026-11-25（LME 公告）",
+    "item": "HCAI Morowali 厂 48 万吨/年装机（LME 公告口径，补原稿漏计）",
+    "org": "伦敦金属交易所（LME）",
+    "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf",
+    "tonnage_label": "装机内爬坡与项目内置换",
+    "tonnage_note": "已含现有装机或项目内净置换，不外推为新增长"
+   },
+   {
+    "id": 1472,
+    "region_code": "asiaExCn",
+    "place": "印度",
+    "tonnage_kind": "in_shell",
+    "value": 43.5,
+    "unit": "万吨/年",
+    "display_period": "FY2026 起（年报核）",
+    "item": "BALCO 43.5 万吨新线调试爬坡（装机内规模）",
+    "org": "Bharat Aluminium Co.（BALCO）",
+    "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf",
+    "tonnage_label": "装机内爬坡与项目内置换",
+    "tonnage_note": "已含现有装机或项目内净置换，不外推为新增长"
+   },
+   {
+    "id": 1468,
+    "region_code": "asiaExCn",
+    "place": "印度",
+    "tonnage_kind": "ongoing_nominal",
+    "value": 37.4,
+    "unit": "万吨/年",
+    "display_period": "2026-01-27（分期见 Q2 演示）",
+    "item": "Hindalco Aditya 冶炼厂扩建（取分期 37.4，BSE 约数 36）",
+    "org": "Hindalco Industries（BSE/NSE 法定披露）",
+    "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf",
+    "tonnage_label": "进行中 / 在建名义规模",
+    "tonnage_note": "进行中名义规模，未全部兑现；不与已兑现混加"
+   },
+   {
+    "id": 1424,
+    "region_code": "gcc",
+    "place": "巴林",
+    "tonnage_kind": "snapshot_shock",
+    "value": -30.84,
+    "unit": "万吨/年",
+    "display_period": "2026-03-15",
+    "item": "Alba 启动 Reduction Lines 1, 2 and 3 受控安全停产",
+    "org": "Alba",
+    "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3",
+    "tonnage_label": "时点冲击规模（单列跟踪）",
+    "tonnage_note": "时点冲击名义规模，跟踪恢复、不叠加进子集"
+   },
+   {
+    "id": 1426,
+    "region_code": "gcc",
+    "place": "卡塔尔",
+    "tonnage_kind": "snapshot_shock",
+    "value": -25.92,
+    "unit": "万吨/年",
+    "display_period": "2026-03-12",
+    "item": "Qatalum 受控减产，确认维持约 60% 产能运行",
+    "org": "Norsk Hydro",
+    "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+    "tonnage_label": "时点冲击规模（单列跟踪）",
+    "tonnage_note": "时点冲击名义规模，跟踪恢复、不叠加进子集"
+   },
+   {
+    "id": 1500,
+    "region_code": "northAmerica",
+    "place": "美国",
+    "tonnage_kind": "stock_base",
+    "value": -25.2,
+    "unit": "万吨/年",
+    "display_period": "2026-02-02",
+    "item": "Century Hawesville 冶炼厂出售给 TeraWulf 关联方改建数据中心",
+    "org": "Century Aluminum Company（SEC EDGAR）",
+    "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+    "tonnage_label": "存量闲置基数及闲置退出",
+    "tonnage_note": "存量基数或永久退出闲置，不是当期流量"
+   }
+  ]
  },
  "regions": {
   "europe": {
@@ -3349,6 +3547,1534 @@ window.OS_VIEW_DATA = {
     "monthlySub": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 62.6 万吨（同比 +7.2%）",
     "planSub": "本图列示 4 个规模项（8.9、7.5、10、53.6 万吨/年，单位口径见图内标签），颜色对应推进确定性见色块图例；未投产规划不计入在产供给"
    },
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "project_target_window",
+      "item_key": "SE_cappol:europe:0",
+      "title": "Slovalco 首批 7.5 万吨闲置产能重启（1 亿欧元投资）",
+      "due_date": "2026-12-31",
+      "date_precision": "day",
+      "days_delta": 2,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:europe:2",
+      "title": "Taishet 冶炼厂二期（第二阶段）新建项目",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:europe:6",
+      "title": "Nadvoitsy（NAZ）电解装置冻结停产",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:europe:1",
+      "title": "12 月新修 833/2014 条例未改动原铝 3cg/3ch 配额条款；新增对俄出口氧化铝（CN 2818 20 00）季度报告义务（首报 2027-03-19）",
+      "due_date": "2026-12-18",
+      "date_precision": "day",
+      "days_delta": -11,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:europe:2",
+      "title": "确认 Slovalco 重启正在支撑铝产量增长；挪威冶炼厂产量年初至今 +6% 达纪录水平",
+      "due_date": "2026-11-25",
+      "date_precision": "day",
+      "days_delta": -34,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:europe:5",
+      "title": "Century Grundartangi 故障减产及恢复近满产",
+      "due_date": "2026-09-30",
+      "date_precision": "quarter",
+      "days_delta": -90,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 20,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 62.6,
+     "m_yoy": 7.2,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 683.1,
+     "ytd_yoy": 5.9,
+     "cap_n": 10,
+     "cap_sum": 827.95,
+     "cap_pmin": "2025-01",
+     "cap_pmax": "2026-12-25",
+     "usgs_cap_n": 3,
+     "usgs_cap_sum": 642.0,
+     "same_cov_n": 3,
+     "same_cov_cur": 643.65,
+     "same_cov_usgs": 642.0,
+     "same_cov_ratio": 100.3,
+     "reboot_idle": 18.5,
+     "perm_idle_exit": 0.0,
+     "ongoing_sum": 7.5,
+     "realized_sum": 8.9,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "RU",
+      "name": "俄罗斯",
+      "value": 407.25,
+      "unit": "万吨/年",
+      "period": "2025-01",
+      "display_period": "官网产能页 + 2025 年报",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：407.25｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（RUSAL 俄境内 9 家并表厂官网产能加总）（俄罗斯）｜在产说明：整体正常运营（全国精确在产产能未单列）｜状态：9 个在产厂加总；另有 Nadvoitsy 电解冻结（吨数未列）与 BoAZ 50% 合营一期 29.8 未并入本基数｜本库按 RUSAL 官网 9 个运行冶炼厂产能页加总（100.6+102.4+54.2+21.5+41.9+29.7+42.85+7.2+6.9=407.25 万吨/年；Taishet 取年报 42.85）；USGS 2025e 全国年末产能对照为 408.0 万吨/年（含口径/时点微差）。2025 这 9 厂实际原铝产量加总 380.9 万吨（产量≠产能，不画在产能柱上）。｜时点说明：官网产能页 + 2025 年报",
+      "source_label": "国家汇总（RUSAL 俄境内 9 家并表厂官网产能加总）",
+      "seg_run": 407.25,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 407.25,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 408.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 390.0,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+      "assets": [
+       {
+        "code": "RU_TAISHEK",
+        "name_zh": "Taishet 冶炼厂二期",
+        "name_en": "Taishet Aluminium Smelter Phase 2",
+        "operator_label": "Taishet Aluminium Smelter Phase 2",
+        "power_type": "hydro",
+        "status": "planned",
+        "brief_zh": "俄罗斯新西伯利亚州水电铝二期扩建项目",
+        "ref_cap": 53.6,
+        "ref_period": "待定（未批动工）",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf"
+       }
+      ]
+     },
+     {
+      "country_code": "NO",
+      "name": "挪威",
+      "value": 148.4,
+      "unit": "万吨/年",
+      "period": "2026-07",
+      "display_period": "Hydro 2025 年报 / Alcoa 2026Q3",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：148.4｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（Hydro 118.9 + Alcoa 两厂 29.5）（挪威）｜在产说明：正常在产（两家电解业务均正常运营）｜状态：全部在产；Alcoa Lista 3.1 万吨线已于 2026Q2 完成重启｜本库按公司一手产能加总：Hydro 年报 p.302 电解产能 5 厂+Technology 中试线合计 118.9 万吨/年（不含铸造/再生）+ Alcoa Q3 10-Q 的 Mosjøen 20.0 + Lista 9.5 = 29.5 万吨/年；USGS 全国年末产能对照 146.0 万吨/年（USGS 估计与舍入口径）。｜时点说明：Hydro 2025 年报 / Alcoa 2026Q3",
+      "source_label": "国家汇总（Hydro 118.9 + Alcoa 两厂 29.5）",
+      "seg_run": 148.4,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 148.4,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 146.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 130.0,
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/annual-report/ar-2025/integrated-annual-report-2025.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "IS",
+      "name": "冰岛",
+      "value": 88.0,
+      "unit": "万吨/年",
+      "period": "2026-07",
+      "display_period": "USGS 2026（产能）/ 2026Q3（状态）",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：88.0｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（USGS 年末产能口径）（冰岛）｜在产说明：基本满产（Grundartangi 已恢复接近满产）｜状态：Alcoa 35.1 无受限；Century 32.0 于 2026Q3 恢复至接近满产；ISAL（力拓）年产约 21 万吨产出量级｜建成柱取 USGS MCS 2026 年末产能 880 kt（88.0 万吨/年）；三家公司对照：Alcoa Fjarðaál 35.1（10-Q Nameplate）+ Century Grundartangi 32.0（10-K 运营产能）+ Rio Tinto ISAL（官网写 produces approximately 210,000 t，欧洲总览页写 202,000 t 产出表述），35.1+32.0+约21≈88.1 量级吻合。注意 ISAL 是力拓资产而非 RUSAL。｜时点说明：USGS 2026（产能）/ 2026Q3（状态）",
+      "source_label": "国家汇总（USGS 年末产能口径）",
+      "seg_run": 88.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 88.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 88.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 75.0,
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "FR",
+      "name": "法国",
+      "value": 44.5,
+      "unit": "万吨/年",
+      "period": "2026-12-22",
+      "display_period": "2026-06 产能口径 / 2026-12-22 股权状态",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：约44.5｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（Dunkerque 约 30 + TRIMET Saint-Jean 14.5）（法国）｜在产说明：在产（公司公告年产量规模口径加总）｜状态：两厂均在产；Dunkerque 现股东为私募 AIP，Alba 收购已获 FSR 批准但尚未交割｜按两家公司在产公告规模加总：Aluminium Dunkerque 公告原文 produces approximately 300,000 tonnes annually（约 30.0 万吨，欧盟最大原铝厂，非 Alcoa 资产）+ TRIMET Saint-Jean-de-Maurienne 14.5 万吨（2025-01 公司称电解炉已全部恢复）。builtNum=44.5 为约数加总，页面展示保留「约」。｜时点说明：2026-06 产能口径 / 2026-12-22 股权状态",
+      "source_label": "国家汇总（Dunkerque 约 30 + TRIMET Saint-Jean 14.5）",
+      "seg_run": 44.5,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 44.5,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.albasmelter.com/en/article/alba-acquires-aluminium-dunkerque",
+      "assets": [
+       {
+        "code": "FR_DUNKERQUE",
+        "name_zh": "Dunkerque 铝厂",
+        "name_en": "Aluminium Dunkerque",
+        "operator_label": "Aluminium Dunkerque",
+        "power_type": "grid",
+        "status": "operating",
+        "brief_zh": "法国北部铝厂，涉及 Alba/AIP 股权收购审批事项",
+        "ref_cap": null,
+        "ref_period": null,
+        "url": "https://www.albasmelter.com/en/article/alba-acquires-aluminium-dunkerque"
+       }
+      ]
+     },
+     {
+      "country_code": "DE",
+      "name": "德国",
+      "value": 41.0,
+      "unit": "万吨/年",
+      "period": "2026-01",
+      "display_period": "2026（ASI 审核）",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：41.0｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（TRIMET Essen / Hamburg / Voerde）（德国）｜在产说明：在产（2026 ASI 审核覆盖在运电解生产）｜状态：批复产能口径在产；注意 41.0 批复产能 ≠ 新闻稿计划年产量约 39.5 万吨｜TÜV NORD ASI 2026 审核报告分厂批复年产能加总：Essen 18.0 + Voerde 9.5 + Hamburg 13.5（原文 produces 135,000 t annually）= 41.0 万吨/年。排除 Hamm 新基地（2026 年 10 月启用的 4 万吨/年废铝分选中心，非原铝厂）。｜时点说明：2026（ASI 审核）",
+      "source_label": "国家汇总（TRIMET Essen / Hamburg / Voerde）",
+      "seg_run": 41.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 41.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.trimet.eu/fileadmin/downloads/de/zertifikate/TRIMET_ASI_CERTIFICATION_PERFORMANCE_STANDARD.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "RO",
+      "name": "罗马尼亚",
+      "value": 26.5,
+      "unit": "万吨/年",
+      "period": "2026-06-30",
+      "display_period": "2026-06-30",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：26.5｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（ALRO Slatina，唯一大型原铝厂）（罗马尼亚）｜在产说明：约8.0（26.5−18.5）｜状态：6 个电解车间停 4 个：18.5 万吨自 2022 年起战略停产闲置｜BVB 2026 半年报原文：electrolytic aluminium 265,000 tpa（26.5 万吨/年），其中 185,000 tpa（18.5 万吨/年）idle since 2022 by strategic decision；在产约 8.0 为本库 26.5−18.5 推算。不含 12.4 万吨再生铝与 31.3 万吨铸造产能。罗马尼亚属 IAI ** 未报告国，产量不计入 IAI 欧洲列。｜时点说明：2026-06-30",
+      "source_label": "国家汇总（ALRO Slatina，唯一大型原铝厂）",
+      "seg_run": 8.0,
+      "seg_restart": null,
+      "seg_idle": 18.5,
+      "seg_sum": 26.5,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf",
+      "assets": [
+       {
+        "code": "RO_ALRO",
+        "name_zh": "ALRO Slatina 铝厂",
+        "name_en": "ALRO Slatina",
+        "operator_label": "ALRO Slatina",
+        "power_type": "grid",
+        "status": "curtailed",
+        "brief_zh": "罗马尼亚铝厂，部分电解车间处于战略停产闲置状态",
+        "ref_cap": -18.5,
+        "ref_period": "2026-06-30",
+        "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf"
+       }
+      ]
+     },
+     {
+      "country_code": "ES",
+      "name": "西班牙",
+      "value": 22.8,
+      "unit": "万吨/年",
+      "period": "2026-09-30",
+      "display_period": "2026-09-30",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：22.8｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（Alcoa San Ciprián）（西班牙）｜在产说明：22.8（10-Q Curtailed = 0）｜状态：2026-04-07 已完成全部重启（2025 年末尚闲置 8.1 万吨）｜Alcoa Q3 2026 10-Q Capacity−Curtailed = 228−0 kmt = 22.8 万吨/年，为西班牙原铝主体（Alcoa 在西班牙仅此一家原铝电解厂）；2026-08-01 起 Alcoa 100% 持股。｜时点说明：2026-09-30",
+      "source_label": "国家汇总（Alcoa San Ciprián）",
+      "seg_run": 22.8,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 22.8,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "assets": []
+     },
+     {
+      "country_code": "GR",
+      "name": "希腊",
+      "value": 19.0,
+      "unit": "万吨/年",
+      "period": "2026-12-25",
+      "display_period": "官网现行产能页",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：>19.0｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（METLEN Aluminium of Greece）（希腊）｜在产说明：在产（精确在产产能未单列）｜状态：正常在产（9M 2026 原铝产量 13.5 万吨）｜官网工厂页原文 annual production capacity that exceeds 190,000 tons of aluminium（超过 19 万吨/年）：图中 19.0 为下限基准绘图值、柱上标注「>19.0」，非精确上限；氧化铝 86.5 万吨另列，不计入。｜时点说明：官网现行产能页",
+      "source_label": "国家汇总（METLEN Aluminium of Greece）",
+      "seg_run": 19.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 19.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.metlengroup.com/what-we-do/metallurgy-sector/aluminium-of-greece/",
+      "assets": []
+     },
+     {
+      "country_code": "SK",
+      "name": "斯洛伐克",
+      "value": 17.5,
+      "unit": "万吨/年",
+      "period": "2026-11-25",
+      "display_period": "2026-11-25（进展）",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：17.5｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（Slovalco，Hydro 55.3% 并表）（斯洛伐克）｜在产说明：首批 7.5 重启推进中（未给精确在产吨数）｜状态：2023-02 电解曾全停；首批 7.5 万吨重启进行中，剩余约 10 万吨条件性待定｜总产能取公司 2026 复产公告一致的 17.5 万吨/年口径（Hydro 2025 年报 p.302 附表列 18.2 万吨，差 0.7 万吨无脚注解释，已在文字并列）；拆为公告明确披露的首批重启 7.5 万吨与剩余约 10.0 万吨（17.5−7.5），两段性质不同：前者重启推进中，后者须 2030 年后框架条件与额外电力合同。｜时点说明：2026-11-25（进展）",
+      "source_label": "国家汇总（Slovalco，Hydro 55.3% 并表）",
+      "seg_run": null,
+      "seg_restart": 7.5,
+      "seg_idle": 10.0,
+      "seg_sum": 17.5,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+      "assets": [
+       {
+        "code": "SK_SLOVALCO",
+        "name_zh": "Slovalco 铝厂",
+        "name_en": "Slovalco",
+        "operator_label": "Slovalco",
+        "power_type": "grid",
+        "status": "partial_restart",
+        "brief_zh": "斯洛伐克铝厂，首批闲置产能重启投资已启动",
+        "ref_cap": 7.5,
+        "ref_period": "2026-Q4",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/"
+       }
+      ]
+     },
+     {
+      "country_code": "SE",
+      "name": "瑞典",
+      "value": 13.0,
+      "unit": "万吨/年",
+      "period": "2025-01",
+      "display_period": "官网现行产能 / 2025 产量",
+      "caliber": "[reg:europe] 建成/批复产能展示原文：13.0（约）｜地区子页：欧洲（含俄罗斯，可比拼接）｜国家汇总（KUBAL，RUSAL 旗下）（瑞典）｜在产说明：在产（2025 原铝产量 10.8 万吨）｜状态：正常在产（瑞典唯一原铝厂；3 万吨在建再生铝重熔设施不计入）｜KUBAL 官网 Quick facts 原文 yearly production capacity is approximately 130,000 tonnes（约 13.0 万吨/年；历史段 14.5 万、RUSAL 页 13.5 万为不同表述已存信源备注）。2025 原铝产量 10.8 万吨（RUSAL 年报 p.45）。虽在欧盟境内生产（计入 IAI Sweden 列），但归属 RUSAL 集团。｜时点说明：官网现行产能 / 2025 产量",
+      "source_label": "国家汇总（KUBAL，RUSAL 旗下）",
+      "seg_run": 13.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 13.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://kubikenborgaluminium.se/en/about-us",
+      "assets": []
+     }
+    ],
+    "coveredCountryCount": 10,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "RU",
+      "name": "俄罗斯",
+      "out_value": 390.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 408.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "NO",
+      "name": "挪威",
+      "out_value": 130.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 146.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "IS",
+      "name": "冰岛",
+      "out_value": 75.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 88.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "RU",
+      "name": "俄罗斯",
+      "out_value": 390.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 408.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "NO",
+      "name": "挪威",
+      "out_value": 130.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 146.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "IS",
+      "name": "冰岛",
+      "out_value": 75.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 88.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "RU",
+      "name": "俄罗斯",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 53.6
+     },
+     {
+      "country_code": "SK",
+      "name": "斯洛伐克",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 10.0
+     },
+     {
+      "country_code": "SK",
+      "name": "斯洛伐克",
+      "tonnage_kind": "ongoing_nominal",
+      "n": 1,
+      "sum_value": 7.5
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1378,
+      "tonnage_kind": "conditional_future",
+      "value": 53.6,
+      "unit": "万吨/年",
+      "display_period": "2025-12-31（年报时点）",
+      "period": "2025-12-31",
+      "item": "Taishet 冶炼厂二期（第二阶段）新建项目",
+      "country_name": "俄罗斯",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf"
+     },
+     {
+      "id": 1377,
+      "tonnage_kind": "conditional_future",
+      "value": 10.0,
+      "unit": "万吨/年",
+      "display_period": "2026-07-01",
+      "period": "2026-07-01",
+      "item": "Slovalco 剩余闲置产能远期重启",
+      "country_name": "斯洛伐克",
+      "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/"
+     },
+     {
+      "id": 1376,
+      "tonnage_kind": "ongoing_nominal",
+      "value": 7.5,
+      "unit": "万吨/年",
+      "display_period": "2026-07-01 公告（11-25 进展）",
+      "period": "2026-07-01",
+      "item": "Slovalco 首批 7.5 万吨闲置产能重启（1 亿欧元投资）",
+      "country_name": "斯洛伐克",
+      "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/"
+     }
+    ],
+    "inShellRefSum": null,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 1,
+      "sum_value": 8.9,
+      "items": [
+       {
+        "id": 1379,
+        "country_name": "—",
+        "value": 8.9,
+        "unit": "万吨/年",
+        "display_period": "2026-04-07 / 2026Q2",
+        "period": "2026-Q2",
+        "item": "Alcoa 欧洲停产产能恢复（San Ciprián 与 Lista 闲置清零）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 1,
+      "sum_value": 7.5,
+      "items": [
+       {
+        "id": 1376,
+        "country_name": "斯洛伐克",
+        "value": 7.5,
+        "unit": "万吨/年",
+        "display_period": "2026-07-01 公告（11-25 进展）",
+        "period": "2026-07-01",
+        "item": "Slovalco 首批 7.5 万吨闲置产能重启（1 亿欧元投资）",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 1,
+      "sum_value": -18.5,
+      "items": [
+       {
+        "id": 1380,
+        "country_name": "罗马尼亚",
+        "value": -18.5,
+        "unit": "万吨/年",
+        "display_period": "2026-06-30（期末）",
+        "period": "2026-06-30",
+        "item": "ALRO Slatina 4/6 电解车间战略停产闲置",
+        "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 2,
+      "sum_value": 63.6,
+      "items": [
+       {
+        "id": 1378,
+        "country_name": "俄罗斯",
+        "value": 53.6,
+        "unit": "万吨/年",
+        "display_period": "2025-12-31（年报时点）",
+        "period": "2025-12-31",
+        "item": "Taishet 冶炼厂二期（第二阶段）新建项目",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf"
+       },
+       {
+        "id": 1377,
+        "country_name": "斯洛伐克",
+        "value": 10.0,
+        "unit": "万吨/年",
+        "display_period": "2026-07-01",
+        "period": "2026-07-01",
+        "item": "Slovalco 剩余闲置产能远期重启",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/"
+       }
+      ]
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": [
+       {
+        "id": 8,
+        "event_key": "SE_cappol:europe:7",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2025-01-01",
+        "end_date": "2025-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "RUSAL Modernisation Project 电解槽环保技改",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+        "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 9,
+        "event_key": "SE_cappol:europe:8",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2025-03-19",
+        "end_date": "2025-03-19",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "欧委会《欧洲钢铁与金属行动计划》ICC 与能源政策框架",
+        "url": "https://single-market-economy.ec.europa.eu/publications/european-steel-and-metals-action-plan_en",
+        "org": "欧盟委员会（Directorate-General for Internal Market / Commission Communication）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 10,
+        "event_key": "SE_cappol:europe:9",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-01-01",
+        "end_date": "2026-01-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "eu",
+        "title": "欧盟 CBAM 正式机制生效（间接影响产能经济性）",
+        "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+        "org": "欧盟委员会 Taxation and Customs Union（DG TAXUD）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 22,
+        "event_key": "SE_event:europe:11",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-01-01",
+        "end_date": "2026-01-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "eu",
+        "title": "CBAM 正式机制生效：铝等六大行业进口纳入证书购买/缴销与报告义务（衔接 EU ETS 免费配额至 2034 逐步退出）",
+        "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+        "org": "欧盟委员会 Taxation and Customs Union（DG TAXUD）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 21,
+        "event_key": "SE_event:europe:10",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-02-26",
+        "end_date": "2026-02-26",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "俄原铝 27.5 万吨过渡配额期届满，进入 5 万吨旧合同尾单豁免期（仅限 2025-02-25 前合同，至 2026-12-31）",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0833-20261127",
+        "org": "欧盟理事会 / EUR-Lex（合并文本）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 6,
+        "event_key": "SE_cappol:europe:5",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-07-01",
+        "end_date": "2026-09-30",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Century Grundartangi 故障减产及恢复近满产",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+        "org": "Century Aluminum Company（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 14,
+        "event_key": "SE_event:europe:3",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-09-15",
+        "end_date": "2026-09-15",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "eu",
+        "title": "CBAM 下游商品扩围提案 COM(2025) 989 程序状态仍为 Ongoing（欧洲议会已通过一读修正案立场）",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52025PC0989",
+        "org": "欧洲议会与欧盟理事会（EUR-Lex 立法程序官方记录）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 12,
+        "event_key": "SE_event:europe:1",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-12-18",
+        "end_date": "2026-12-18",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "12 月新修 833/2014 条例未改动原铝 3cg/3ch 配额条款；新增对俄出口氧化铝（CN 2818 20 00）季度报告义务（首报 2027-03-19）",
+        "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202602846",
+        "org": "欧盟理事会（EUR-Lex 官方公报 OJ L）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 7,
+        "event_key": "SE_cappol:europe:6",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Nadvoitsy（NAZ）电解装置冻结停产",
+        "url": "https://rusal.ru/en/about/geography/nadvoitskiy-alyuminievyy-zavod/",
+        "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 24,
+        "event_key": "SE_event:europe:13",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2025-03-19",
+        "end_date": "2025-03-19",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "《欧洲钢铁与金属行动计划》发布（当时仅 14 个成员国使用间接碳成本补偿；文中援引协会数据称约 50% 原铝产能自 2021 年仍停产）",
+        "url": "https://single-market-economy.ec.europa.eu/publications/european-steel-and-metals-action-plan_en",
+        "org": "欧盟委员会（Directorate-General for Internal Market / Commission Communication）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 23,
+        "event_key": "SE_event:europe:12",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2025-12-31",
+        "end_date": "2025-12-31",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Taishet 一期 42.85 万吨/年全部电解槽投产并产出商业产品；2025 年产量 39.3 万吨（同比 +36.8%）",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+        "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 3,
+        "event_key": "SE_cappol:europe:2",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2025-12-31",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "RU",
+        "jurisdiction_scope": "country",
+        "title": "Taishet 冶炼厂二期（第二阶段）新建项目",
+        "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+        "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+        "origin_name": null,
+        "affected_name": "俄罗斯",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 4,
+        "event_key": "SE_cappol:europe:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-04-01",
+        "end_date": "2026-06-30",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Alcoa 欧洲停产产能恢复（San Ciprián 与 Lista 闲置清零）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": 8.9,
+        "shock_sum": null
+       },
+       {
+        "id": 19,
+        "event_key": "SE_event:europe:8",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-04-07",
+        "end_date": "2026-04-07",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ES",
+        "jurisdiction_scope": "country",
+        "title": "西班牙 San Ciprián 22.8 万吨/年完成全部重启；叠加挪威 Lista 3.1 万吨线 2026Q2 完成重启",
+        "url": "https://news.alcoa.com/press-releases/press-release-details/2026/Alcoa-Corporation-Reports-Second-Quarter-2026-Results/default.aspx",
+        "org": "Alcoa Corporation（公司官网新闻中心）",
+        "origin_name": null,
+        "affected_name": "西班牙",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 5,
+        "event_key": "SE_cappol:europe:4",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-06-30",
+        "end_date": "2026-06-30",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "RO",
+        "jurisdiction_scope": "country",
+        "title": "ALRO Slatina 4/6 电解车间战略停产闲置",
+        "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf",
+        "org": "ALRO S.A.（布加勒斯特证券交易所 BVB 法定披露）",
+        "origin_name": null,
+        "affected_name": "罗马尼亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 17,
+        "event_key": "SE_event:europe:6",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-07-01",
+        "end_date": "2026-07-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "宣布投资 1 亿欧元重启首批 7.5 万吨/年电解铝产能，签长期 PPA",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 20,
+        "event_key": "SE_event:europe:9",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-07-01",
+        "end_date": "2026-09-30",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IS",
+        "jurisdiction_scope": "country",
+        "title": "冰岛 Grundartangi（32 万吨/年）恢复至接近满产：2025-10 变压器故障曾减产约三分之二",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+        "org": "Century Aluminum Company（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "冰岛",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 1,
+        "event_key": "SE_cappol:europe:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-07-01",
+        "end_date": "2026-12-31",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "SK",
+        "jurisdiction_scope": "country",
+        "title": "Slovalco 首批 7.5 万吨闲置产能重启（1 亿欧元投资）",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "斯洛伐克",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 2,
+        "event_key": "SE_cappol:europe:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-07-01",
+        "end_date": "2030-12-31",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "SK",
+        "jurisdiction_scope": "country",
+        "title": "Slovalco 剩余闲置产能远期重启",
+        "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "斯洛伐克",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 15,
+        "event_key": "SE_event:europe:4",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-28",
+        "end_date": "2026-08-28",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "RO",
+        "jurisdiction_scope": "country",
+        "title": "半年报确认 Slatina 26.5 万吨/年产能中 18.5 万吨持续战略闲置（4/6 电解车间停用）；H1 电解铝产量 3.8814 万吨",
+        "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf",
+        "org": "ALRO S.A.（布加勒斯特证券交易所 BVB 法定披露）",
+        "origin_name": null,
+        "affected_name": "罗马尼亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 13,
+        "event_key": "SE_event:europe:2",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "NO",
+        "jurisdiction_scope": "country",
+        "title": "确认 Slovalco 重启正在支撑铝产量增长；挪威冶炼厂产量年初至今 +6% 达纪录水平",
+        "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "挪威",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": []
+     }
+    ],
+    "ownershipItems": [
+     {
+      "id": 11,
+      "start_date": "2026-12-22",
+      "end_date": "2026-12-22",
+      "date_precision": "day",
+      "title": "Alba 拟收购法国 Aluminium Dunkerque 获欧委会 FSR 审查批准，交易仍未交割",
+      "origin_country_code": null,
+      "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_announces_EU_Regulatory_Clearance_for_Aluminium_Dunkerque_Acquisition__22.12.2026.pdf"
+     },
+     {
+      "id": 16,
+      "start_date": "2026-08-19",
+      "end_date": "2026-08-19",
+      "date_precision": "day",
+      "title": "2026H1 集团铝产量 201.0 万吨（+4.5%）；欧洲客户收入占比降至 12%（上年同期 16%）",
+      "origin_country_code": null,
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900105.pdf"
+     },
+     {
+      "id": 18,
+      "start_date": "2026-06-02",
+      "end_date": "2026-06-02",
+      "date_precision": "day",
+      "title": "Alba 签约拟以约 22 亿美元企业价值收购 AIP 旗下 Aluminium Dunkerque（年产约 30 万吨），Bpifrance 拟投 1 亿欧元占 6%",
+      "origin_country_code": null,
+      "url": "https://www.albasmelter.com/en/article/alba-acquires-aluminium-dunkerque"
+     }
+    ],
+    "timelineSpan": {
+     "min": "2025-01-01",
+     "max": "2026-12-31"
+    },
+    "fullSpanMax": "2030-12-31",
+    "powerPrices": [
+     {
+      "id": 1368,
+      "label": "德国",
+      "country_code": "DE",
+      "value": 163.0,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1369,
+      "label": "罗马尼亚",
+      "country_code": "RO",
+      "value": 157.2,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1370,
+      "label": "意大利",
+      "country_code": "IT",
+      "value": 141.2,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1371,
+      "label": "欧盟 EU27 均值",
+      "country_code": null,
+      "value": 135.1,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1372,
+      "label": "荷兰",
+      "country_code": "NL",
+      "value": 128.0,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1373,
+      "label": "西班牙",
+      "country_code": "ES",
+      "value": 94.0,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1374,
+      "label": "法国",
+      "country_code": "FR",
+      "value": 84.7,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     },
+     {
+      "id": 1375,
+      "label": "挪威",
+      "country_code": "NO",
+      "value": 62.7,
+      "unit": "欧元/兆瓦时",
+      "period": "2026H1",
+      "display_period": "2026 H1",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4"
+     }
+    ],
+    "powerMix": [
+     {
+      "power_type": "grid",
+      "n": 3
+     },
+     {
+      "power_type": "hydro",
+      "n": 1
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 43,
+      "org": "Eurostat（欧盟统计局）",
+      "title": "Electricity prices for non-household consumers - half-yearly data（数据集 nrg_pc_205，非居民大工业 band IG：年用电 ≥150,000 MWh）",
+      "pub_date": "数据更新至 2026-10-19（最新期 2026-S1）",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 8,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "band IG（≥150,000 MWh/年）含税与征费电价 I_TAX（EUR/kWh）：EU-27 2024-S2=0.1449、2025-S1=0.1373、2025-S2=0.1336、2026-S1=0.1351；不含税费 X_TAX 2026-S1=0.1022。\n2026-S1 含税 I_TAX（X_TAX）：德国 0.1630（0.1113）、法国 0.0847（0.0705）、西班牙 0.0940（0.0752）、意大利 0.1412（0.1306）、罗马尼亚 0.1572（0.1197）、荷兰 0.1280（0.1012）。"
+       }
+      ]
+     },
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 7,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "World Smelter Production and Capacity 表单位 thousand metric tons（千吨），含 2024/2025e 产量与 2024/2025e 年末产能（Yearend capacity），e=Estimated：\n俄罗斯：产量 2024=3,880 kt（388.0 万吨）、2025e=3,900 kt（390.0 万吨）；年末产能 2024=4,080 kt、2025e=4,080 kt（408.0 万吨/年）。\n挪威：产量 2024=e1,300 kt、2025e=1,300 kt（130.0 万吨）；年末产能 2024=1,460 kt、2025e=1,460 kt（146.0 万吨/年）。\n冰岛：产量 2024=742 kt（74.2 万吨）、2025e=750 kt（75.0 万吨）；年末产能 2024=880 kt、2025e=880 kt（88.0 万吨/年）。\n其他国家合并进 Other countries（2025e 产量 7,000 kt、年末产能 11,000 kt，为全球剩余所有国家合计，绝不能当作欧洲合计）。\n正文：西班牙 San Ciprian 228,000 t/yr 冶炼厂在 2022 年停产后重启，预计 2026 年中满产（此为 USGS 2026 年 2 月撰稿时点表述；最新完成日期以 Alcoa Q2/Q3 披露 2026-04-07 为准）。\n美国 232 关税（官方美国政府概述）：2025 年 3 月 25% 并取消国别豁免；2025 年 6 月多数国家升至 50%，英国维持 25%；8 月新增 400 余个衍生品税号（仅铝含量部分征税）。\n版本核对（官方出版页 https://pubs.usgs.gov/publication/mcs2026）：Edition 记录 v1.0 2026-02 / v1.1 2026-03 / v1.2 2026-04 / v1.3 2026-05；官方目录中 mcs2026-aluminum.pdf Last modified 为 2026-02-05 18:48。\n原表 World Smelter Production and Capacity 脚注说明修订机制：Production in 2024 for Malaysia was revised significantly based on company and Government reports（证明即便上一年 2024 数也仍在修订）。"
+       }
+      ]
+     },
+     {
+      "id": 48,
+      "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+      "title": "Consolidated Report 2025（RUSAL 2025 全年年报完整版）",
+      "pub_date": "2026-04-29（港交所披露易披露日期）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "p.24（印刷页 p.45）分厂产量表（千吨 kt，2025 对 2024）：Bratsk 939/1,002；Krasnoyarsk 959/1,015；Sayanogorsk 521/531；Novokuznetsk 184/196；Irkutsk 402/423；Khakas 288/307；Taishet 393/288；Kandalaksha 54/54；Volgograd 69/68；Nadvoitsy 两年栏位空白；KUBAL（瑞典）108/109；集团合计 3,918 / 3,992 kt（−1.9%）。\n俄境内并表 9 厂 2025 产量加总 = 3,809 kt = 380.9 万吨（本库加总），加 KUBAL 108 kt 后为 3,917 kt（与总计 3,918 kt 差 1 kt 为四舍五入残差），故总计 3,918 kt 不含 BEMO 合营 BoAZ。\np.23（印刷页 p.43）：Taishet 一期年产能 428.5 kt（42.85 万吨），352 台 RA-400 电解槽（440 kA）；截至 2025 年末一期全部电解槽已投产、产出商业产品；二期规划年产 536 kt（53.6 万吨，352 台 RA-550、550 kA），仅在作出正面建设决策后实施。\np.23（印刷页 p.42–43）：Boguchany（BoAZ）一期产能 298 kt（29.8 万吨），两期总设计接近 60 万吨/年；2025 年生产铝及合金 294.265 kt（29.4265 万吨，同比少 6.96 kt）。\n子公司与合营附表：BEMO project（BOGES/BALP）持股比例 50%（与 RusHydro 合营），按权益法/合营口径处理，故 BoAZ 不并入集团 391.8 万吨表。\nNadvoitsy（NAZ）段落：厂区进行算力设备项目（安装 9,551 台计算设备、10 MW 变电站投运、65 MW Mining Hotel 在建），与官网「plant is currently frozen」一致。"
+       }
+      ]
+     },
+     {
+      "id": 51,
+      "org": "ALRO S.A.（布加勒斯特证券交易所 BVB 法定披露）",
+      "title": "ALRO Group Half-Year Report for 30 June 2026（2026 半年报，英文版自罗马尼亚约束性原文翻译）",
+      "pub_date": "2026-08-28",
+      "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "产能表（Capacities @ 30 June 2026，报告印刷页 12）：Slatina Smelting and Casting 265,000 tpa of electrolytic aluminium (4 of 6 potrooms currently idle)（电解铝 26.5 万吨/年，6 个电解车间中 4 个目前停产）；另列再生铝 124,000 tpa、原生铸造铝 313,000 tpa（均非电解产能）。\n正文：电解铝产能 265,000 tpa，其中 185,000 tpa（18.5 万吨）自 2022 年起按战略决策停产闲置（idle）→ 在产电解产能约 8.0 万吨/年（本库按 26.5−18.5 计算）。\n正文生产段：electrolytic aluminium production（电解铝产量）H1 2026 = 38,814 吨（3.8814 万吨），上年同期 H1 2025 = 35,033 吨（3.5033 万吨）。\n同报告另有回收废料产铝 51,740 吨（H1 2026，上年 54,945 吨）。Tulcea 氧化铝精炼厂 600,000 tpa 暂时停产（上游，非电解产能）。"
+       }
+      ]
+     },
+     {
+      "id": 54,
+      "org": "Norsk Hydro ASA（公司官网新闻稿）",
+      "title": "Slovalco to restart 75,000 tonnes of curtailed aluminium capacity, supplying a critical raw material for Europe",
+      "pub_date": "2026-07-01",
+      "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "Hydro 持股 55.3%、Penta Investments Group 持股 44.7%；2022 年 8 月决定停产削减。\n协议重启首段 75,000 吨/年，新闻稿明确写总年产能 175,000 吨（17.5 万吨）；投资 1 亿欧元，预计 2026Q4 开始产铝。\n重启条件：与斯洛伐克政府达成长期框架条件（含 ETS 间接碳成本补偿 ICC）并与 Vodohospodárska výstavba, š.p. 签长期商业 PPA；重启取决于欧委会批准更新后的斯洛伐克 ICC 补偿方案。\n剩余 100,000 吨（10 万吨/年）重启取决于 2030 年后的框架条件和额外电力合同。"
+       }
+      ]
+     },
+     {
+      "id": 45,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "冶炼厂 Capacity / Curtailed 表（单位 kmt）：2026-09-30 与 2026-06-30 欧洲四厂 Curtailed 均为 0（—），即 Fjarðaál 351、Lista 95、Mosjøen 200、San Ciprián 228 全部在产（合计 874 kmt）。\n2025-09-30 对照：San Ciprián Curtailed 163 kmt（在产仅 65 kmt）、Lista Curtailed 10 kmt。\n脚注 4：Lista 3.1 万吨（31 kmt）产线重启于 2026Q2 完成；脚注 5：San Ciprián 因 2025 年 4 月西班牙大停电暂停后于 2025Q3 恢复重启，最终于 2026-04-07 完成重启。\nNote C：2026-07-01 可转债转换后持股升至 90.78%，2026-08-01 收购 Trento EQT 剩余股权，San Ciprián 成为 Alcoa 100% 持有。"
+       }
+      ]
+     },
+     {
+      "id": 47,
+      "org": "Century Aluminum Company（SEC EDGAR）",
+      "title": "Form 10-Q for quarterly period ended September 30, 2026（Grundartangi Equipment Failure）",
+      "pub_date": "2026Q3 季报（对应期末 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "2025 年 10 月 Grundartangi 变压器单元故障导致两条产线之一临时停产，冶炼厂产量暂时减少约三分之二。\n2026-09-30 止的三个月（2026Q3）内，Grundartangi 产量已恢复至接近满产（returned to near full production），另一条产线不受影响保持满产；保险回收截至 2026-09-30 已达 101.6 百万美元。"
+       }
+      ]
+     },
+     {
+      "id": 55,
+      "org": "Norsk Hydro ASA（公司官网新闻稿）",
+      "title": "Hydro Investor Day 2026: Defining the future of aluminium, turning leadership into growth",
+      "pub_date": "2026-11-25",
+      "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "最新 2026-11-25 表述：挪威冶炼厂产量年初至今（YTD）增长 6% 并达纪录水平；The Slovalco restart and the Qatalum ramp up to around 70 percent of capacity, are supporting higher aluminium production throughout the global portfolio（Slovalco 重启已在支撑铝产量增长）。"
+       }
+      ]
+     },
+     {
+      "id": 63,
+      "org": "Aluminium Bahrain B.S.C.（Alba 官网）",
+      "title": "Bahrain's Alba Acquires Aluminium Dunkerque, the EU's Largest Aluminium Smelter, for USD 2.2 Billion",
+      "pub_date": "2026-06-02",
+      "url": "https://www.albasmelter.com/en/article/alba-acquires-aluminium-dunkerque",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "交易估值约 22 亿美元（企业价值口径，现金支付、银团全额包销融资），交割时 Alba 收购 100% 股权。\n现股东（current owners）：American Industrial Partners（AIP）——因此该厂不在 Alcoa 10-K/10-Q 冶炼厂产能表中（Alcoa 全球 11 家电解厂清单已无 Dunkerque）。\nBpifrance 拟资本投资 1 亿欧元，对应交割后 6% 股权（须满足常规审批）。\n产能/产出表述：Located in Loon-Plage in the Dunkerque region, the smelter produces approximately 300,000 tonnes of aluminium annually（欧盟最大原铝厂）。"
+       }
+      ]
+     },
+     {
+      "id": 67,
+      "org": "欧盟委员会 Taxation and Customs Union（DG TAXUD）",
+      "title": "Carbon Border Adjustment Mechanism (CBAM) 官方专题页",
+      "pub_date": "官网现行页（2026 年页面标注更新于 2026-07-27，本次 2026-12-25 核对）",
+      "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "CBAM applies in its definitive regime from 1 January 2026：正式期自 2026-01-01 起适用，包含进口商授权、报告、购买与缴销对应进口货物隐含排放的 CBAM 证书义务。\n覆盖六大行业：水泥、钢铁、铝（aluminium）、化肥、电力、氢。"
+       }
+      ]
+     },
+     {
+      "id": 69,
+      "org": "欧盟委员会（Directorate-General for Internal Market / Commission Communication）",
+      "title": "A European Steel and Metals Action Plan — COM(2025) 125 final",
+      "pub_date": "2025-03-19",
+      "url": "https://single-market-economy.ec.europa.eu/publications/european-steel-and-metals-action-plan_en",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "政策框架（官方文件本身为 primary）：六大支柱包括可负担清洁能源、防止碳泄漏（2026 起 CBAM 财务义务与 EU ETS 免费配额至 2034 逐步退出挂钩）、保护欧洲工业产能（贸易救济、反规避、“melted and poured”原产地追溯评估）、循环利用、工业岗位与低碳脱碳项目投资去风险。\n间接碳成本补偿现状（p.5）：State Aid Guidelines for ETS indirect cost compensation 覆盖部分钢与金属行业，当时只有 14 个成员国使用该机制。\n铝行业政策表述（p.9–10）：铝生产商过去十年失去大量市场份额，“around 50% of primary production capacity remains curtailed since 2021”；欧委会称已开始收集证据准备在收到充分论证请求后立即发起铝保障措施调查；美国 25% 铝关税（2025-03-12 起）带来贸易转移风险。"
+       }
+      ]
+     },
+     {
+      "id": 50,
+      "org": "United Company RUSAL, IPJSC（香港交易所披露易法定公告）",
+      "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED 30 JUNE 2026",
+      "pub_date": "2026-08-19",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900105.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "2026 上半年 RUSAL 生产铝 2.010 百万吨（201.0 万吨），同比 1H 2025 的 1.924 百万吨（192.4 万吨）增长 4.5%。\n收入地区分布（Interim Report）：1H 2026 欧洲客户收入 983 百万美元、占总收入 8,338 百万美元的 12%（1H 2025 为 1,251 百万美元、7,520 百万美元的 16%）。\n生产设施进展：克拉斯诺亚尔斯克冶炼厂现代电解生产新设施及脱硫厂继续建设；Bratsk 第 14 套高效干法气体净化系统投运；Irkutsk 第 6 套气体净化装置投运。"
+       }
+      ]
+     },
+     {
+      "id": 52,
+      "org": "Aluminium Bahrain B.S.C.（致巴林交易所的重大事项披露）",
+      "title": "Disclosure of Material Information — Alba announces EU Regulatory Clearance for Aluminium Dunkerque Acquisition",
+      "pub_date": "2026-12-22",
+      "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_announces_EU_Regulatory_Clearance_for_Aluminium_Dunkerque_Acquisition__22.12.2026.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "原文：Aluminium Bahrain B.S.C. (\"Alba\") announces that its proposed acquisition of Aluminium Dunkerque has received clearance from the European Commission under the European Union's Foreign Subsidies Regulation.\n原文续：Alba will continue to progress the remaining steps towards completion of the transaction —— 说明 FSR 已获批但交易尚未完成交割。"
+       }
+      ]
+     },
+     {
+      "id": 53,
+      "org": "Norsk Hydro ASA（公司官网年报）",
+      "title": "Integrated Annual Report 2025（p.302 Production capacity: Hydro Aluminium Metal 附表）",
+      "pub_date": "2026（2025 财年年报）",
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/annual-report/ar-2025/integrated-annual-report-2025.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "第 302 页表头：Electrolysis capacity (kmt) | Casthouse capacity (kmt) | Primary aluminium production (kmt) | Casthouse production (kmt)。脚注 1：部分持股公司产能与产量按 Hydro 比例份额列示，但 Slovalco 与 Albras 的产量和财务全额并表。\n挪威电解产能（万吨/年）/ 2025 原铝产量（万吨）：Karmøy 27.2 / 23.4；Årdal 20.5 / 20.5；Sunndal 42.9 / 42.1；Høyanger 7.0 / 6.7；Husnes 19.8 / 16.1；Technology 行 1.5 / 1.1。五厂加 Technology 行电解产能合计 118.9 万吨/年，2025 原铝产量合计 109.9 万吨（本库按表内列加总）。\nSlovalco（斯洛伐克）：表内电解产能 182 kt（18.2 万吨）并标上标 3，原铝产量列显示 -（0，2024 年亦已全停），铸造产量列 41 kt（4.1 万吨）；脚注 2：2022 年 8 月电解减产至 5%，2023 年 2 月完全关闭，铸造车间继续以较低产能运行。\nHøyanger 行特性注明 One recycler，属再生铝+原铝复合基地，表中 7.0 万吨为其中 Electrolysis capacity 列，勿把 15.6 万吨 Casthouse capacity 当原铝产能。"
+       }
+      ]
+     },
+     {
+      "id": 56,
+      "org": "Alcoa Corporation（公司官网新闻中心）",
+      "title": "Alcoa Corporation Reports Second Quarter 2026 Results",
+      "pub_date": "2026-07-16",
+      "url": "https://news.alcoa.com/press-releases/press-release-details/2026/Alcoa-Corporation-Reports-Second-Quarter-2026-Results/default.aspx",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "明确 San Ciprián 冶炼厂复产于 2026-04-07 完成；Lista（挪威）产能重启在 2026Q2 完成（原铝分部产量环比 +5% 至 636 kt 的主要驱动之一）。\n2026-05-11 宣布对挪威 Mosjøen 冶炼厂投资 6,500 万美元扩建铸造能力（加入再生铝成分铸造），预计 2028 年分阶段投产爬坡——属铸造/再生品质改造，非电解原铝新增产能。"
+       }
+      ]
+     },
+     {
+      "id": 57,
+      "org": "TRIMET Aluminium SE / TÜV NORD CERT（TRIMET 官网公开证书审核报告）",
+      "title": "ASI Certification Performance Standard — TRIMET Aluminium SE (Primary)，Certificate No. 272",
+      "pub_date": "2026-04-14（发证）；扩项审核 2026-05-18 至 2026-06-03",
+      "url": "https://www.trimet.eu/fileadmin/downloads/de/zertifikate/TRIMET_ASI_CERTIFICATION_PERFORMANCE_STANDARD.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "Essen：电解装置批复年产能 approved annual capacity 180,000 公吨原生金属（18.0 万吨），铸造总批复产能 31.5 万吨（勿混入）。\nHamburg：报告原文 Hamburg produces 135,000 tonnes annually（13.5 万吨/年）。\nVoerde：approved annual capacity 95,000 公吨原生金属（9.5 万吨/年）。\n2026 年扩项审核范围明确包含 Essen（另于 2025-11 再认证审核）、Hamburg 与 Voerde 的液态铝/sows 生产与 Aluminium Smelting 活动，表明 2026 年审核时三处电解厂处于在产运营状态。"
+       }
+      ]
+     },
+     {
+      "id": 60,
+      "org": "Kubikenborg Aluminium AB（KUBAL 官网）",
+      "title": "About KUBAL — Quick facts 与历史沿革（瑞典唯一原铝生产商）",
+      "pub_date": "持续更新（2026-12-25 核对）",
+      "url": "https://kubikenborgaluminium.se/en/about-us",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "Quick facts 原文：130 000 — Production capacity — KUBAL's yearly production capacity is approximately 130,000 tonnes。\n历史段（2008–2010 改造）写 capacity increases to around 145,000 tonnes；RUSAL 官网地理页写 135,000 t。主列取 Quick facts 现行约 13.0 万吨并并列差异。\nKUBAL 为 RUSAL 旗下（2007 年收购），瑞典唯一原铝生产商。\n2025–2027 在建重熔设施（new remelting facility）年产约 30,000 吨再生铝，属再生铝产能而非原铝新增。"
+       }
+      ]
+     },
+     {
+      "id": 61,
+      "org": "METLEN Energy & Metals（公司官网）",
+      "title": "Aluminium of Greece（金属板块工厂页）",
+      "pub_date": "官网现行页面（2026-12-25 检索核对）",
+      "url": "https://www.metlengroup.com/what-we-do/metallurgy-sector/aluminium-of-greece/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "公司页面写 annual production capacity that exceeds 190,000 tons of aluminium and 865,000 tons of alumina（铝年产能超过 19 万吨、氧化铝 86.5 万吨）。"
+       }
+      ]
+     },
+     {
+      "id": 62,
+      "org": "METLEN Energy & Metals PLC（公司官网业绩公告 PDF）",
+      "title": "Nine Months 2026 Trading Update（截至 2026-09-30 九个月交易更新）",
+      "pub_date": "2026-11-05（按公司官方 Financial Calendar 9M 2026 发布日）",
+      "url": "https://www.metlengroup.com/media/ghfdmqcf/metlen-trading-update-9m-2026_eng.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "Total Production Volumes (ktons) 表：Primary Aluminium 9M 2026 = 135，9M 2025 = 134，同比 0%；Recycled Aluminium 9M 2026 = 44（9M 2025 = 41，+7%）；Total Aluminium Production = 178（175，+2%）；Alumina = 647（641，+1%）。\n即希腊原铝产量 2026 年 1—9 月为 13.5 万吨（替代早先只能引用的 2025Q1 4.5 万吨旧时点）。"
+       }
+      ]
+     },
+     {
+      "id": 64,
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Nadvoitsy Aluminium Smelter（NAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/nadvoitskiy-alyuminievyy-zavod/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "Capacity 栏原文：The plant is currently frozen and the facility hosts \"Russian Radiator\" Plant (a joint venture of RUSAL) —— 装置冻结，未给产能吨数\n2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+       }
+      ]
+     },
+     {
+      "id": 65,
+      "org": "欧盟理事会 / EUR-Lex（合并文本）",
+      "title": "Consolidated TEXT: 32014R0833 — Regulation (EU) No 833/2014（2026-11-27 合并版，036.001）",
+      "pub_date": "2026-11-27（合并文本日期）",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0833-20261127",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "3ch 原文在 2026-11-27 合并版中保持：from 26 February 2026 until 31 December 2026 of contracts concluded before 25 February 2025... not exceeding 50 000 metric tonnes。"
+       }
+      ]
+     },
+     {
+      "id": 66,
+      "org": "欧盟理事会（EUR-Lex 官方公报 OJ L）",
+      "title": "Council Regulation (EU) 2026/2846 of 17 December 2026 amending Regulation (EU) No 833/2014",
+      "pub_date": "2026-12-17",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202602846",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "全文 0 次出现 3ch、3cg、7601：该 12 月新条例未修改对俄原铝配额条款，5 万吨旧合同尾单豁免仍按原文于 2026-12-31 到期。\nArt 2 生效条款：公布后次日生效（官方公报日期 17.12.2026，生效及条目适用日 18.12.2026）。\nArt 1 第 (5) 项修订 Article 3k 下新增第 8 款：对向俄罗斯出售/供应/转让/出口氧化铝（CN 2818 20 00）且受俄方直接或间接拥有或控制的相关法人设定季度报告义务（重量/毛重、价值、原产地、提单等），首次报告不晚于 19 March 2027，此后每季度报告。\n注：该新条款属报告/信息报送机制而非新设进口禁令；序言 (10) 中把 Decision 编号误印为 2026/1849，正文及他处均为 Decision (CFSP) 2026/2847。"
+       }
+      ]
+     },
+     {
+      "id": 68,
+      "org": "欧洲议会与欧盟理事会（EUR-Lex 立法程序官方记录）",
+      "title": "Procedure 2025/0419/COD — COM(2025) 989 CBAM 下游商品扩围与反规避措施立法提案程序状态",
+      "pub_date": "提案 2025-12-17；程序页 2026-12-25 核对显示 Ongoing",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52025PC0989",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "程序状态明确显示 Ongoing（进行中），普通立法程序 COD 一读阶段：欧洲议会于 2026-09-15 作出修正案决定（EP decision on amendments to the legislative proposal），尚未完成最终颁布。\nCOM(2025) 989 提案原文（CELEX:52025PC0989，https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0989）Article 2 相关说明：向下游商品扩围等措施拟自 2028-01-01 起适用（拟自 2028 年 1 月 1 日起把 CBAM 范围扩展至选定的钢和铝密集型下游产品，如部分机械设备/金属制品 CN 税号）。"
+       }
+      ]
+     },
+     {
+      "id": 170,
+      "org": "European Aluminium（由欧委会 COM(2025) 125 文件转引）",
+      "title": "自 2021 年起约 50% 原铝产能仍停产比例（欧委会《欧洲钢铁与金属行动计划》p.9/p.3 援引协会数据）",
+      "pub_date": "2025-03-19",
+      "url": "https://single-market-economy.ec.europa.eu/publications/european-steel-and-metals-action-plan_en",
+      "tier": "secondary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（europe）",
+        "quote": "政策框架（官方文件本身为 primary）：六大支柱包括可负担清洁能源、防止碳泄漏（2026 起 CBAM 财务义务与 EU ETS 免费配额至 2034 逐步退出挂钩）、保护欧洲工业产能（贸易救济、反规避、“melted and poured”原产地追溯评估）、循环利用、工业岗位与低碳脱碳项目投资去风险。\n间接碳成本补偿现状（p.5）：State Aid Guidelines for ETS indirect cost compensation 覆盖部分钢与金属行业，当时只有 14 个成员国使用该机制。\n铝行业政策表述（p.9–10）：铝生产商过去十年失去大量市场份额，“around 50% of primary production capacity remains curtailed since 2021”；欧委会称已开始收集证据准备在收到充分论证请求后立即发起铝保障措施调查；美国 25% 铝关税（2025-03-12 起）带来贸易转移风险。"
+       }
+      ]
+     }
+    ]
+   },
    "monthlyNote": "月份（2025 年各月 → 2026 年各月；来源：IAI 官方月度导出）"
   },
   "gcc": {
@@ -4339,7 +6065,1163 @@ window.OS_VIEW_DATA = {
      "neg_sum": -206.76,
      "pos_sum": null
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_plancap:gcc:1",
+      "title": "Qatalum 装置负荷恢复至满产（存量复产）",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:gcc:3",
+      "title": "EGA E40 电解技术试点及潜在推广增产",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:gcc:4",
+      "title": "EGA Al Taweelah 剩余 275 台电解槽重启（指引 2027Q1 完成）",
+      "due_date": "2026-12-01",
+      "date_precision": "day",
+      "days_delta": -28,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:gcc:11",
+      "title": "Al Taweelah 槽数重启达约 75%（987/1,262 台，Potline 1 全部 404 台完成）；指引 2027Q1 完成全部槽重启",
+      "due_date": "2026-12-01",
+      "date_precision": "day",
+      "days_delta": -28,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:gcc:5",
+      "title": "Qatalum 由约 60% 爬坡至约 70% 产能运行",
+      "due_date": "2026-11-25",
+      "date_precision": "day",
+      "days_delta": -34,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:gcc:10",
+      "title": "Hydro 投资者日披露 Qatalum 已爬坡至约 70% 产能（3 月时约 60%）",
+      "due_date": "2026-11-25",
+      "date_precision": "day",
+      "days_delta": -34,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 21,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 36.8,
+     "m_yoy": -27.6,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 393.2,
+     "ytd_yoy": -30.3,
+     "cap_n": 5,
+     "cap_sum": 594.6,
+     "cap_pmin": "2026-03-15",
+     "cap_pmax": "2026-12-25",
+     "usgs_cap_n": 2,
+     "usgs_cap_sum": 441.0,
+     "same_cov_n": 2,
+     "same_cov_cur": 412.3,
+     "same_cov_usgs": 441.0,
+     "same_cov_ratio": 93.5,
+     "reboot_idle": null,
+     "perm_idle_exit": null,
+     "ongoing_sum": null,
+     "realized_sum": null,
+     "shock_sum": -206.76
+    },
+    "countryCap": [
+     {
+      "country_code": "AE",
+      "name": "阿联酋",
+      "value": 250.0,
+      "unit": "万吨/年",
+      "period": "2026-12-01",
+      "display_period": "2026-12-01 复产公告 / 2026-12-25 核读",
+      "caliber": "[reg:gcc] 建成/批复产能展示原文：约 250｜地区子页：GCC 海湾六国｜EGA：Jebel Ali（约 100 万吨/年）＋ Al Taweelah（约 150 万吨/年）（阿联酋）｜在产说明：Jebel Ali 全期未中断在产；Al Taweelah 复产爬坡中（电解槽已重启 987/1,262 台，约 75%）｜状态：一厂正常运营、一厂事故后恢复爬坡｜EGA 官网两厂运营页铭牌 ~1m + ~1.5m tonnes/year（相加为约数 ~250，非精确测量值；USGS 阿联酋年末产能对照为 279）。色段按产线状态归属：绿段 100 为 Jebel Ali 铭牌，蓝段 150 为 Al Taweelah 整厂铭牌（其内部 75% 槽数已重启，不能将 150 全部当成未恢复产能，也不能当成已达产量）。｜时点说明：2026-12-01 复产公告 / 2026-12-25 核读",
+      "source_label": "EGA：Jebel Ali（约 100 万吨/年）＋ Al Taweelah（约 150 万吨/年）",
+      "seg_run": 100.0,
+      "seg_restart": 150.0,
+      "seg_idle": null,
+      "seg_sum": 250.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 279.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 270.0,
+      "url": "https://www.ega.ae/en/about-us/operations/al-taweelah",
+      "assets": [
+       {
+        "code": "AE_ALTAWEELAH",
+        "name_zh": "Al Taweelah 铝厂",
+        "name_en": "EGA Al Taweelah",
+        "operator_label": "EGA Al Taweelah",
+        "power_type": "gas",
+        "status": "partial_restart",
+        "brief_zh": "阿联酋最大铝厂之一，3 月受袭停产后分阶段重启电解槽",
+        "ref_cap": -150.0,
+        "ref_period": "2026-03-28",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/"
+       }
+      ]
+     },
+     {
+      "country_code": "BH",
+      "name": "巴林",
+      "value": 162.3,
+      "unit": "万吨/年",
+      "period": "2026-03-15",
+      "display_period": "2026-03-15 停产公告 + 2026-11-10 Q3 进展",
+      "caliber": "[reg:gcc] 建成/批复产能展示原文：162.3｜地区子页：GCC 海湾六国｜Alba（巴林铝业，L1–L6 共 6 条电解线）（巴林）｜在产说明：L4–6 在产（L4 向满产爬坡中）；L1–3 自 3-15 受控停产后分阶段恢复，未公布恢复比例吨数｜状态：L1–3 受影响，L4–6 在产但含负荷调整与爬坡｜官方 3-15 公告明确给出 Alba 总生产产能 1,623,000 MT/年（162.3 万吨/年）及 L1–3 合计占比 19%，折算 L1–3 = 162.3×19% = 30.837（取 30.84）万吨/年画蓝段；其余 L4–6 折算 131.46 万吨/年画绿段（在产产线口径，但官方 Q2/Q3 说明存在原料约束下的负荷调整且 L4 尚在爬坡，故绿段不代表全部满负荷）。USGS 年末产能对照 162.0 万吨/年。｜时点说明：2026-03-15 停产公告 + 2026-11-10 Q3 进展",
+      "source_label": "Alba（巴林铝业，L1–L6 共 6 条电解线）",
+      "seg_run": 131.46,
+      "seg_restart": 30.84,
+      "seg_idle": null,
+      "seg_sum": 162.3,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 162.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 160.0,
+      "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3",
+      "assets": [
+       {
+        "code": "BH_ALBA",
+        "name_zh": "Alba 巴林铝业",
+        "name_en": "Aluminium Bahrain (Alba)",
+        "operator_label": "Aluminium Bahrain (Alba)",
+        "power_type": "gas",
+        "status": "curtailed",
+        "brief_zh": "巴林核心铝厂，旗下多条电解线受冲击调整负荷",
+        "ref_cap": -30.84,
+        "ref_period": "2026-03-15",
+        "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3"
+       }
+      ]
+     },
+     {
+      "country_code": "SA",
+      "name": "沙特阿拉伯",
+      "value": 78.0,
+      "unit": "万吨/年",
+      "period": "2026-11-09",
+      "display_period": "2026-11-09 Q3 业绩公告 / 2026-12-25 核读",
+      "caliber": "[reg:gcc] 建成/批复产能展示原文：78.0｜地区子页：GCC 海湾六国｜Ma’aden Aluminium Company（MAC，拉斯海尔，2 条电解系列）（沙特）｜在产说明：正常运营、接近满负荷（2026 年 Q1/Q2/Q3 原铝产量 24.8 / 24.2 / 25.0 万吨，全年指引趋上半区）｜状态：正常运营｜Ma’aden 官网铝业务页明确写 MAC 冶炼厂 the smelter produces 780,000 tonnes of primary aluminium annually（78.0 万吨/年原铝）；页面顶部另提 over 1 million tons of premium-grade aluminum 为含下游加工/更高口径铝产品总量表述，本页产能统一取原铝冶炼 78.0 万吨/年。USGS 未在 MCS 2026 单列沙特（并入 Other countries）。｜时点说明：2026-11-09 Q3 业绩公告 / 2026-12-25 核读",
+      "source_label": "Ma’aden Aluminium Company（MAC，拉斯海尔，2 条电解系列）",
+      "seg_run": 78.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 78.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.maaden.com/en/business/aluminium",
+      "assets": []
+     },
+     {
+      "country_code": "QA",
+      "name": "卡塔尔",
+      "value": 64.8,
+      "unit": "万吨/年",
+      "period": "2026-11-25",
+      "display_period": "2026-11-25 Hydro 投资者日 / 铭牌见 3-12 公告",
+      "caliber": "[reg:gcc] 建成/批复产能展示原文：64.8｜地区子页：GCC 海湾六国｜Qatalum（Hydro 与 QAMCO 各持股 50% 的合资产能 100% 口径）（卡塔尔）｜在产说明：全厂减产运行中：官方披露产能运行约 70%（3 月曾维持约 60%），满产时点未公布｜状态：整厂处于减产爬坡状态（蓝段 64.8 为整厂铭牌，非零产量）｜Hydro 3-12 公告：Qatalum 原铝 nameplate capacity 648,000 metric tonnes（64.8 万吨/年，铸造产能 68.7 万吨/年不计入电解产能）。因整厂统一在约 70% 负荷下运行，把整厂 64.8 归入蓝段，表示「处于减产状态的装置名义规模」，不是说 64.8 全部停产。蓝段内含约 70% 负荷。产能按 100% 厂口径，不乘 50% 股权比例。｜时点说明：2026-11-25 Hydro 投资者日 / 铭牌见 3-12 公告",
+      "source_label": "Qatalum（Hydro 与 QAMCO 各持股 50% 的合资产能 100% 口径）",
+      "seg_run": null,
+      "seg_restart": 64.8,
+      "seg_idle": null,
+      "seg_sum": 64.8,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+      "assets": [
+       {
+        "code": "QA_QATALUM",
+        "name_zh": "Qatalum 铝厂",
+        "name_en": "Qatalum",
+        "operator_label": "Qatalum",
+        "power_type": "gas",
+        "status": "curtailed",
+        "brief_zh": "卡塔尔核心铝厂，3 月宣布受控减产并维持部分产能运行",
+        "ref_cap": -25.92,
+        "ref_period": "2026-03-12",
+        "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/"
+       }
+      ]
+     },
+     {
+      "country_code": "OM",
+      "name": "阿曼",
+      "value": 39.5,
+      "unit": "万吨/年",
+      "period": "2026-12-25",
+      "display_period": "2026-12-25 官网核读",
+      "caliber": "[reg:gcc] 建成/批复产能展示原文：39.5｜地区子页：GCC 海湾六国｜Sohar Aluminium（OQ 40% / TAQA 40% / Rio Tinto 20%）（阿曼）｜在产说明：正常运营；官网当前 About Us 表述年产能超过 40 万吨（early design 口径 39.5 万吨/年）｜状态：正常运营（安培电流提升与回收料利用后高于初始设计）｜设计产能 39.5 万吨/年（Sohar 官网业务介绍与历史披露设计值 395,000 吨/年），Facilities 页写运行电流高于 395 kA、年产超过 39.5 万吨高纯铝；当前 About Us 页写 annual production capacity of more than 400,000 tonnes（>40 万吨/年），大事记记载 2024 年成品突破 40 万吨。图中柱长按可精确加总的设计基数 39.5 画，右标签与口径框同时给出 >40 的当前官方表述；USGS 未单列阿曼。｜时点说明：2026-12-25 官网核读",
+      "source_label": "Sohar Aluminium（OQ 40% / TAQA 40% / Rio Tinto 20%）",
+      "seg_run": 39.5,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 39.5,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.sohar-aluminium.com/About-us",
+      "assets": []
+     }
+    ],
+    "coveredCountryCount": 5,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "AE",
+      "name": "阿联酋",
+      "out_value": 270.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 279.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "BH",
+      "name": "巴林",
+      "out_value": 160.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 162.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "AE",
+      "name": "阿联酋",
+      "out_value": 270.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 279.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "BH",
+      "name": "巴林",
+      "out_value": 160.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 162.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "AE",
+      "name": "阿联酋",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 6.7
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1427,
+      "tonnage_kind": "conditional_future",
+      "value": 6.7,
+      "unit": "万吨/年",
+      "display_period": "2026-11-12",
+      "period": "2026-11-12",
+      "item": "EGA E40 电解技术试点及潜在推广增产",
+      "country_name": "阿联酋",
+      "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/"
+     }
+    ],
+    "inShellRefSum": null,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 3,
+      "sum_value": -206.76,
+      "items": [
+       {
+        "id": 1425,
+        "country_name": "阿联酋",
+        "value": -150.0,
+        "unit": "万吨/年",
+        "display_period": "2026-03-28",
+        "period": "2026-03-28",
+        "item": "EGA Al Taweelah 遇袭受损，全厂设施进入紧急停产",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/"
+       },
+       {
+        "id": 1424,
+        "country_name": "巴林",
+        "value": -30.84,
+        "unit": "万吨/年",
+        "display_period": "2026-03-15",
+        "period": "2026-03-15",
+        "item": "Alba 启动 Reduction Lines 1, 2 and 3 受控安全停产",
+        "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3"
+       },
+       {
+        "id": 1426,
+        "country_name": "卡塔尔",
+        "value": -25.92,
+        "unit": "万吨/年",
+        "display_period": "2026-03-12",
+        "period": "2026-03-12",
+        "item": "Qatalum 受控减产，确认维持约 60% 产能运行",
+        "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 1,
+      "sum_value": 6.7,
+      "items": [
+       {
+        "id": 1427,
+        "country_name": "阿联酋",
+        "value": 6.7,
+        "unit": "万吨/年",
+        "display_period": "2026-11-12",
+        "period": "2026-11-12",
+        "item": "EGA E40 电解技术试点及潜在推广增产",
+        "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/"
+       }
+      ]
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": []
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 34,
+        "event_key": "SE_cappol:gcc:7",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-17",
+        "end_date": "2026-02-17",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba 推进 New Replacement Line（NRL）可研",
+        "url": "https://www.albasmelter.com/en/article/alba-discloses-its-financial-results-for-the-fourth-quarter-and-12-months-of-2025",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 35,
+        "event_key": "SE_event:gcc:0",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-03-03",
+        "end_date": "2026-03-03",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "QatarEnergy 3-02 停 LNG、3-03 宣布停部分下游产品生产，Hydro 提示 Qatalum 影响待评估",
+        "url": "https://www.hydro.com/en/global/media/news/2026/potential-impact-on-qatalum-aluminium-production",
+        "org": "Norsk Hydro",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 30,
+        "event_key": "SE_cappol:gcc:2",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-12",
+        "end_date": "2026-03-12",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "Qatalum 受控减产，确认维持约 60% 产能运行",
+        "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+        "org": "Norsk Hydro",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": -25.92
+       },
+       {
+        "id": 28,
+        "event_key": "SE_cappol:gcc:0",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-15",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba 启动 Reduction Lines 1, 2 and 3 受控安全停产",
+        "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": -30.84
+       },
+       {
+        "id": 37,
+        "event_key": "SE_event:gcc:2",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-15",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba 启动 L1–3 受控安全停产：合计占总生产产能 162.3 万吨/年的 19%（约 30.84 万吨/年）",
+        "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 29,
+        "event_key": "SE_cappol:gcc:1",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-28",
+        "end_date": "2026-03-28",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "EGA Al Taweelah 遇袭受损，全厂设施进入紧急停产",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": -150.0
+       },
+       {
+        "id": 38,
+        "event_key": "SE_event:gcc:3",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-28",
+        "end_date": "2026-03-28",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "Al Taweelah 园区在 KEZAD 遭导弹与无人机袭击严重受损，全部设施进入紧急停产；2025 年该厂铸金属 160 万吨",
+        "url": "https://media.ega.ae/ega-al-taweelah-site-at-kezad-sustains-significant-damage",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 39,
+        "event_key": "SE_event:gcc:4",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-29",
+        "end_date": "2026-03-29",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": "IR",
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "company_crossborder",
+        "title": "Alba 确认厂区 3-28 遭伊朗袭击（2 名员工轻伤），正在评估设施受损程度",
+        "url": "https://www.albasmelter.com/en/article/alba-facility-was-subject-to-an-iranian-attack-on-saturday-28-march-2026",
+        "org": "Alba",
+        "origin_name": "伊朗",
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 40,
+        "event_key": "SE_event:gcc:5",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-04",
+        "end_date": "2026-08-04",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba Q2 净成品产量 155,469 MT（−61%）：官方确认因原料可获得性约束主动下调生产水平",
+        "url": "https://www.albasmelter.com/en/article/alba-discloses-its-financial-results-for-the-second-quarter-and-h1-of-2026",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 41,
+        "event_key": "SE_event:gcc:6",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-08-12",
+        "end_date": "2026-08-12",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "Al Taweelah 已重启 227 台槽（约 18%，首台 5-26 启动）；H1 集团铸金属 100.6 万吨（−29%）",
+        "url": "https://media.ega.ae/ega-delivers-resilient-h1-2026-performance-maintaining-operational-and-supply-chain-continuity-amid-regional-disruption/",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 42,
+        "event_key": "SE_event:gcc:7",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-09",
+        "end_date": "2026-11-09",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "SA",
+        "jurisdiction_scope": "country",
+        "title": "Ma’aden Q3 原铝产量 250 kmt（同比 +2%、环比 +3%），全年 95—102 万吨指引维持并趋上半区",
+        "url": "https://www.maaden.com/news-insights/latest-news/maaden-releases-third-quarter-2026-results",
+        "org": "Ma’aden",
+        "origin_name": null,
+        "affected_name": "沙特阿拉伯",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 33,
+        "event_key": "SE_cappol:gcc:6",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-10",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba 逐步恢复受控调整产能、L4 向满产爬坡",
+        "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_Reports_its_Financial_Results_for_the_Third_Quarter_of_2026_10.11.2026_1.pdf",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 43,
+        "event_key": "SE_event:gcc:8",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-10",
+        "end_date": "2026-11-10",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BH",
+        "jurisdiction_scope": "country",
+        "title": "Alba 9M 净成品产量 70.94 万吨（−41%）；Q3 生产稳定性改善，产能逐步恢复、L4 向满产推进",
+        "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_Reports_its_Financial_Results_for_the_Third_Quarter_of_2026_10.11.2026_1.pdf",
+        "org": "Alba",
+        "origin_name": null,
+        "affected_name": "巴林",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 44,
+        "event_key": "SE_event:gcc:9",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-12",
+        "end_date": "2026-11-12",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "Al Taweelah 槽数重启达 766 台（61%），9M 集团铸金属 137.6 万吨（−35%）；披露 E40 试点最多可增 6.7 万吨/年",
+        "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/",
+        "org": "EGA",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 27,
+        "event_key": "SE_cappol:gcc:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-12",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "EGA E40 电解技术试点及潜在推广增产",
+        "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/",
+        "org": "EGA",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 32,
+        "event_key": "SE_cappol:gcc:5",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "Qatalum 由约 60% 爬坡至约 70% 产能运行",
+        "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 45,
+        "event_key": "SE_event:gcc:10",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "Hydro 投资者日披露 Qatalum 已爬坡至约 70% 产能（3 月时约 60%）",
+        "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 31,
+        "event_key": "SE_cappol:gcc:4",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "EGA Al Taweelah 剩余 275 台电解槽重启（指引 2027Q1 完成）",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 46,
+        "event_key": "SE_event:gcc:11",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-12-01",
+        "end_date": "2026-12-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "Al Taweelah 槽数重启达约 75%（987/1,262 台，Potline 1 全部 404 台完成）；指引 2027Q1 完成全部槽重启",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 26,
+        "event_key": "SE_plancap:gcc:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "Qatalum 装置负荷恢复至满产（存量复产）",
+        "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+        "org": "Norsk Hydro ASA（公司官网新闻稿）",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 25,
+        "event_key": "SE_plancap:gcc:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2027-01-01",
+        "end_date": "2027-03-31",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AE",
+        "jurisdiction_scope": "country",
+        "title": "EGA Al Taweelah 电解槽全部重启恢复（存量复产）",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+        "org": "Emirates Global Aluminium（EGA）",
+        "origin_name": null,
+        "affected_name": "阿联酋",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": [
+       {
+        "id": 36,
+        "event_key": "SE_event:gcc:1",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-03-12",
+        "end_date": "2026-03-12",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "QA",
+        "jurisdiction_scope": "country",
+        "title": "Qatalum 确认天然气供应可维持约 60% 产能，停止进一步减产但重启时点未知",
+        "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+        "org": "Norsk Hydro",
+        "origin_name": null,
+        "affected_name": "卡塔尔",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     }
+    ],
+    "ownershipItems": [],
+    "timelineSpan": {
+     "min": "2026-02-17",
+     "max": "2027-03-31"
+    },
+    "fullSpanMax": "2027-03-31",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "gas",
+      "n": 3
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 75,
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA’s Al Taweelah smelter restoration reaches 75 per cent, with potline 1 first to be fully restarted",
+      "pub_date": "2026-12-01",
+      "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 6,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "restoration has reached 75 per cent completion；Some 987 reduction cells have now been restarted, including all 404 reduction cells in potline 1（共 1,262 台）；EGA expects to complete the restart of all the Al Taweelah reduction cells during Q1 2027；All EGA’s facilities at Al Taweelah entered emergency shutdown on 28 March；首台修复槽于 5 月 26 日重启；Hot metal production is increasing in line with the reduction cell restart progress。"
+       }
+      ]
+     },
+     {
+      "id": 80,
+      "org": "Alba",
+      "title": "Alba Reports its Financial Results for the Third Quarter of 2026（官网 PDF 新闻稿）",
+      "pub_date": "2026-11-10",
+      "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_Reports_its_Financial_Results_for_the_Third_Quarter_of_2026_10.11.2026_1.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "9 Months of 2026 Operational Metrics：Net Finished Production stood at 709,395 MT, down 41% YoY；Sales Volume stood at 800,792 MT, down 33% YoY。Update on Q3 Operational Status：Q3 2026 reflected improving operational stability as Alba progressively restored production capacity following controlled adjustments to address raw-material constraints. Disciplined alumina and supply-chain management protected smelter stability and asset integrity, while Line 4 progressed towards full ramp-up。Alba 2026 Priorities 含 Prioritise the full ramp-up of Reduction Line 4。"
+       }
+      ]
+     },
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "p.2 World Smelter Production and Capacity：Bahrain 2024/2025e 产量 1,620/1,600 kt、2024/2025e 年末产能 1,620/1,620 kt；United Arab Emirates 产量 2,690/2,700 kt、年末产能 2,790/2,790 kt。Oman、Qatar、Saudi Arabia、Kuwait 均未单独列行，包含在 Other countries（产量 6,680/7,000 kt，年末产能 10,500/11,000 kt）中。表注 eEstimated。"
+       }
+      ]
+     },
+     {
+      "id": 55,
+      "org": "Norsk Hydro ASA（公司官网新闻稿）",
+      "title": "Hydro Investor Day 2026: Defining the future of aluminium, turning leadership into growth",
+      "pub_date": "2026-11-25",
+      "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "The Slovalco restart and the Qatalum ramp up to around 70 percent of capacity, are supporting higher aluminium production throughout the global portfolio。"
+       }
+      ]
+     },
+     {
+      "id": 74,
+      "org": "EGA",
+      "title": "EGA lifts margin to 30 per cent with Al Taweelah restoration on track and global growth gathering pace",
+      "pub_date": "2026-11-12",
+      "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "To date 766, or 61 per cent, of the reduction cells have been restarted（共 1,262 台），预计 Q1 2027 完成全部重启；9M 2026 集团 cast metal production 1,376 kt（9M 2025 为 2,126 kt，−35%）；Jebel Ali and EGA’s international recycling plants remained uninterrupted；E40 pilot on 13 reduction cells：if successful rollout across 808 DX cells enabling 52 additional cells and up to 67 thousand tonnes per year (+6.7 万吨/年) of hot metal production，约为 EGA primary production capacity 的 2.5%。"
+       }
+      ]
+     },
+     {
+      "id": 86,
+      "org": "Ma’aden",
+      "title": "MAADEN RELEASES THIRD QUARTER 2026 RESULTS（官网新闻稿）",
+      "pub_date": "2026-11-09",
+      "url": "https://www.maaden.com/news-insights/latest-news/maaden-releases-third-quarter-2026-results",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Full Report DOCX 内 ALUMINUM 表：Aluminum Production volume Q3-FY26 250 kmt（Q3-FY25 246 kmt，+2%；Q2-FY26 242 kmt，环比 +3%）；Alumina 482 kmt（同比 −1%）。Outlook：There is no change to production guidance for the Aluminum business，full-year production trending towards the upper half of aluminum production of 950–1,020 kmt and alumina production of 1,800–1,900 kmt。附注 Numbers presented may not add up precisely to the totals provided due to rounding。"
+       }
+      ]
+     },
+     {
+      "id": 77,
+      "org": "Alba",
+      "title": "Alba Initiates a Controlled and Safe Shutdown of Reduction Lines 1, 2 and 3",
+      "pub_date": "2026-03-15",
+      "url": "https://www.albasmelter.com/en/article/alba-initiates-a-controlled-and-safe-shutdown-of-reduction-lines-1-2-and-3",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Reduction Lines 1, 2 and 3, which together represent 19% of Alba’s total production capacity of 1,623,000 metric tonnes per annum；原因：preserve business continuity amid supply and transit disruptions affecting the Strait of Hormuz；优先保 L4, L5 and L6；待 overall conditions improve 后决策安全重启。"
+       }
+      ]
+     },
+     {
+      "id": 90,
+      "org": "Norsk Hydro",
+      "title": "Qatalum maintaining scaled down aluminium production",
+      "pub_date": "2026-03-12",
+      "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "QatarEnergy has now confirmed that gas supply will continue until further notice at a level enabling Qatalum to maintain aluminium production at around 60 percent capacity；The curtailment has been carried out in a safe and controlled manner；It is not known when the restart will commence；原铝 nameplate capacity 648,000 metric tonnes。"
+       }
+      ]
+     },
+     {
+      "id": 72,
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA Al Taweelah site at KEZAD sustains significant damage",
+      "pub_date": "2026-03-28",
+      "url": "https://media.ega.ae/ega-al-taweelah-site-at-kezad-sustains-significant-damage",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Al Taweelah site sustained significant damage during the Iranian missile and drone attacks at Khalifa Economic Zone Abu Dhabi；员工有人受伤但无生命危险；EGA’s Al Taweelah smelter produced 1.6 million tonnes of cast metal in 2025。"
+       }
+      ]
+     },
+     {
+      "id": 79,
+      "org": "Alba",
+      "title": "Alba Discloses its Financial Results for the Second Quarter and H1 of 2026",
+      "pub_date": "2026-08-04",
+      "url": "https://www.albasmelter.com/en/article/alba-discloses-its-financial-results-for-the-second-quarter-and-h1-of-2026",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Q2 Net Finished Production stood at 155,469 MT (-61% YoY) primarily due to the controlled shutdown of L1-2-3；Sales volume 280,799 MT (-32% YoY)；Update on Q2 Operational Status：proactively adjusted production levels... address raw material availability constraints；LME 均价 Q2 US$3,576/t (+46% YoY)。"
+       }
+      ]
+     },
+     {
+      "id": 82,
+      "org": "Alba",
+      "title": "Alba Discloses its Financial Results for the Fourth Quarter and 12 Months of 2025",
+      "pub_date": "2026-02-17",
+      "url": "https://www.albasmelter.com/en/article/alba-discloses-its-financial-results-for-the-fourth-quarter-and-12-months-of-2025",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "2025 Net Finished Production 1,623,139 MT (+0.05% YoY)，Sales volume 1,613,360 MT；Alba 2026 Priorities 含 Alba is progressing Class 3 Feasibility Study and Bankable Feasibility Study for the New Replacement Line (NRL)。"
+       }
+      ]
+     },
+     {
+      "id": 87,
+      "org": "Sohar Aluminium",
+      "title": "About Us（官网当前页面）",
+      "pub_date": null,
+      "url": "https://www.sohar-aluminium.com/About-us",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "The smelter has an annual production capacity of more than 400,000 tonnes of high-quality Aluminium；股东 OQ SAOC、TAQA、Rio Tinto；Achievements 表：2024 年 Crossing 400,000 Tonnes for the finished products。"
+       }
+      ]
+     },
+     {
+      "id": 91,
+      "org": "Norsk Hydro",
+      "title": "Third Quarter Report 2026（Qatalum financial and operational information, 50 percent）",
+      "pub_date": "2026-10",
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/quarterly-reports/2026/q3u7ns/third-quarter-report-2026.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "p.12 Qatalum financial and operational information (50 percent)：Primary aluminium production (kmt) Q3 2026 为 44（Q3 2025 为 82，−46%）、Q2 2026 为 45、First 9 months 2026 为 163（2025 同期 242）、Year 2025 为 324。脚注 1 明确含 Hydro 的 proportionate share（50% 权益份额）。p.28 Note 4 描述一季度末状况：operates at around 60 percent of its capacity。"
+       }
+      ]
+     },
+     {
+      "id": 71,
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "Operations · Al Taweelah（~1.5m t/y 铭牌、1,262 槽）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.ega.ae/en/about-us/operations/al-taweelah",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "官网指标卡：~1.5m tonnes per year nameplate capacity；1,262 reduction cells；3 条 potline。"
+       }
+      ]
+     },
+     {
+      "id": 73,
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA delivers resilient H1 2026 performance, maintaining operational and supply chain continuity amid regional disruption",
+      "pub_date": "2026-08-12",
+      "url": "https://media.ega.ae/ega-delivers-resilient-h1-2026-performance-maintaining-operational-and-supply-chain-continuity-amid-regional-disruption/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "H1 2026 Cast metal production 1,006 kt（H1 2025 1,420 kt，−29%），官方脚注 *** Cast metal production is all finished products from EGA’s primary and recycling plants worldwide；Jebel Ali maintained uninterrupted production throughout the period；227 reduction cells, 18 per cent of the total restarted as of Monday；首台重启槽 5-26 启动，共 1,262 台槽；热金属产量预计 Q1 2027 达事故前水平。"
+       }
+      ]
+     },
+     {
+      "id": 78,
+      "org": "Alba",
+      "title": "Alba facility was subject to an Iranian attack on Saturday 28 March 2026",
+      "pub_date": "2026-03-29",
+      "url": "https://www.albasmelter.com/en/article/alba-facility-was-subject-to-an-iranian-attack-on-saturday-28-march-2026",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Alba confirms that its facility was subject to an Iranian attack on Saturday 28 March 2026；2 of Alba’s employees sustained minor injuries；Alba is assessing the extent of the damage to its facilities。"
+       }
+      ]
+     },
+     {
+      "id": 84,
+      "org": "Ma’aden（沙特阿拉伯矿业公司）",
+      "title": "Aluminum Business（官网业务页）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.maaden.com/en/business/aluminium",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "Maaden Aluminum Company (MAC)：the smelter produces 780,000 tonnes of primary aluminium annually（78 万吨/年原铝）；overview 另写 produce over 1 million tons per annum of premium-grade aluminum；MRC 轧制 46 万吨/年、MBAC 氧化铝 180 万吨/年。"
+       }
+      ]
+     },
+     {
+      "id": 89,
+      "org": "Norsk Hydro",
+      "title": "Potential impact on Qatalum aluminium production",
+      "pub_date": "2026-03-03",
+      "url": "https://www.hydro.com/en/global/media/news/2026/potential-impact-on-qatalum-aluminium-production",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（gcc）",
+        "quote": "On March 2... QatarEnergy stopped production of LNG and associated products；On March 3... stopping the production of some downstream products... aluminium and other products；Qatalum 为 Hydro 与 QAMCO 各 50% 合资，nameplate capacity of primary aluminium of 648,000 metric tonnes and casthouse capacity of 687,000 metric tonnes，自备燃气电厂。"
+       }
+      ]
+     }
+    ]
+   }
   },
   "asiaExCn": {
    "name": "亚洲（除中国，不含 GCC）",
@@ -5355,7 +8237,1236 @@ window.OS_VIEW_DATA = {
      "neg_sum": null,
      "pos_sum": 97.4
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:asiaExCn:3",
+      "title": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:asiaExCn:2",
+      "title": "Vedanta 奥里萨邦 Dhenkanal/Rayagada 绿地 3 MTPA 电解铝项目",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:asiaExCn:4",
+      "title": "Hindalco Mahan 冶炼厂扩建处于评估中（无单厂吨数）",
+      "due_date": "2026-12-25",
+      "date_precision": "day",
+      "days_delta": -4,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:asiaExCn:7",
+      "title": "HCAI Morowali 厂 48 万吨/年装机（LME 公告口径，补原稿漏计）",
+      "due_date": "2026-11-25",
+      "date_precision": "day",
+      "days_delta": -34,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:asiaExCn:0",
+      "title": "LME 批准印尼 HCAI 高纯铝品牌，官方公告载年产能 48 万吨",
+      "due_date": "2026-11-25",
+      "date_precision": "day",
+      "days_delta": -34,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:asiaExCn:3",
+      "title": "FY2025-26 铸造金属产量 4.72 lakh 吨（47.2 万吨）创历史新高",
+      "due_date": "2026-04-02",
+      "date_precision": "day",
+      "days_delta": -271,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 16,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 41.7,
+     "m_yoy": 4.5,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 455.5,
+     "ytd_yoy": 2.5,
+     "cap_n": 5,
+     "cap_sum": 805.47,
+     "cap_pmin": "2024-03",
+     "cap_pmax": "2026-12",
+     "usgs_cap_n": 2,
+     "usgs_cap_sum": 528.0,
+     "same_cov_n": 2,
+     "same_cov_cur": 572.37,
+     "same_cov_usgs": 528.0,
+     "same_cov_ratio": 108.4,
+     "reboot_idle": null,
+     "perm_idle_exit": null,
+     "ongoing_sum": 97.4,
+     "realized_sum": null,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "IN",
+      "name": "印度",
+      "value": 464.37,
+      "unit": "万吨/年",
+      "period": "2025-04",
+      "display_period": "FY2025-26 年报 / 官网 2026-12 核读",
+      "caliber": "[reg:asiaExCn] 建成/批复产能展示原文：464.37｜地区子页：亚洲（除中国，不含 GCC）｜国家加总：Vedanta 284.37 + Hindalco 134 + NALCO 46（印度）｜在产说明：三家冶炼主体均运行；BALCO 43.5 万吨新线爬坡（含新线利用率 60%）｜状态：无披露闲置电解产能；蓝段 43.5 为装机内爬坡新线，绿段 420.87 为扣减后基数｜Vedanta 284.37 = Jharsuguda 185（官网 1.85 MTPA）+ BALCO 年报装机 99.37（官网运营页仍写旧值 0.58 MTPA，差 41.37 万吨）；Hindalco 134（IAR 上游 1.34 million MT）；NALCO 46（官网 Angul 4,60,000 MT）。绿段 420.87＝本库按 464.37−43.5 倒算，非公司单列数。USGS 2025e 年末产能 420 万吨。｜时点说明：FY2025-26 年报 / 官网 2026-12 核读",
+      "source_label": "国家加总：Vedanta 284.37 + Hindalco 134 + NALCO 46",
+      "seg_run": 420.87,
+      "seg_restart": 43.5,
+      "seg_idle": null,
+      "seg_sum": 464.37,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 420.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 420.0,
+      "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf",
+      "assets": [
+       {
+        "code": "IN_ADITYA",
+        "name_zh": "Aditya 冶炼厂扩建",
+        "name_en": "Hindalco Aditya Smelter Expansion",
+        "operator_label": "Hindalco Aditya Smelter Expansion",
+        "power_type": "coal",
+        "status": "planned",
+        "brief_zh": "印度 Hindalco 旗下冶炼厂扩建项目",
+        "ref_cap": 37.4,
+        "ref_period": "FY2028",
+        "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf"
+       },
+       {
+        "code": "IN_DHENKANAL",
+        "name_zh": "Vedanta Dhenkanal 绿地项目",
+        "name_en": "Vedanta Dhenkanal Greenfield Project",
+        "operator_label": "Vedanta Dhenkanal Greenfield Project",
+        "power_type": "coal",
+        "status": "planned",
+        "brief_zh": "印度 Vedanta 远期绿地新建 3 MTPA 电解铝意向项目",
+        "ref_cap": 300.0,
+        "ref_period": "远期未定",
+        "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/"
+       },
+       {
+        "code": "IN_BALCO",
+        "name_zh": "BALCO 新线",
+        "name_en": "BALCO Expansion Line",
+        "operator_label": "BALCO Expansion Line",
+        "power_type": "coal",
+        "status": "ramping",
+        "brief_zh": "印度 BALCO 43.5 万吨新线调试爬坡（装机内规模）",
+        "ref_cap": 43.5,
+        "ref_period": "FY2026",
+        "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf"
+       }
+      ]
+     },
+     {
+      "country_code": "ID",
+      "name": "印度尼西亚",
+      "value": 125.4,
+      "unit": "万吨/年",
+      "period": "2026-11-25",
+      "display_period": "2025 年报 / 2026-11-25 LME 公告",
+      "caliber": "[reg:asiaExCn] 建成/批复产能展示原文：125.4｜地区子页：亚洲（除中国，不含 GCC）｜INALUM 27.4 + KAI 50.0 + HCAI 48.0（印度尼西亚）｜在产说明：INALUM 正常在产（2025 产 28.01 万吨）；KAI 50 调试爬坡、HCAI 48 新建爬坡｜状态：无披露停产闲置；蓝段 98＝KAI 50＋HCAI 48 新建产线装机｜INALUM 取 2025 股东会公告 Pot Upgrading 后约 274,000 t/年（官网首页仍写旧整数 275,000）。KAI 50 为 ADMR 官网一期设计产能（2025 末起部分测试调试）。HCAI 48 为 LME 公告 26/285 明载 Annual plant capacity: 480,000mt（PT Hua Chin Aluminum Indonesia，Morowali，青山/华峰合资）——Hy 原稿漏计已补。另有 Mempawah 60 动工未投产，不在本柱。｜时点说明：2025 年报 / 2026-11-25 LME 公告",
+      "source_label": "INALUM 27.4 + KAI 50.0 + HCAI 48.0",
+      "seg_run": 27.4,
+      "seg_restart": 98.0,
+      "seg_idle": null,
+      "seg_sum": 125.4,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf",
+      "assets": [
+       {
+        "code": "ID_MEMPAWAH",
+        "name_zh": "Mempawah 铝厂（INALUM）",
+        "name_en": "INALUM Mempawah Smelter",
+        "operator_label": "INALUM Mempawah Smelter",
+        "power_type": "hydro",
+        "status": "planned",
+        "brief_zh": "印尼 INALUM 60 万吨/年新建冶炼项目，已动工",
+        "ref_cap": 60.0,
+        "ref_period": "2026-02-06",
+        "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah"
+       },
+       {
+        "code": "ID_KAI",
+        "name_zh": "KAI 北加里曼丹铝厂",
+        "name_en": "Kaltara Aluminium Indonesia (KAI)",
+        "operator_label": "Kaltara Aluminium Indonesia (KAI)",
+        "power_type": "hydro",
+        "status": "ramping",
+        "brief_zh": "印尼北加里曼丹一期 50 万吨/年项目爬坡，远期规划扩至 150 万吨/年",
+        "ref_cap": 100.0,
+        "ref_period": "远期未定",
+        "url": "https://adarominerals.id/pages/view/sejarah.html"
+       },
+       {
+        "code": "ID_HCAI",
+        "name_zh": "HCAI Morowali 铝厂",
+        "name_en": "HCAI Morowali",
+        "operator_label": "HCAI Morowali",
+        "power_type": "coal",
+        "status": "ramping",
+        "brief_zh": "印尼 Morowali 48 万吨/年铝厂装机爬坡",
+        "ref_cap": 48.0,
+        "ref_period": "2026-11-25",
+        "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf"
+       }
+      ]
+     },
+     {
+      "country_code": "MY",
+      "name": "马来西亚",
+      "value": 108.0,
+      "unit": "万吨/年",
+      "period": "2025-12-31",
+      "display_period": "2025-12-31（IAR 2025）",
+      "caliber": "[reg:asiaExCn] 建成/批复产能展示原文：108｜地区子页：亚洲（除中国，不含 GCC）｜Press Metal（Mukah + Samalaju 系列冶炼厂）（马来西亚）｜在产说明：2025 下半年熔融铝产量达铭牌 98%（官方只给比例不给绝对吨数）｜状态：2024 年 Samalaju 三期火灾受损槽已全部修复，无披露闲置产能｜Press Metal IAR 2025：midstream smelting capacity of 1.08 million tonnes per annum as at the end of 2025（熔融铝 98% 是下半年产量比铭牌比例，不折算成在产产能数）。马来西亚在 IAI 标 ** 未报告国，USGS 2025e 产量 110 万吨不在 IAI Asia (ex China) 列内。｜时点说明：2025-12-31（IAR 2025）",
+      "source_label": "Press Metal（Mukah + Samalaju 系列冶炼厂）",
+      "seg_run": 108.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 108.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 108.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 110.0,
+      "url": "https://www.pressmetal.com/pdf/PMetal-IAR2025.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "IR",
+      "name": "伊朗",
+      "value": 82.7,
+      "unit": "万吨/年",
+      "period": "2024-03",
+      "display_period": "USGS 2024 年鉴（伊历 FY2024）",
+      "caliber": "[reg:asiaExCn] 建成/批复产能展示原文：82.7｜地区子页：亚洲（除中国，不含 GCC）｜四家电解厂：SALCO 30 + Almahdi 25.7 + IRALCO 23 + Jajarm 4（伊朗）｜在产说明：伊历 FY2024 四厂原铝产量合计 60.45 万吨（USGS 表 1 为 604,526 t）｜状态：USGS 设施表年产能均带 e（估计值）；未披露停产闲置槽吨数｜USGS Minerals Yearbook 2024 Iran 设施表：Almahdi 257,000e、IAC Jajarm 40,000e、IRALCO Arak 230,000e、SALCO 300,000e t/年，合计 827,000 t/年（82.7 万吨/年，e 为 USGS 估计值）。伊朗在 IAI 标 Iran**（1/1997-Present），其产量不计入左图 IAI 列。｜时点说明：USGS 2024 年鉴（伊历 FY2024）",
+      "source_label": "四家电解厂：SALCO 30 + Almahdi 25.7 + IRALCO 23 + Jajarm 4",
+      "seg_run": 82.7,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 82.7,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-iran.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "KZ",
+      "name": "哈萨克斯坦",
+      "value": 25.0,
+      "unit": "万吨/年",
+      "period": "2026-12",
+      "display_period": "ERG 官网当前页（2026-12 核读）",
+      "caliber": "[reg:asiaExCn] 建成/批复产能展示原文：25｜地区子页：亚洲（除中国，不含 GCC）｜Kazakhstan Aluminium Smelter JSC（ERG，巴甫洛达尔）（哈萨克斯坦）｜在产说明：25（哈萨克斯坦唯一原铝生产商，90% 产品出口）｜状态：正常运行（ERG 官网口径）｜ERG 官网企业页「250 thousand tonnes of high-grade aluminium per annum」，URL 已改为实测可打开的规范地址（不带 www/index.php）。KAS 为 IAI Asia (ex China) 无 ** 报告国。｜时点说明：ERG 官网当前页（2026-12 核读）",
+      "source_label": "Kazakhstan Aluminium Smelter JSC（ERG，巴甫洛达尔）",
+      "seg_run": 25.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 25.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://erg.kz/en/enterprises/ao-kazaxstanskii-elektroliznyi-zavod-kez",
+      "assets": []
+     }
+    ],
+    "coveredCountryCount": 5,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "IN",
+      "name": "印度",
+      "out_value": 420.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 420.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "MY",
+      "name": "马来西亚",
+      "out_value": 110.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 108.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [
+     {
+      "year_key": "FY2024",
+      "country_code": "IR",
+      "name": "伊朗",
+      "value": 60.4526,
+      "is_estimate": 1,
+      "period": "FY2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-iran.pdf",
+      "comparison_year": "FY2024",
+      "out_value": 60.4526,
+      "out_is_estimate": 1,
+      "out_period": "FY2024"
+     }
+    ],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "IN",
+      "name": "印度",
+      "out_value": 420.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 420.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "MY",
+      "name": "马来西亚",
+      "out_value": 110.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 108.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "IN",
+      "name": "印度",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 300.0
+     },
+     {
+      "country_code": "ID",
+      "name": "印度尼西亚",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 100.0
+     },
+     {
+      "country_code": "ID",
+      "name": "印度尼西亚",
+      "tonnage_kind": "ongoing_nominal",
+      "n": 1,
+      "sum_value": 60.0
+     },
+     {
+      "country_code": "IN",
+      "name": "印度",
+      "tonnage_kind": "ongoing_nominal",
+      "n": 1,
+      "sum_value": 37.4
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1469,
+      "tonnage_kind": "conditional_future",
+      "value": 300.0,
+      "unit": "万吨/年",
+      "display_period": "2026-03-31",
+      "period": "2026-03-31",
+      "item": "Vedanta 奥里萨邦 Dhenkanal/Rayagada 绿地 3 MTPA 电解铝项目",
+      "country_name": "印度",
+      "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/"
+     },
+     {
+      "id": 1470,
+      "tonnage_kind": "conditional_future",
+      "value": 100.0,
+      "unit": "万吨/年",
+      "display_period": "官网里程碑（2026-12 核）",
+      "period": "2026-12-25",
+      "item": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）",
+      "country_name": "印度尼西亚",
+      "url": "https://adarominerals.id/pages/view/sejarah.html"
+     },
+     {
+      "id": 1467,
+      "tonnage_kind": "ongoing_nominal",
+      "value": 60.0,
+      "unit": "万吨/年",
+      "display_period": "2026-02-06",
+      "period": "2026-02-06",
+      "item": "INALUM Mempawah 铝冶炼厂 60 万吨/年动工",
+      "country_name": "印度尼西亚",
+      "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah"
+     },
+     {
+      "id": 1468,
+      "tonnage_kind": "ongoing_nominal",
+      "value": 37.4,
+      "unit": "万吨/年",
+      "display_period": "2026-01-27（分期见 Q2 演示）",
+      "period": "2026-01-27",
+      "item": "Hindalco Aditya 冶炼厂扩建（取分期 37.4，BSE 约数 36）",
+      "country_name": "印度",
+      "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf"
+     }
+    ],
+    "inShellRefSum": 141.5,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 2,
+      "sum_value": 97.4,
+      "items": [
+       {
+        "id": 1467,
+        "country_name": "印度尼西亚",
+        "value": 60.0,
+        "unit": "万吨/年",
+        "display_period": "2026-02-06",
+        "period": "2026-02-06",
+        "item": "INALUM Mempawah 铝冶炼厂 60 万吨/年动工",
+        "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah"
+       },
+       {
+        "id": 1468,
+        "country_name": "印度",
+        "value": 37.4,
+        "unit": "万吨/年",
+        "display_period": "2026-01-27（分期见 Q2 演示）",
+        "period": "2026-01-27",
+        "item": "Hindalco Aditya 冶炼厂扩建（取分期 37.4，BSE 约数 36）",
+        "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 3,
+      "sum_value": 141.5,
+      "items": [
+       {
+        "id": 1473,
+        "country_name": "印度尼西亚",
+        "value": 50.0,
+        "unit": "万吨/年",
+        "display_period": "2025 年末起调试",
+        "period": "2025-12",
+        "item": "KAI 北加里曼丹一期 50 万吨/年调试爬坡（装机内规模）",
+        "url": "https://adarominerals.id/pages/view/sejarah.html"
+       },
+       {
+        "id": 1474,
+        "country_name": "印度尼西亚",
+        "value": 48.0,
+        "unit": "万吨/年",
+        "display_period": "2026-11-25（LME 公告）",
+        "period": "2026-11-25",
+        "item": "HCAI Morowali 厂 48 万吨/年装机（LME 公告口径，补原稿漏计）",
+        "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf"
+       },
+       {
+        "id": 1472,
+        "country_name": "印度",
+        "value": 43.5,
+        "unit": "万吨/年",
+        "display_period": "FY2026 起（年报核）",
+        "period": "FY2026",
+        "item": "BALCO 43.5 万吨新线调试爬坡（装机内规模）",
+        "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 2,
+      "sum_value": 400.0,
+      "items": [
+       {
+        "id": 1469,
+        "country_name": "印度",
+        "value": 300.0,
+        "unit": "万吨/年",
+        "display_period": "2026-03-31",
+        "period": "2026-03-31",
+        "item": "Vedanta 奥里萨邦 Dhenkanal/Rayagada 绿地 3 MTPA 电解铝项目",
+        "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/"
+       },
+       {
+        "id": 1470,
+        "country_name": "印度尼西亚",
+        "value": 100.0,
+        "unit": "万吨/年",
+        "display_period": "官网里程碑（2026-12 核）",
+        "period": "2026-12-25",
+        "item": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）",
+        "url": "https://adarominerals.id/pages/view/sejarah.html"
+       }
+      ]
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": []
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 65,
+        "event_key": "SE_event:asiaExCn:9",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2025-01-01",
+        "end_date": "2025-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "MY",
+        "jurisdiction_scope": "country",
+        "title": "Samalaju 三期火灾受损槽全数修复，熔融铝产量达铭牌 98%",
+        "url": "https://www.pressmetal.com/pdf/PMetal-IAR2025.pdf",
+        "org": "Press Metal Aluminium Holdings Berhad",
+        "origin_name": null,
+        "affected_name": "马来西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 52,
+        "event_key": "SE_cappol:asiaExCn:5",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2025-04-01",
+        "end_date": "2026-03-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "BALCO 43.5 万吨新线调试爬坡（装机内规模）",
+        "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf",
+        "org": "Bharat Aluminium Co.（BALCO）",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 55,
+        "event_key": "SE_cappol:asiaExCn:8",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2025-07-01",
+        "end_date": "2025-12-31",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "MY",
+        "jurisdiction_scope": "country",
+        "title": "Press Metal Samalaju 三期火灾停产与全部修复",
+        "url": "https://www.pressmetal.com/pdf/PMetal-IAR2025.pdf",
+        "org": "Press Metal Aluminium Holdings Berhad",
+        "origin_name": null,
+        "affected_name": "马来西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 53,
+        "event_key": "SE_cappol:asiaExCn:6",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2025-12-01",
+        "end_date": "2025-12-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "KAI 北加里曼丹一期 50 万吨/年调试爬坡（装机内规模）",
+        "url": "https://adarominerals.id/pages/view/sejarah.html",
+        "org": "PT Alamtri Minerals Indonesia Tbk（ADMR）",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 63,
+        "event_key": "SE_event:asiaExCn:7",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-01-27",
+        "end_date": "2026-01-27",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "宣布 ₹21,000 crore、36 万吨/年 Aditya 冶炼厂扩建（分期演示 37.4 万吨）",
+        "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf",
+        "org": "Hindalco Industries（BSE/NSE 法定披露）",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 48,
+        "event_key": "SE_cappol:asiaExCn:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-01-27",
+        "end_date": "2028-03-31",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "Hindalco Aditya 冶炼厂扩建（取分期 37.4，BSE 约数 36）",
+        "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf",
+        "org": "Hindalco Industries（BSE/NSE 法定披露）",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 47,
+        "event_key": "SE_cappol:asiaExCn:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-02-06",
+        "end_date": "2026-02-06",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "INALUM Mempawah 铝冶炼厂 60 万吨/年动工",
+        "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah",
+        "org": "PT INALUM (Persero)",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 61,
+        "event_key": "SE_event:asiaExCn:5",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-06",
+        "end_date": "2026-02-06",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "Mempawah 60 万吨/年铝冶炼厂与 100 万吨/年氧化铝（SGAR 二期）正式动工",
+        "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah",
+        "org": "PT INALUM (Persero)",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 62,
+        "event_key": "SE_event:asiaExCn:6",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-06",
+        "end_date": "2026-02-06",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "2025e 印度产量/年末产能均 420 万吨、马来西亚产量 110 万吨（产能 108 万吨）",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 64,
+        "event_key": "SE_event:asiaExCn:8",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-03-01",
+        "end_date": "2026-03-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "Vedanta FY26 原铝产量 2,456 kt 创纪录；BALCO 装机升至 0.9937 MTPA",
+        "url": "https://www.vedantalimited.com/uploads/investor-overview/financial-results/Q4FY26_Earnings_Presentation_final.pdf",
+        "org": "Vedanta Limited",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 60,
+        "event_key": "SE_event:asiaExCn:4",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-03-31",
+        "end_date": "2026-03-31",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "官方新闻稿重申奥里萨邦 ₹1.8 lakh crore 绿地投资管线（含 300 万吨/年电解铝）",
+        "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/",
+        "org": "Vedanta Aluminium Metal Limited",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 50,
+        "event_key": "SE_cappol:asiaExCn:2",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-03-31",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "Vedanta 奥里萨邦 Dhenkanal/Rayagada 绿地 3 MTPA 电解铝项目",
+        "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/",
+        "org": "Vedanta Aluminium Metal Limited",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 59,
+        "event_key": "SE_event:asiaExCn:3",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-04-02",
+        "end_date": "2026-04-02",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "FY2025-26 铸造金属产量 4.72 lakh 吨（47.2 万吨）创历史新高",
+        "url": "https://nalcoindia.com/pre-rel/nalco-delivers-historic-fy26-performance-setting-new-benchmarks-in-production-and-sale?lang=or",
+        "org": "NALCO（印度国家铝业公司）",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 54,
+        "event_key": "SE_cappol:asiaExCn:7",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "HCAI Morowali 厂 48 万吨/年装机（LME 公告口径，补原稿漏计）",
+        "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf",
+        "org": "伦敦金属交易所（LME）",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 56,
+        "event_key": "SE_event:asiaExCn:0",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-25",
+        "end_date": "2026-11-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "LME 批准印尼 HCAI 高纯铝品牌，官方公告载年产能 48 万吨",
+        "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf",
+        "org": "伦敦金属交易所（LME）",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 49,
+        "event_key": "SE_cappol:asiaExCn:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "ID",
+        "jurisdiction_scope": "country",
+        "title": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）",
+        "url": "https://adarominerals.id/pages/view/sejarah.html",
+        "org": "PT Alamtri Minerals Indonesia Tbk（ADMR）",
+        "origin_name": null,
+        "affected_name": "印度尼西亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 51,
+        "event_key": "SE_cappol:asiaExCn:4",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "IN",
+        "jurisdiction_scope": "country",
+        "title": "Hindalco Mahan 冶炼厂扩建处于评估中（无单厂吨数）",
+        "url": "https://www.adityabirla.com/zh/media/stories/chairman-kumar-mangalam-birlas-speech-at-the-67th-agm-of-hindalco-industries-limited",
+        "org": "Aditya Birla 集团 / Hindalco",
+        "origin_name": null,
+        "affected_name": "印度",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": []
+     }
+    ],
+    "ownershipItems": [
+     {
+      "id": 57,
+      "start_date": "2026-09-30",
+      "end_date": "2026-09-30",
+      "date_precision": "day",
+      "title": "KAI 铝业务 9M2026 实现销售收入 5.224 亿美元（其中出口 5.116 亿美元）",
+      "origin_country_code": null,
+      "url": "https://www.alamtri.com/files/news/berkas_eng/2365/FS%20Alamtri%20Resources%20Indonesia%20Tbk%2030%20Sep%202026.pdf"
+     },
+     {
+      "id": 58,
+      "start_date": "2026-06-19",
+      "end_date": "2026-06-19",
+      "date_precision": "day",
+      "title": "2025 产量 280,082 mt 创 50 年新高；Pot Upgrading 后装机约 27.4 万吨/年",
+      "origin_country_code": null,
+      "url": "https://www.inalum.id/en/read/inalum-cetak-rekor-kinerja-dan-operasional-tertinggi-dalam-setengah-abad-perjalanan-perusahaan"
+     }
+    ],
+    "timelineSpan": {
+     "min": "2025-01-01",
+     "max": "2026-12-25"
+    },
+    "fullSpanMax": "2028-03-31",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "coal",
+      "n": 4
+     },
+     {
+      "power_type": "hydro",
+      "n": 2
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "World Smelter Production and Capacity 表：印度 2024 e4,200 / 2025e 4,200（产量）、年末产能 2024 4,200 / 2025e 4,200 kt；马来西亚 2024 e1,050 / 2025e 1,100（产量）、产能 1,080 / 1,080 kt。正文注明马来西亚 2024 产量据公司与政府报告大幅修订；印尼、哈萨克、土耳其并入 Other countries。另载印尼北加里曼丹 500,000 t/yr 冶炼厂预计 2025 年末开始运行。"
+       }
+      ]
+     },
+     {
+      "id": 96,
+      "org": "Bharat Aluminium Co.（BALCO）",
+      "title": "Integrated Annual Report 2025-26",
+      "pub_date": "2026-08",
+      "url": "https://d2cwogunyrfjf.cloudfront.net/wp-content/uploads/2026/08/Balco-AR-2025-26-Final-Double.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "p.6：0.9937 MTPA Installed Smelting Capacity；598 KT Hot Metal Production (FY2025-26)；60% Capacity Utilisation (FY2025-26) Including newly commissioned。p.13 销量 599 KT。新线 525 kA（PL3 持续爬坡）、自备电厂 1,740 MW。"
+       }
+      ]
+     },
+     {
+      "id": 106,
+      "org": "Press Metal Aluminium Holdings Berhad",
+      "title": "Integrated Annual Report 2025（PMetal-IAR2025）",
+      "pub_date": "2026-02",
+      "url": "https://www.pressmetal.com/pdf/PMetal-IAR2025.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "p.8/p.10：midstream smelting capacity of 1.08 million tonnes per annum as at the end of 2025（挤压 230,000 t/年）。p.23（CEO MD&A）：2024 年 Samalaju 三期火灾受影响电解槽全部修复后，「in the second half of 2025… molten aluminium production reached 98% of nameplate capacity」。"
+       }
+      ]
+     },
+     {
+      "id": 110,
+      "org": "PT Alamtri Minerals Indonesia Tbk（ADMR）",
+      "title": "公司官网 History（PT KAI 里程碑）",
+      "pub_date": null,
+      "url": "https://adarominerals.id/pages/view/sejarah.html",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「At the end of 2025… start of partial testing and commissioning of its aluminium smelter… ramp up… full production capacity of 500,000 tons per year」；「plans to expand to 1.5 million tons per year at full capacity」。"
+       }
+      ]
+     },
+     {
+      "id": 94,
+      "org": "伦敦金属交易所（LME）",
+      "title": "LME Notice 26/285 — Listing of High Grade Primary Aluminium Brand HCAI",
+      "pub_date": "2026-11-25",
+      "url": "https://www.lme.com/-/media/files/news/notices/2026/11/brands-26-285-listing-of-high-grade-primary-aluminium-brand-hcai.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「An annual plant capacity: 480,000mt」——Brand: HCAI，Producer: PT. Hua Chin Aluminum Indonesia，Plant 位于 Labota, Bahodopi, Kab. Morowali, Sulawesi Tengah（印尼 Morowali 工业园）。品牌立即获准用于 LME 高纯铝合约交割，仓单自 2026-12-02 起可签发。"
+       }
+      ]
+     },
+     {
+      "id": 95,
+      "org": "Vedanta Limited",
+      "title": "Q4 & FY26 Earnings Presentation（Segment Summary – Aluminium）",
+      "pub_date": "2026-05",
+      "url": "https://www.vedantalimited.com/uploads/investor-overview/financial-results/Q4FY26_Earnings_Presentation_final.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "p.11/p.33：FY26 Total Aluminum Production 2,456 kt（FY25 2,422 kt，+1%），Jharsuguda 1,857 kt、BALCO 599 kt；Aluminum Sales 2,451 kt（FY25 2,414 kt）。p.17 项目进展：BALCO Smelter Expansion (commissioning initiated)。"
+       }
+      ]
+     },
+     {
+      "id": 98,
+      "org": "Vedanta Aluminium Metal Limited",
+      "title": "Vedanta Aluminium Reaffirms its Commitment to Odisha on Utkal Divas（官方新闻稿）",
+      "pub_date": "2026-03-31",
+      "url": "https://vedantaaluminium.com/media/press-releases/list/vedanta-aluminium-reaffirms-its-commitment-to-odisha-on-utkal-divas/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「₹1.8 lakh crore new investments in pipeline across Odisha」；「advancing a ₹1.8 lakh crore greenfield project in Odisha’s Dhenkanal and Rayagada district… The project includes a 3 MTPA aluminium smelter, a 4,900 MW power plant, a 6 MTPA alumina refinery, and a world-class downstream Aluminium Park」。"
+       }
+      ]
+     },
+     {
+      "id": 108,
+      "org": "PT INALUM (Persero)",
+      "title": "Inalum Cetak Rekor Kinerja dan Operasional Tertinggi（2025 年度股东会公告）",
+      "pub_date": "2026-06-19（页面标 22 Jun）",
+      "url": "https://www.inalum.id/en/read/inalum-cetak-rekor-kinerja-dan-operasional-tertinggi-dalam-setengah-abad-perjalanan-perusahaan",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "2025 年产量 280,082 mt（约 +2% yoy，50 年最高）、销量 280,141 mt；Pot Upgrading 将 Potline 2 的 170 台电解槽提至 235 kA，「menjadi sekitar 274.000 ton per tahun」。"
+       }
+      ]
+     },
+     {
+      "id": 109,
+      "org": "PT INALUM (Persero)",
+      "title": "Inalum Perkuat Hilirisasi Aluminium Nasional（Mempawah 项目动工公告）",
+      "pub_date": "2026-02-06",
+      "url": "https://www.inalum.id/en/read/inalum-perkuat-hilirisasi-aluminium-nasional-melalui-pengembangan-terintegrasi-bauksit-alumina-aluminium-di-mempawah",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "2026-02-06 groundbreaking：Smelter 产能 600,000 ton per tahun（60 万吨/年）+ SGAR 二期 100 万吨/年氧化铝；总投资 Rp104,55 triliun（约 USD 6.23 billion）；供电来自 PT Bukit Asam；建成后 INALUM 铝总产能约 90 万吨/年。"
+       }
+      ]
+     },
+     {
+      "id": 92,
+      "org": "美国地质调查局（USGS）",
+      "title": "The Mineral Industry of Iran (Minerals Yearbook 2024)",
+      "pub_date": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-iran.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "正文 Aluminum：伊历 FY2024 原铝产量 SALCO 243,705 t、IRALCO 175,119 t、Almahdi 152,478 t、Iran Alumina Co. (IAC) 33,224 t；表 1 Aluminum, primary, metal 2024 = 604,526 t（四厂加总精确一致）。设施表：Almahdi 257,000e t、IAC Jajarm 40,000e t、IRALCO Arak 230,000e t、SALCO 300,000e t，产能合计 827,000 t/年（82.7 万吨/年）。"
+       }
+      ]
+     },
+     {
+      "id": 102,
+      "org": "Hindalco Industries（BSE/NSE 法定披露）",
+      "title": "Hindalco announces Rs. 21,000 cr FRP facilities in Odisha（Aditya 冶炼扩建）",
+      "pub_date": "2026-01-27",
+      "url": "https://www.hindalco.com/Upload/PDF/se-intimation-hindalco-announces-rs21000cr-frp-facilities-odisha.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "p.2：「₹21,000-crore, 3.6 lakh-tonne-per-annum smelter expansion at its Aditya Aluminium complex」（用词 flagged）；同时宣布投产 1.7 lakh 吨 FRP 设施。"
+       }
+      ]
+     },
+     {
+      "id": 104,
+      "org": "NALCO（印度国家铝业公司）",
+      "title": "NALCO Delivers Historic FY26 Performance（业绩新闻稿）",
+      "pub_date": "2026-04-02",
+      "url": "https://nalcoindia.com/pre-rel/nalco-delivers-historic-fy26-performance-setting-new-benchmarks-in-production-and-sale?lang=or",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「Highest-ever Cast Metal: 4.72 Lakh Tonne」；Calcined Alumina 22.75 LT；铝销量 4.74 LT。"
+       }
+      ]
+     },
+     {
+      "id": 113,
+      "org": "Eurasian Resources Group（ERG）",
+      "title": "Kazakhstan Aluminium Smelter JSC（企业官方页）",
+      "pub_date": null,
+      "url": "https://erg.kz/en/enterprises/ao-kazaxstanskii-elektroliznyi-zavod-kez",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「250 thousand tonnes of high-grade aluminium per annum」；哈萨克斯坦唯一高品位原铝生产商；90% 产品出口。"
+       }
+      ]
+     },
+     {
+      "id": 93,
+      "org": "美国地质调查局（USGS）",
+      "title": "The Mineral Industry of Tajikistan (Minerals Yearbook 2023)",
+      "pub_date": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2023/myb3-2023-tajikistan.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "表 2 Structure of the Mineral Industry：TALCO Tursunzoda smelter Annual capacity 100（千吨，表头注 e 估计值）；表 1 原铝产量 2022 62,000 t、2023 66,000 t（正文称同比增 6%）。正文提及与中国 CMEC 的 TALCO 现代化改造协议。"
+       }
+      ]
+     },
+     {
+      "id": 100,
+      "org": "Hindalco Industries",
+      "title": "Hindalco Results Q4 FY26（业绩新闻稿）",
+      "pub_date": null,
+      "url": "https://hindalco.com/media/press-releases/hindalco-results-q4-fy26",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "Upstream 表仅披露 Shipments：FY26 1,350 KT（FY25 1,327 KT）；正文称 All Upstream expansion projects progressing well。"
+       }
+      ]
+     },
+     {
+      "id": 101,
+      "org": "Hindalco Industries",
+      "title": "Investor Presentation Q2 FY26（产能扩建分期表）",
+      "pub_date": null,
+      "url": "https://www.hindalco.com/Upload/PDF/investor-presentation-q2fy26.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "p.27 Target Commissioning：Aditya Aluminium Smelter Ph 1 (181Kt) FY 2028、Ph 2 (193Kt) FY 2029，合计 374 kt（37.4 万吨/年）。"
+       }
+      ]
+     },
+     {
+      "id": 103,
+      "org": "Aditya Birla 集团 / Hindalco",
+      "title": "Kumar Mangalam Birla 在第 67 届 Hindalco AGM 主席致辞",
+      "pub_date": null,
+      "url": "https://www.adityabirla.com/zh/media/stories/chairman-kumar-mangalam-birlas-speech-at-the-67th-agm-of-hindalco-industries-limited",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「Aditya冶炼厂的分阶段扩建项目正在按计划进行，扩建后将增加37.4万吨产能，而Mahan冶炼厂的类似扩建项目则正在评估中。这些项目加在一起，将使Hindalco的铝冶炼产能超过200万吨。」"
+       }
+      ]
+     },
+     {
+      "id": 111,
+      "org": "PT Alamtri Resources Indonesia Tbk（ADRO）",
+      "title": "Interim Consolidated Financial Statements 30 September 2026（9M26 合并财报）",
+      "pub_date": null,
+      "url": "https://www.alamtri.com/files/news/berkas_eng/2365/FS%20Alamtri%20Resources%20Indonesia%20Tbk%2030%20Sep%202026.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "附注 27 Revenue：9M2026 Penjualan aluminium（铝销售收入）第三方出口 511,562 + 国内 10,849 = Sub-total 522,411（千美元，即 5.224 亿美元，上年同期为 0）；成本 337,792 千美元。附注 9：期末铝存货 238,223 千美元、铝原料 88,829 千美元。附注 10：KAI 与 DBS、Morgan Stanley Capital Group (Singapore)、Standard Chartered 签订 LME 铝价商品远期套保合约，名义数量 69,400 MT（2026 年 10 月至 2027 年 5 月），KAI 收固定价付浮动价。p.16 集团结构表 KAI 业务 Metal processing，ADRO 有效权益 56%（2025 末 55%）。"
+       }
+      ]
+     },
+     {
+      "id": 114,
+      "org": "Eti Alüminyum A.Ş.",
+      "title": "About Us — Turkey’s Driving Force in Aluminum（官网产能页）",
+      "pub_date": null,
+      "url": "https://www.etialuminyum.com/en/hakkimizda",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（asiaExCn）",
+        "quote": "「production capacity of 400,000 tons of aluminum hydroxide, 260,000 tons of alumina, and 160,000 tons of cast products per year」；铝土矿处理 550,000 t/年；太阳能 777 MW、风电 129 MW。"
+       }
+      ]
+     }
+    ]
+   }
   },
   "northAmerica": {
    "name": "北美洲",
@@ -6159,7 +10270,986 @@ window.OS_VIEW_DATA = {
      "neg_sum": -25.2,
      "pos_sum": null
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "project_target_window",
+      "item_key": "SE_cappol:northAmerica:2",
+      "title": "Rio Tinto Arvida 老电解车间逐步关停（项目整体口径）",
+      "due_date": "2026-12-31",
+      "date_precision": "year",
+      "days_delta": 2,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:northAmerica:6",
+      "title": "加拿大战略应对基金 1.933 亿加元支持力拓与 Alouette",
+      "due_date": "2026-10-23",
+      "date_precision": "day",
+      "days_delta": -67,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:northAmerica:0",
+      "title": "加拿大宣布 1.933 亿加元战略应对基金：支持力拓铸造/阳极与 Alouette 电解现代化",
+      "due_date": "2026-10-23",
+      "date_precision": "day",
+      "days_delta": -67,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:northAmerica:1",
+      "title": "力拓 Q3 报告：Arvida 最后老电解槽已于 6 月按计划关闭（Q3 产量 0）；AP60 满产目标更新为 2027 年内",
+      "due_date": "2026-10-14",
+      "date_precision": "day",
+      "days_delta": -76,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:northAmerica:2",
+      "title": "Inola 项目方经济影响报告列主体施工 2027Q2—2030Q3、首热金属 2030Q3、满产 2031Q3（初步估算）",
+      "due_date": "2026-09-30",
+      "date_precision": "month",
+      "days_delta": -90,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:northAmerica:3",
+      "title": "Century Mt. Holly 剩余 25%（57,500 tpy＝5.75 万吨/年）产能重启",
+      "due_date": "2026-08-06",
+      "date_precision": "month",
+      "days_delta": -145,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 14,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 32.3,
+     "m_yoy": 0.3,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 358.2,
+     "ytd_yoy": -0.6,
+     "cap_n": 2,
+     "cap_sum": 460.6,
+     "cap_pmin": "2025-12-31",
+     "cap_pmax": "2025-12-31",
+     "usgs_cap_n": 2,
+     "usgs_cap_sum": 462.0,
+     "same_cov_n": 2,
+     "same_cov_cur": 460.6,
+     "same_cov_usgs": 462.0,
+     "same_cov_ratio": 99.7,
+     "reboot_idle": 0.0,
+     "perm_idle_exit": 25.2,
+     "ongoing_sum": null,
+     "realized_sum": null,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "CA",
+      "name": "加拿大",
+      "value": 329.6,
+      "unit": "万吨/年",
+      "period": "2025-12-31",
+      "display_period": "2025-12-31（公司年报铭牌基准）",
+      "caliber": "[reg:northAmerica] 建成/批复产能展示原文：329.6｜地区子页：北美洲｜9 座原铝冶炼厂 100% 厂级加总：Alcoa 三厂 107.8 + Alouette 63.0 + 力拓其余五厂铭牌单元 158.8（加拿大）｜在产说明：2025 年末基准时点各厂均在产出（Alcoa 三厂 2025-09 至 2026-09 Curtailed 均为 0；2025e 产量 330.0 万吨接近 331.0 产能）。后续变化：Arvida 老厂剩余 12.6 万吨已于 2026-06 全关，AP60 +16.0 扩建爬坡中（满产目标 2027 年内）｜状态：2025-12-31 基准全部计入在产冶炼厂铭牌段（与 USGS 331.0 同年末时点对照，差 1.4 万吨为舍入/盘点口径差）。注意 Arvida 老车间 12.6 万吨在基准日后（2026-06）已关停，故当前时点不能简单把 329.6 全当在产。｜Alcoa 2025 10-K：Baie-Comeau 32.4、Bécancour 全厂 46.7（Alcoa 权益 35.0，力拓 25.1% 不重复计）、Deschambault 28.7 = 107.8；Rio Tinto 20-F 100% 表：Alouette 63.0、Alma 48.0、Arvida 老厂 12.6、Arvida AP60 6.0、Grande-Baie 23.5、Kitimat 43.2、Laterrière 25.5（Bécancour 已含在 Alcoa 三厂中不重复计）。Alouette 官网股权为 Rio Tinto 40%、AMAG 20%、Hydro 20%、Marubeni 13.33%、QUALIUM 6.67%。｜时点说明：2025-12-31（公司年报铭牌基准）",
+      "source_label": "9 座原铝冶炼厂 100% 厂级加总：Alcoa 三厂 107.8 + Alouette 63.0 + 力拓其余五厂铭牌单元 158.8",
+      "seg_run": 329.6,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 329.6,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 331.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 330.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+      "assets": [
+       {
+        "code": "CA_AP60",
+        "name_zh": "Rio Tinto AP60 扩建",
+        "name_en": "Rio Tinto AP60 Expansion",
+        "operator_label": "Rio Tinto AP60 Expansion",
+        "power_type": "hydro",
+        "status": "ramping",
+        "brief_zh": "加拿大魁北克 AP60 新增电解槽项目，与 Arvida 老线关停属同一置换计划",
+        "ref_cap": 16.0,
+        "ref_period": "2027",
+        "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm"
+       },
+       {
+        "code": "CA_ARVIDA",
+        "name_zh": "Rio Tinto Arvida 老车间",
+        "name_en": "Rio Tinto Arvida Legacy Pots",
+        "operator_label": "Rio Tinto Arvida Legacy Pots",
+        "power_type": "hydro",
+        "status": "curtailed",
+        "brief_zh": "加拿大魁北克 Arvida 老电解车间逐步关停（项目内置换关停腿）",
+        "ref_cap": -17.0,
+        "ref_period": "2024-2026",
+        "url": "https://www.riotinto.com/en/news/releases/2023/rio-tinto-to-expand-its-ap60-low-carbon-aluminium-smelter-in-quebec"
+       }
+      ]
+     },
+     {
+      "country_code": "US",
+      "name": "美国",
+      "value": 131.0,
+      "unit": "万吨/年",
+      "period": "2025-12-31",
+      "display_period": "2025-12-31（USGS 年末产能基准）",
+      "caliber": "[reg:northAmerica] 建成/批复产能展示原文：131.0｜地区子页：北美洲｜USGS MCS 2025 年末冶炼产能口径（6 座冶炼厂，100% 厂级）：4 座有产厂铭牌 79.5 + 2 座全停厂铭牌 51.5（美国）｜在产说明：4 厂有产出：Massena West（13.0 铭牌，Alcoa 权益 Curtailed=0）、Sebree（22.0 铭牌）、Mt. Holly（23.0 铭牌，2026 年中恢复满产）、Warrick（21.5 铭牌，其中 Alcoa 口径闲置 5.4 万吨，运行约 16.1 万吨）；2 厂整厂停产：New Madrid 26.3（2024-01 起）与 Hawesville 25.2（自 2022 停，2026-02-02 已出售永久退出）｜状态：年末基准（2025-12-31）：79.5 计入有产冶炼厂铭牌（注意厂内仍含 Warrick 5.4 闲置与 Mt. Holly 当时未完成的 5.75 复产槽位），51.5 计入两座整厂停产厂铭牌（Hawesville 25.2 此后已于 2026-02 出售退出）。operatingCap 不填单一推算数，避免混淆时点。｜USGS MCS 2026 美国 2025e 年末产能 1,310 kt＝131.0 万吨。4 厂铭牌 79.5 = Massena West 13.0 + Warrick 21.5（Alcoa 10-K Nameplate 130 / 215 kt）+ Sebree 22.0 + Mt. Holly 23.0（Century 10-K 220,000 / 230,000 tpy）；2 厂全停铭牌 51.5 = Hawesville 25.2（Century 2016 10-K 约 252,000 t）+ New Madrid 26.3（USGS MCS 2025 p.2 263,000 t）。Warrick 闲置 5.4 包含在 21.5 内，不另加。｜时点说明：2025-12-31（USGS 年末产能基准）",
+      "source_label": "USGS MCS 2025 年末冶炼产能口径（6 座冶炼厂，100% 厂级）：4 座有产厂铭牌 79.5 + 2 座全停厂铭牌 51.5",
+      "seg_run": 79.5,
+      "seg_restart": null,
+      "seg_idle": 51.5,
+      "seg_sum": 131.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 131.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 66.0,
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "assets": [
+       {
+        "code": "US_INOLA",
+        "name_zh": "Inola 新建铝厂项目",
+        "name_en": "Oklahoma Primary Aluminum (Inola)",
+        "operator_label": "Oklahoma Primary Aluminum (Inola)",
+        "power_type": "gas",
+        "status": "planned",
+        "brief_zh": "EGA 与 Century 在美国俄克拉荷马 Inola 规划的 75 万吨/年新原铝项目（尚未动工）",
+        "ref_cap": 75.0,
+        "ref_period": "初估主体施工 2027Q2—2030Q3（42 个月）",
+        "url": "https://centuryaluminum.com/insights/century-joins-ega-project-oklahoma"
+       },
+       {
+        "code": "US_HAWESVILLE",
+        "name_zh": "Hawesville 铝厂（已售改建）",
+        "name_en": "Century Hawesville",
+        "operator_label": "Century Hawesville",
+        "power_type": "coal",
+        "status": "closed_permanent",
+        "brief_zh": "美国肯塔基州原闲置铝厂，2026 年 2 月售予 TeraWulf 关联方改建数据中心并永久退出铝冶炼",
+        "ref_cap": -25.2,
+        "ref_period": "2026-02-02",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm"
+       }
+      ]
+     }
+    ],
+    "coveredCountryCount": 2,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "CA",
+      "name": "加拿大",
+      "out_value": 330.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 331.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "US",
+      "name": "美国",
+      "out_value": 66.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 131.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [
+     {
+      "year_key": "2024",
+      "country_code": "CA",
+      "name": "加拿大",
+      "value": 331.496,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-canada.pdf",
+      "comparison_year": "2024",
+      "out_value": 331.496,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     }
+    ],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "CA",
+      "name": "加拿大",
+      "out_value": 330.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 331.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     },
+     {
+      "comparison_year": "2025",
+      "country_code": "US",
+      "name": "美国",
+      "out_value": 66.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 131.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "US",
+      "name": "美国",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 75.0
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1496,
+      "tonnage_kind": "conditional_future",
+      "value": 75.0,
+      "unit": "万吨/年",
+      "display_period": "2026-01-26 / 2026-11-05",
+      "period": "2030-Q3",
+      "item": "EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂",
+      "country_name": "美国",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm"
+     }
+    ],
+    "inShellRefSum": -1.0,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 1,
+      "sum_value": -25.2,
+      "items": [
+       {
+        "id": 1500,
+        "country_name": "美国",
+        "value": -25.2,
+        "unit": "万吨/年",
+        "display_period": "2026-02-02",
+        "period": "2026-02-02",
+        "item": "Century Hawesville 冶炼厂出售给 TeraWulf 关联方改建数据中心",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 2,
+      "sum_value": -1.0,
+      "items": [
+       {
+        "id": 1498,
+        "country_name": "加拿大",
+        "value": -17.0,
+        "unit": "万吨/年",
+        "display_period": "2024 起—2026-06",
+        "period": "2024-2026",
+        "item": "Rio Tinto Arvida 老电解车间逐步关停（项目整体口径）",
+        "url": "https://www.riotinto.com/en/news/releases/2023/rio-tinto-to-expand-its-ap60-low-carbon-aluminium-smelter-in-quebec"
+       },
+       {
+        "id": 1497,
+        "country_name": "加拿大",
+        "value": 16.0,
+        "unit": "万吨/年",
+        "display_period": "2026-05-29 / 2026-10-14",
+        "period": "2027",
+        "item": "Rio Tinto AP60 扩建新增 96 台槽原铝产能（爬坡中）",
+        "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 1,
+      "sum_value": 75.0,
+      "items": [
+       {
+        "id": 1496,
+        "country_name": "美国",
+        "value": 75.0,
+        "unit": "万吨/年",
+        "display_period": "2026-01-26 / 2026-11-05",
+        "period": "2030-Q3",
+        "item": "EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm"
+       }
+      ]
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": [
+       {
+        "id": 71,
+        "event_key": "SE_cappol:northAmerica:5",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-04-02",
+        "end_date": "2026-04-02",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "白宫第 232 条关税计税规则调整（按全额海关价值分档）",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/",
+        "org": "The White House（美国白宫）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 79,
+        "event_key": "SE_event:northAmerica:6",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-04-02",
+        "end_date": "2026-04-02",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "白宫签署第 232 条关税强化公告：铝制品按全额海关价值 50%、衍生品 25% 等分档计征",
+        "url": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/",
+        "org": "The White House（美国白宫）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 72,
+        "event_key": "SE_cappol:northAmerica:6",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-10-23",
+        "end_date": "2026-10-23",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "CA",
+        "jurisdiction_scope": "country",
+        "title": "加拿大战略应对基金 1.933 亿加元支持力拓与 Alouette",
+        "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/government-of-canada-invests-over-190-million-to-advance-canadas-critical-minerals-sector-and-strengthen-aluminum-processing.html",
+        "org": "Innovation, Science and Economic Development Canada（加拿大工业部 ISED）",
+        "origin_name": null,
+        "affected_name": "加拿大",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 81,
+        "event_key": "SE_event:northAmerica:9",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2024-01-01",
+        "end_date": "2024-01-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "New Madrid（密苏里州，26.3 万吨/年）于 2024 年 1 月全面停产且无既定复产计划（USGS MCS 2025 原文）",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 68,
+        "event_key": "SE_cappol:northAmerica:2",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2024-01-01",
+        "end_date": "2026-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "CA",
+        "jurisdiction_scope": "country",
+        "title": "Rio Tinto Arvida 老电解车间逐步关停（项目整体口径）",
+        "url": "https://www.riotinto.com/en/news/releases/2023/rio-tinto-to-expand-its-ap60-low-carbon-aluminium-smelter-in-quebec",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": "加拿大",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 67,
+        "event_key": "EVT_INOLA",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-01-26",
+        "end_date": "2030-09-30",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": "AE",
+        "affected_country_code": "US",
+        "jurisdiction_scope": "company_crossborder",
+        "title": "EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+        "org": "Century Aluminum Company（SEC EDGAR）",
+        "origin_name": "阿联酋",
+        "affected_name": "美国",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 70,
+        "event_key": "SE_cappol:northAmerica:4",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-02-02",
+        "end_date": "2026-02-02",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "US",
+        "jurisdiction_scope": "country",
+        "title": "Century Hawesville 冶炼厂出售给 TeraWulf 关联方改建数据中心",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+        "org": "Century Aluminum Company（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "美国",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 80,
+        "event_key": "SE_event:northAmerica:7",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-02",
+        "end_date": "2026-02-02",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Hawesville 闲置冶炼厂售予 TeraWulf 关联方改建数据中心，自终止经营移除",
+        "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+        "org": "Century Aluminum Company（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 66,
+        "event_key": "SE_cappol:northAmerica:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-03-01",
+        "end_date": "2027-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "CA",
+        "jurisdiction_scope": "country",
+        "title": "Rio Tinto AP60 扩建新增 96 台槽原铝产能（爬坡中）",
+        "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+        "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+        "origin_name": null,
+        "affected_name": "加拿大",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 78,
+        "event_key": "SE_event:northAmerica:5",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-04-16",
+        "end_date": "2026-04-16",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "US",
+        "jurisdiction_scope": "country",
+        "title": "Mt. Holly 扩产项目产出首批热金属，目标 6 月底满产（提升美国产量约 10%）",
+        "url": "https://centuryaluminum.com/insights/century-aluminum-commences-expanded-production-at-mt-holly-smelter",
+        "org": "Century Aluminum Company",
+        "origin_name": null,
+        "affected_name": "美国",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 69,
+        "event_key": "SE_cappol:northAmerica:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-04-16",
+        "end_date": "2026-08-06",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Century Mt. Holly 剩余 25%（57,500 tpy＝5.75 万吨/年）产能重启",
+        "url": "https://centuryaluminum.com/insights/century-aluminum-company-reports-second-quarter-2026-results/",
+        "org": "Century Aluminum Company",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 77,
+        "event_key": "SE_event:northAmerica:4",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-05-29",
+        "end_date": "2026-05-29",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "力拓公告 15 亿美元 AP60 扩建启动调试：96 台新槽、+16 万吨/年原铝",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-commissions-1-5-billion-ap60-smelter-expansion-in-quebec",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 76,
+        "event_key": "SE_event:northAmerica:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-08-06",
+        "end_date": "2026-08-06",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Century Q2 业绩确认 Mt. Holly 最后 90 台电解槽重启完成，扩产恢复满产",
+        "url": "https://centuryaluminum.com/insights/century-aluminum-company-reports-second-quarter-2026-results/",
+        "org": "Century Aluminum Company",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 75,
+        "event_key": "SE_event:northAmerica:2",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-09-01",
+        "end_date": "2026-09-30",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Inola 项目方经济影响报告列主体施工 2027Q2—2030Q3、首热金属 2030Q3、满产 2031Q3（初步估算）",
+        "url": "https://oklahomaprimaryaluminum.com/media/yxdioed1/oklahoma-primary-aluminum-economic-impact-report-092026.pdf",
+        "org": "Oklahoma Primary Aluminum（EGA/Century 项目方）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 74,
+        "event_key": "SE_event:northAmerica:1",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-10-14",
+        "end_date": "2026-10-14",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "力拓 Q3 报告：Arvida 最后老电解槽已于 6 月按计划关闭（Q3 产量 0）；AP60 满产目标更新为 2027 年内",
+        "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+        "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 73,
+        "event_key": "SE_event:northAmerica:0",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-10-23",
+        "end_date": "2026-10-23",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "CA",
+        "jurisdiction_scope": "country",
+        "title": "加拿大宣布 1.933 亿加元战略应对基金：支持力拓铸造/阳极与 Alouette 电解现代化",
+        "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/government-of-canada-invests-over-190-million-to-advance-canadas-critical-minerals-sector-and-strengthen-aluminum-processing.html",
+        "org": "Innovation, Science and Economic Development Canada（加拿大工业部 ISED）",
+        "origin_name": null,
+        "affected_name": "加拿大",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": []
+     }
+    ],
+    "ownershipItems": [],
+    "timelineSpan": {
+     "min": "2024-01-01",
+     "max": "2026-12-31"
+    },
+    "fullSpanMax": "2030-09-30",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "hydro",
+      "n": 2
+     },
+     {
+      "power_type": "gas",
+      "n": 1
+     },
+     {
+      "power_type": "coal",
+      "n": 1
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 7,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "p.1：In 2025, three companies operated six primary aluminum smelters in five States；2 座满产、2 座减产，Hawesville, KY 与 New Madrid, MO 两座分别自 2022 与 2024 临时停产；2025 冶炼产能 1.31 million tons per year\np.2 World Smelter Production and Capacity：United States 2024 676 / 2025e 660 kt，年末产能 1,310 / 1,310 kt；Canada 2024 3,320 / 2025e 3,300 kt，年末产能 3,310 / 3,310 kt\n表注/说明：Capacity data for the United States, China, and other countries were revised based on company and Government reports；Other countries 2025e 7,000 kt 产量 / 10,500 kt 产能为全球余项"
+       }
+      ]
+     },
+     {
+      "id": 46,
+      "org": "Century Aluminum Company（SEC EDGAR）",
+      "title": "Form 10-K for fiscal year ended December 31, 2025",
+      "pub_date": "2026-02（SEC accession 0001628280-26-013788）",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "设施表（Annual Production Capacity tpy / Actual 2025 Annual Production tpy）：Grundartangi Iceland 320,000 / 260,000；Sebree KY 220,000 / 217,000；Mt. Holly SC 230,000 / 161,000（合计 770,000 / 638,000）\nSale of Hawesville 段：On February 2, 2026, we completed the sale of our Hawesville, Kentucky facility to an affiliate of Terawulf, Inc. for $200.0 million in cash and a 6.8% non-dilutive minority equity interest...（high-performance computing/artificial intelligence data center on the site）\n电力表：Sebree Kenergy Through May 31, 2028 Variable rate based on market prices；Mt. Holly Santee Cooper Through December 31, 2031 Service-based rates"
+       }
+      ]
+     },
+     {
+      "id": 119,
+      "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+      "title": "Rio Tinto Third quarter operations review（2026 年第三季度运营报告）",
+      "pub_date": "2026-10-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "正文：AP60 and Arvida: AP60 continued to ramp up, while the final Arvida potlines closed in June 2026 as planned\n项目表：Low-carbon AP60 aluminium smelter — Capacity: add 96 new AP60 pots, increasing AP60 capacity by 160,000 tonnes of primary aluminium per annum；First hot metal achieved in March 2026；30,000 tonnes of new recycling capacity at Arvida rescheduled to open in H1 2027；Pot commissioning and ramp-up will continue through 2026, with full capacity targeted during 2027\nRio Tinto operational data（100% basis，列顺序 Q3 2025 / Q4 2025 / Q1 2026 / Q2 2026 / Q3 2026 / 9MTHS 2025 / 9MTHS 2026，kt）：Arvida smelter 34, 24, 20, 13, 0, 106, 33；Arvida AP60 15, 16, 15, 17, 22, 45, 53"
+       }
+      ]
+     },
+     {
+      "id": 128,
+      "org": "Oklahoma Primary Aluminum（EGA/Century 项目方）",
+      "title": "Oklahoma Primary Aluminum Economic Impact Report（Inola 项目经济影响报告）",
+      "pub_date": "2026-09",
+      "url": "https://oklahomaprimaryaluminum.com/media/yxdioed1/oklahoma-primary-aluminum-economic-impact-report-092026.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "p.5 进度表：Main construction (42 months) Q2 2027 to Q3 2030；First hot metal Q3 2030；Full production capacity Q3 2031\np.4/p.5：first hot metal in Q3 2030 and full capacity by Q3 2031；At 750,000 metric tons of annual capacity, OPA would roughly double U.S. primary aluminum production capacity\np.16 脚注 3：Project parameters (capital cost, timeline, capacity) reflect preliminary engineering estimates. They are subject to refinement"
+       }
+      ]
+     },
+     {
+      "id": 125,
+      "org": "Century Aluminum Company",
+      "title": "Century Aluminum Company Reports Second Quarter 2026 Results（2026 Q2 业绩公告）",
+      "pub_date": "2026-08-06",
+      "url": "https://centuryaluminum.com/insights/century-aluminum-company-reports-second-quarter-2026-results/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "Business Highlights 首条：Completed restart of last 90 pots at Mt. Holly\n正文确认 Q2 销量/产量增长部分来自 Mt. Holly expansion；2026 前六个月美国原铝出货量 Q2 95,057 t、Q1 93,668 t（注意：shipments 为销量非产量，不当作产量落库）"
+       }
+      ]
+     },
+     {
+      "id": 129,
+      "org": "The White House（美国白宫）",
+      "title": "Fact Sheet: President Donald J. Trump Strengthens Tariffs on Steel, Aluminum, and Copper Imports",
+      "pub_date": "2026-04-02",
+      "url": "https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "Articles made entirely or almost entirely of aluminum, steel, or copper will pay a flat 50% on their full value\nDerivative articles ... flat 25% on their full value；Certain metal-intensive industrial equipment and electrical grid equipment will pay 15% through 2027；Products made abroad but entirely with American steel, aluminum, and copper ... 10%；Products made of 15% or less ... no longer be subject"
+       }
+      ]
+     },
+     {
+      "id": 130,
+      "org": "Innovation, Science and Economic Development Canada（加拿大工业部 ISED）",
+      "title": "Government of Canada invests over $190 million to advance Canada’s critical minerals sector and strengthen aluminum processing",
+      "pub_date": "2026-10-23",
+      "url": "https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/government-of-canada-invests-over-190-million-to-advance-canadas-critical-minerals-sector-and-strengthen-aluminum-processing.html",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "宣布 Strategic Response Fund 投资 C$193.3 million：$164.8M 投向 Rio Tinto $818.5M 项目（Alma new billet casting centre＋Grande-Baie anode baking furnaces modernization）；$28.5M 投向 Alouette $135M project to modernize and optimize its electrolysis operations\nQuick facts：In Canada, there are nine primary aluminum smelters, with one in Kitimat, British Columbia, and the other eight in Quebec\nQuick facts：Alouette ... producing approximately 633,000 tonnes of primary aluminum annually"
+       }
+      ]
+     },
+     {
+      "id": 45,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "产能表三个时点（2026-09-30 / 2026-06-30 / 2025-09-30）：Massena West 130 / Curtailed —；Warrick 215 / Curtailed 54（三期均 54）；加拿大 Baie-Comeau 324、Bécancour 350、Deschambault 287 的 Curtailed 三期均为「—」（0）\n表内总 Capacity 2,645 包含 Curtailed（2026-09-30 总 Curtailed 66 = Portland 12 + Warrick 54）"
+       }
+      ]
+     },
+     {
+      "id": 47,
+      "org": "Century Aluminum Company（SEC EDGAR）",
+      "title": "Form 10-Q for quarterly period ended September 30, 2026（Grundartangi Equipment Failure）",
+      "pub_date": "2026Q3 季报（对应期末 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "Inola（EGA 60% / Century 40%，expected to produce 750,000 tonnes of aluminum per year）开工先决条件原文：Construction of the project will begin subject to the completion of detailed engineering work, completion of negotiations with Public Service Company of Oklahoma on a competitive long-term power supply agreement and the negotiation of a definitive joint venture agreement with EGA\n美国联邦 IRA 资金：for up to $500 million in IRA funding（Industrial Demonstrations Program）\nMt. Holly Santee Cooper 协议 term through December 2031，100% electrical power at cost of service based rates，sufficient energy to allow Mt. Holly to operate at full production capacity\nHawesville 2026 年前九个月确认 Gain on the sale of Hawesville ($287.9M)，XBRL 处置日 2026-02-02（已终止经营出售）"
+       }
+      ]
+     },
+     {
+      "id": 115,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2025 — Aluminum（MCS 2025 铝分册）",
+      "pub_date": "2025（MCS 2025 版出版年，具体日见 USGS 页）",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "p.2 Events, Trends, and Issues 原文：In January 2024, a 263,000-ton-per-year primary aluminum smelter in New Madrid, MO, shut down its full production with no scheduled restart\np.1：2024 美国冶炼产能 1.36 million tons per year（后在 MCS 2026 修订为 1.31 百万吨）\np.2 表：United States 2024e 冶炼产量估计为 670 kt（后被 MCS 2026 修订为 676 kt）"
+       }
+      ]
+     },
+     {
+      "id": 116,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Canada（加拿大 2024 矿产年鉴，Volume III 国家报告）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-canada.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "封面：U.S. Department of the Interior, August 2026；DOI 10.5066/P1KEQASH\np.9 Production Table：Aluminum, primary, metal 2020–2024 = 3,118,710 / 3,137,490 / 3,033,966 / 3,276,054 / 3,314,960 t（2024 不带 e，报告值）\np.5 正文：Canada’s aluminum smelters produced 3.31 million metric tons (Mt) of aluminum, an increase of 1.2% compared with that in 2023\np.11 设施表：Alcoa 三厂及力拓五厂、Alouette 等行，但 Alcoa 三厂容量（235k/235k/207k）与 Alouette（602k、股权 100% 写错）陈旧/不准"
+       }
+      ]
+     },
+     {
+      "id": 118,
+      "org": "Rio Tinto plc / Limited（SEC EDGAR）",
+      "title": "Rio Tinto 2025 Form 20-F Annual Report（2025 年报）",
+      "pub_date": "2026-02-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "设施产能表（Capacity based on 100% ownership）：Alma 480,000；Alouette (40%) 630,000；Arvida 126,000；Arvida AP60 60,000；Bécancour (25.1%) 468,000；Grande-Baie 235,000；Kitimat 432,000；Laterrière 255,000 tonnes per year\n2025 原铝产量表（Total 100% basis，kt）：Alma 485、Alouette 616、Arvida 130、Arvida AP60 60、Bécancour 470、Grande-Baie 229、Kitimat 406、Laterrière 251"
+       }
+      ]
+     },
+     {
+      "id": 123,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto to expand its AP60 low-carbon aluminium smelter in Quebec",
+      "pub_date": "2023-06-12",
+      "url": "https://www.riotinto.com/en/news/releases/2023/rio-tinto-to-expand-its-ap60-low-carbon-aluminium-smelter-in-quebec",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "投资 $1.1 billion（CAN$1.4 billion）；add 96 new AP60 pots, increasing capacity by approximately 160,000 metric tonnes of primary aluminium per year（总 134 槽、约 220,000 tpy）\nThis new capacity will offset the 170,000 tonnes of capacity lost through the gradual closure of potrooms at the Arvida smelter from 2024\nIn addition ... 30,000 tonnes of new capacity ... recycling facility at Arvida（再生铝，非原铝）"
+       }
+      ]
+     },
+     {
+      "id": 124,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto commissions $1.5 billion AP60 smelter expansion in Quebec",
+      "pub_date": "2026-05-29",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-commissions-1-5-billion-ap60-smelter-expansion-in-quebec",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "2026 年 3 月开始调试；expected to be completed by the end of 2026 with all 96 new pots operating（后于 10-14 Q3 报告更新满产目标至 2027 年内）\nincrease the plant’s production capacity by approximately 160,000 metric tonnes of primary aluminium annually for a total of 220,000 metric tonnes produced with the AP60 technology"
+       }
+      ]
+     },
+     {
+      "id": 126,
+      "org": "Century Aluminum Company",
+      "title": "Century Aluminum Announces Expanded Production at Mt. Holly Smelter（首热金属公告）",
+      "pub_date": "2026-04-16",
+      "url": "https://centuryaluminum.com/insights/century-aluminum-commences-expanded-production-at-mt-holly-smelter",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "2026-04-16 公告 Mt. Holly 首热金属投产；expects to reach full production by the end of June 2026；Expansion Project Adds 10% to Total U.S. Production\nInola 新闻背景：new Oklahoma-based smelter ... 750,000 tonnes of primary aluminum production"
+       }
+      ]
+     },
+     {
+      "id": 127,
+      "org": "Century Aluminum Company / EGA",
+      "title": "EGA and Century Aluminum enter into joint development agreement for Inola smelter（Inola 合资开发新闻稿）",
+      "pub_date": "2026-01-26",
+      "url": "https://centuryaluminum.com/insights/century-joins-ega-project-oklahoma",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（northAmerica）",
+        "quote": "Jan. 26, 2026 DUBAI and CHICAGO：joint development agreement；EGA will own 60 percent ... Century ... 40 percent；Inola, Oklahoma ... expected to produce 750,000 tonnes of aluminum per year；EGA’s latest ... EX technology\n早期进度表述：Construction of the project is expected to start by the end of 2026. Production is expected to begin by the end of the decade（与 9 月报告主体施工 Q2 2027 起并列说明）"
+       }
+      ]
+     }
+    ]
+   }
   },
   "southAmerica": {
    "name": "南美洲",
@@ -7026,7 +12116,968 @@ window.OS_VIEW_DATA = {
      "neg_sum": null,
      "pos_sum": 5.4
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:southAmerica:14",
+      "title": "CVG 官网仍处改版维护（Nueva Versión en Construcción），委内瑞拉最新官方锚点采用 USGS 年鉴",
+      "due_date": "2026-12-28",
+      "date_precision": "day",
+      "days_delta": -1,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:southAmerica:0",
+      "title": "CBA Salas Fornos 电解产能投资后由 376 ktpa 提升至 430 ktpa（37.6 → 43.0 万吨/年）",
+      "due_date": "2026-12-25",
+      "date_precision": "month",
+      "days_delta": -4,
+      "status": "review"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:southAmerica:1",
+      "title": "2026 Q3 10-Q：完成 Alumar 冶炼厂重启（268 kt Alcoa 权益），Curtailed 降至「—」（0）",
+      "due_date": "2026-10-29",
+      "date_precision": "day",
+      "days_delta": -61,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:southAmerica:2",
+      "title": "September 2026 季报：Brazil Aluminium 1Q FY27 权益产量 40 kt（+8%），季末全部电解槽在运行",
+      "due_date": "2026-10-19",
+      "date_precision": "day",
+      "days_delta": -71,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:southAmerica:1",
+      "title": "Alumar（São Luís）电解铝重启全部完成：Alcoa 权益 268 kt 复产到位",
+      "due_date": "2026-09-30",
+      "date_precision": "quarter",
+      "days_delta": -90,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:southAmerica:4",
+      "title": "Memoria 2026：Puerto Madryn 液态铝 450,677 t（+5,350 t），装机平均利用率 97.9%",
+      "due_date": "2026-09-04",
+      "date_precision": "day",
+      "days_delta": -116,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 14,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 12.9,
+     "m_yoy": 0.8,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 142.2,
+     "ytd_yoy": 0.3,
+     "cap_n": 3,
+     "cap_sum": 235.9,
+     "cap_pmin": "2025-07",
+     "cap_pmax": "2026-08",
+     "usgs_cap_n": 1,
+     "usgs_cap_sum": 128.0,
+     "same_cov_n": 1,
+     "same_cov_cur": 128.9,
+     "same_cov_usgs": 128.0,
+     "same_cov_ratio": 100.7,
+     "reboot_idle": null,
+     "perm_idle_exit": null,
+     "ongoing_sum": null,
+     "realized_sum": null,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "BR",
+      "name": "巴西",
+      "value": 128.9,
+      "unit": "万吨/年",
+      "period": "2026-07",
+      "display_period": "2026Q3–2026-11（各公司最新披露）",
+      "caliber": "[reg:southAmerica] 建成/批复产能展示原文：128.9｜地区子页：南美洲｜三厂 100% 厂级加总：Alumar 44.7 + Albras 46.6 + CBA Salas Fornos 37.6（巴西）｜在产说明：三厂当前全部正常运行：Alumar 2026Q3 完成重启（Alcoa 权益 Curtailed=0，全部电解槽在运行）；Albras 2025 原铝产量 44.8 万吨；CBA 当前 Salas Fornos 37.6（3T26 液态铝 9.4 万吨/季）｜状态：三厂均计入正常运行段：Alumar 44.7（重启完成，Alcoa Q3 10-Q 与 South32 季报确认）；Albras 46.6（100% basis 电解产能）；CBA Salas Fornos 37.6（公司披露当前运行产能）。USGS MCS 2025e 年末产能对照 128.0；USGS 2024 年鉴设施表估计口径合计 134.7（其中 CBA 44.0e 与公司当前口径不同），差异并列说明见下方口径框。｜Alcoa 2025 10-K São Luís (Alumar) Nameplate 447 kt（Alcoa 权益 268 kt、South32 40%；2026 Q3 10-Q 确认 2026Q3 完成 268 kt 权益重启、Curtailed 为 —/0）；Hydro AR 2025 PDF p.302 Albras Electrolysis capacity 466 kmt（100% basis，Hydro 持 51% 但全额合并）；CBA 2026-03 机构演示 p.9 Salas Fornos 当前 376 ktpa。Poços de Caldas 在 10-K 中脚注明确为不含冶炼厂的铸造厂（casthouse），不计电解产能。｜时点说明：2026Q3–2026-11（各公司最新披露）",
+      "source_label": "三厂 100% 厂级加总：Alumar 44.7 + Albras 46.6 + CBA Salas Fornos 37.6",
+      "seg_run": 128.9,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 128.9,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 128.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 120.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "assets": [
+       {
+        "code": "BR_CBA_SALAS",
+        "name_zh": "CBA Salas Fornos 技改",
+        "name_en": "CBA Salas Fornos Capacity Project",
+        "operator_label": "CBA Salas Fornos Capacity Project",
+        "power_type": "hydro",
+        "status": "planned",
+        "brief_zh": "巴西 CBA 电解产能技改投资项目",
+        "ref_cap": 5.4,
+        "ref_period": "条件性",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2"
+       },
+       {
+        "code": "BR_ALUMAR",
+        "name_zh": "Alumar（São Luís）铝厂",
+        "name_en": "Alumar Smelter",
+        "operator_label": "Alumar Smelter",
+        "power_type": "grid",
+        "status": "operating",
+        "brief_zh": "巴西 São Luís 铝厂（Alcoa 运营），2026 年复产完成",
+        "ref_cap": null,
+        "ref_period": null,
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm"
+       }
+      ]
+     },
+     {
+      "country_code": "VE",
+      "name": "委内瑞拉",
+      "value": 61.0,
+      "unit": "万吨/年",
+      "period": "2026-08",
+      "display_period": "2024 年末口径（USGS 年鉴 2026-08 出版）",
+      "caliber": "[reg:southAmerica] 建成/批复产能展示原文：61.0｜地区子页：南美洲｜USGS 2024 矿产年鉴设施表口径：Alcasa 17.0 + Venalum 44.0（委内瑞拉）｜在产说明：非正常运行：Alcasa 在 USGS 设施表中标 1 Inactive；Bauxilum 氧化铝厂 2024-11 焙烧炉故障中断 Venalum 氧化铝供应；2024 全国原铝产量估计仅 0.8 万吨（8,000e t）｜状态：61.0 全部计入非正常运行段。依据 USGS 官方年鉴：Alcasa 带 Inactive 脚注，Venalum 炼铝原料受 Bauxilum 焙烧炉停产中断，全国 2024 原铝产量估计（0.8 万吨）仅约为设施产能（61.0 万吨）的 1.3%；无 CVG 更新官方复产披露，故不宣称精确在产产能（opNum 留空）。｜USGS Minerals Yearbook 2024 Venezuela（封面 2026 年 8 月出版，表注数据截至 2026-04-27）：FACILITIES TABLE 列 Metal 行 Alcasa Capacity 170,000 t（带脚注 1 Inactive）、Venalum 440,000 t（Facility name 栏 do. 承接上行；正文明确其氧化铝原料被 Bauxilum 故障中断）；PRODUCTION TABLE 列 Aluminum, primary, metal, unalloyed 2024 为 8,000e t（单位 Metric tons，e=Estimated）。61.0 为设施铭牌/参考产能而非当前有效产出。｜时点说明：2024 年末口径（USGS 年鉴 2026-08 出版）",
+      "source_label": "USGS 2024 矿产年鉴设施表口径：Alcasa 17.0 + Venalum 44.0",
+      "seg_run": null,
+      "seg_restart": null,
+      "seg_idle": 61.0,
+      "seg_sum": 61.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-venezuela.pdf",
+      "assets": []
+     },
+     {
+      "country_code": "AR",
+      "name": "阿根廷",
+      "value": 46.0,
+      "unit": "万吨/年",
+      "period": "2025-07",
+      "display_period": "FY2026（截至 2026-06-30）/ 2026-08 风电投产",
+      "caliber": "[reg:southAmerica] 建成/批复产能展示原文：46.0｜地区子页：南美洲｜Aluar Puerto Madryn（阿根廷唯一原铝生产商）（阿根廷）｜在产说明：FY2026 装机平均利用率 97.9%（上年 96.8%），液态铝产量 450,677 t（45.0677 万吨，同比 +5,350 t）｜状态：全部计入正常运行段。风电 Etapa II–Fase IV（56×6=336 MW）于 2026 年 8 月建成投产后，自有风电总装机达到 582 MW（此前在运 245.8 MW），属 FY2027 初投产而非 FY2026 年内。财年为 7 月—次年 6 月，不与 IAI/USGS 自然年产量直接相加。｜Aluar Prospecto de Actualización（2025-11-20 版）p.10/p.25：Puerto Madryn 原铝产能 460,000 tpa（784 台电解槽，Ampliación de Planta II 2011 年完成）；Memoria 2026（PDF p.5）载 FY2026 利用率 97.9%、液态铝 450.677（西语千分位）吨。USGS MCS 2026 未单列阿根廷，并入 Other countries。｜时点说明：FY2026（截至 2026-06-30）/ 2026-08 风电投产",
+      "source_label": "Aluar Puerto Madryn（阿根廷唯一原铝生产商）",
+      "seg_run": 46.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 46.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://cdn.aluar.com.ar/assets/uploads/EEFF_Aluar_Ejercicio_2025_2026_4_T_c41c605c28.pdf",
+      "assets": []
+     }
+    ],
+    "coveredCountryCount": 3,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "BR",
+      "name": "巴西",
+      "out_value": 120.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 128.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [
+     {
+      "year_key": "2024",
+      "country_code": "VE",
+      "name": "委内瑞拉",
+      "value": 0.8,
+      "is_estimate": 1,
+      "period": "2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-venezuela.pdf",
+      "comparison_year": "2024",
+      "out_value": 0.8,
+      "out_is_estimate": 1,
+      "out_period": "2024"
+     }
+    ],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "BR",
+      "name": "巴西",
+      "out_value": 120.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 128.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "BR",
+      "name": "巴西",
+      "tonnage_kind": "conditional_future",
+      "n": 1,
+      "sum_value": 5.4
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1529,
+      "tonnage_kind": "conditional_future",
+      "value": 5.4,
+      "unit": "万吨/年",
+      "display_period": "2026-03（机构演示）",
+      "period": "2026-03",
+      "item": "CBA Salas Fornos 电解产能投资后由 376 ktpa 提升至 430 ktpa（37.6 → 43.0 万吨/年）",
+      "country_name": "巴西",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2"
+     }
+    ],
+    "inShellRefSum": null,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 1,
+      "sum_value": 5.4,
+      "items": [
+       {
+        "id": 1529,
+        "country_name": "巴西",
+        "value": 5.4,
+        "unit": "万吨/年",
+        "display_period": "2026-03（机构演示）",
+        "period": "2026-03",
+        "item": "CBA Salas Fornos 电解产能投资后由 376 ktpa 提升至 430 ktpa（37.6 → 43.0 万吨/年）",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2"
+       }
+      ]
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": [
+       {
+        "id": 87,
+        "event_key": "SE_cappol:southAmerica:5",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2024-11-01",
+        "end_date": "2024-11-30",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "VE",
+        "jurisdiction_scope": "country",
+        "title": "委内瑞拉唯一氧化铝厂 Bauxilum 焙烧炉故障，中断 Venalum 冶金级氧化铝供应",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-venezuela.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "委内瑞拉",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 88,
+        "event_key": "SE_cappol:southAmerica:6",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2025-06-01",
+        "end_date": "2025-06-30",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": "US",
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "美国对铝及铝制品进口关税由 25% 上调至 50%，持续影响南美铝出口流向",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": "美国",
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 86,
+        "event_key": "SE_cappol:southAmerica:4",
+        "category": "policy_regulation",
+        "direction": "neutral",
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AR",
+        "jurisdiction_scope": "country",
+        "title": "阿根廷能源秘书处 Resolución 130/2026 将 Aluar 电力来源 Futaleufú 水电特许权延至最长 2026-12-15",
+        "url": "https://cdn.aluar.com.ar/assets/uploads/EEFF_Aluar_Ejercicio_2025_2026_4_T_c41c605c28.pdf",
+        "org": "Aluar Aluminio Argentino S.A.I.C.",
+        "origin_name": null,
+        "affected_name": "阿根廷",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 100,
+        "event_key": "SE_event:southAmerica:11",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-01",
+        "end_date": "2026-02-28",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "MCS 2026 铝分册：巴西 2025e 产量 1,200 kt、年末产能 1,280 kt（2024 为 e1,100 / 1,280 kt）",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 99,
+        "event_key": "SE_event:southAmerica:10",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-02-13",
+        "end_date": "2026-02-13",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "Hydro 发布 Integrated Annual Report 2025：Albras 电解产能 466 kmt、2025 原铝产量 448 kmt",
+        "url": "https://www.hydro.com/en/global/media/news/2026/integrated-annual-report-2025-increasing-resilience-to-reach-2030-ambitions/",
+        "org": "Norsk Hydro ASA",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 82,
+        "event_key": "SE_cappol:southAmerica:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-03-01",
+        "end_date": "2026-12-25",
+        "date_precision": "month",
+        "status": "review",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "CBA Salas Fornos 电解产能投资后由 376 ktpa 提升至 430 ktpa（37.6 → 43.0 万吨/年）",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2",
+        "org": "Companhia Brasileira de Alumínio（CBA）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 98,
+        "event_key": "SE_event:southAmerica:9",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-03-19",
+        "end_date": "2026-03-19",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "机构演示披露 Salas Fornos 需投资由 376 ktpa 提至 430 ktpa；Sala Forno 1 重启拟 +50 ktpa",
+        "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2",
+        "org": "Companhia Brasileira de Alumínio（CBA）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 83,
+        "event_key": "SE_cappol:southAmerica:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-07-01",
+        "end_date": "2026-09-30",
+        "date_precision": "quarter",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "Alumar（São Luís）电解铝重启全部完成：Alcoa 权益 268 kt 复产到位",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 94,
+        "event_key": "SE_event:southAmerica:5",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "VE",
+        "jurisdiction_scope": "country",
+        "title": "2024 矿产年鉴委内瑞拉卷：设施产能 Alcasa 17 万吨（Inactive）、Venalum 44 万吨，全国原铝产量估计仅 0.8 万吨",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-venezuela.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "委内瑞拉",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 95,
+        "event_key": "SE_event:southAmerica:6",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "2024 矿产年鉴巴西卷：2024 原铝产量 1,100,000e t；设施表列 Albras 46.0e / Alumar 44.7e / CBA 44.0e 万吨",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-brazil.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 93,
+        "event_key": "SE_event:southAmerica:4",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-09-04",
+        "end_date": "2026-09-04",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AR",
+        "jurisdiction_scope": "country",
+        "title": "Memoria 2026：Puerto Madryn 液态铝 450,677 t（+5,350 t），装机平均利用率 97.9%",
+        "url": "https://cdn.aluar.com.ar/assets/uploads/EEFF_Aluar_Ejercicio_2025_2026_4_T_c41c605c28.pdf",
+        "org": "Aluar Aluminio Argentino S.A.I.C.",
+        "origin_name": null,
+        "affected_name": "阿根廷",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 91,
+        "event_key": "SE_event:southAmerica:2",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-10-19",
+        "end_date": "2026-10-19",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "September 2026 季报：Brazil Aluminium 1Q FY27 权益产量 40 kt（+8%），季末全部电解槽在运行",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/quarterly-report-september-2026-0x37edaf39755acccf.pdf?sfvrsn=67df574c_0",
+        "org": "South32 Limited",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 90,
+        "event_key": "SE_event:southAmerica:1",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-10-29",
+        "end_date": "2026-10-29",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "BR",
+        "jurisdiction_scope": "country",
+        "title": "2026 Q3 10-Q：完成 Alumar 冶炼厂重启（268 kt Alcoa 权益），Curtailed 降至「—」（0）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "巴西",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 103,
+        "event_key": "SE_event:southAmerica:14",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-12-28",
+        "end_date": "2026-12-28",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "VE",
+        "jurisdiction_scope": "country",
+        "title": "CVG 官网仍处改版维护（Nueva Versión en Construcción），委内瑞拉最新官方锚点采用 USGS 年鉴",
+        "url": "https://www.cvg.com.ve/",
+        "org": "Corporación Venezolana de Guayana（CVG）",
+        "origin_name": null,
+        "affected_name": "委内瑞拉",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": [
+       {
+        "id": 97,
+        "event_key": "SE_event:southAmerica:8",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-06-05",
+        "end_date": "2026-06-05",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AR",
+        "jurisdiction_scope": "country",
+        "title": "Futaleufú 水电特许权延期上限确定为 2026-12-15 或新公开招标完成孰先",
+        "url": "https://cdn.aluar.com.ar/assets/uploads/EEFF_Aluar_Ejercicio_2025_2026_4_T_c41c605c28.pdf",
+        "org": "Aluar Aluminio Argentino S.A.I.C.",
+        "origin_name": null,
+        "affected_name": "阿根廷",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     }
+    ],
+    "ownershipItems": [
+     {
+      "id": 89,
+      "start_date": "2026-11-04",
+      "end_date": "2026-11-04",
+      "date_precision": "day",
+      "title": "3T26 官方报告：液态铝产量 94 kt、平均生产成本 R$11,845/t；Chalco/Rio Tinto 股权交易仍未完成",
+      "origin_country_code": null,
+      "url": "https://filemanager-cdn.mziq.com/published/73a23c6c-b1fd-4abb-beba-056de474f2ec/7f897cc8-15e4-4306-899d-ea63f20ba39d"
+     },
+     {
+      "id": 84,
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-15",
+      "date_precision": "day",
+      "title": "Alcoa 收购 South32 铝价值链资产（含 Alumar 电解 40% 权益，不含 Mozal）：股东已批准，待交割",
+      "origin_country_code": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm"
+     },
+     {
+      "id": 92,
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-15",
+      "date_precision": "day",
+      "title": "South32 股东大会批准向 Alcoa 出售铝价值链资产（不含 Mozal）",
+      "origin_country_code": null,
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-september-2026"
+     },
+     {
+      "id": 96,
+      "start_date": "2026-07-20",
+      "end_date": "2026-07-20",
+      "date_precision": "day",
+      "title": "Quarterly Report June 2026：Brazil Aluminium FY26 权益产量 144 kt，同比 +6 kt",
+      "origin_country_code": null,
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-june-2026"
+     },
+     {
+      "id": 101,
+      "start_date": "2026-01-30",
+      "end_date": "2026-01-30",
+      "date_precision": "day",
+      "title": "Rio Tinto 公告与 Chalco 组成 33%/67% 合资公司收购 Votorantim 所持 CBA 68.596% 股份",
+      "origin_country_code": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/ex16d30rtchalcovotorantim2.htm"
+     },
+     {
+      "id": 85,
+      "start_date": "2026-01-29",
+      "end_date": "2026-01-29",
+      "date_precision": "day",
+      "title": "Votorantim 拟向 Chalco（67%）与 Rio Tinto（33%）合资公司出售 CBA 68.596% 控股权",
+      "origin_country_code": null,
+      "url": "https://filemanager-cdn.mziq.com/published/73a23c6c-b1fd-4abb-beba-056de474f2ec/7f897cc8-15e4-4306-899d-ea63f20ba39d"
+     },
+     {
+      "id": 102,
+      "start_date": "2026-01-29",
+      "end_date": "2026-01-29",
+      "date_precision": "day",
+      "title": "CBA 披露控股股东 Votorantim 签署股权购买协议，出售全部 68.596% 持股（修正日期）",
+      "origin_country_code": null,
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/36274b00-e274-7ec1-3525-f4424febc5f5?origin=2"
+     }
+    ],
+    "timelineSpan": {
+     "min": "2024-11-01",
+     "max": "2026-12-28"
+    },
+    "fullSpanMax": "2026-12-28",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "hydro",
+      "n": 1
+     },
+     {
+      "power_type": "grid",
+      "n": 1
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 144,
+      "org": "Aluar Aluminio Argentino S.A.I.C.",
+      "title": "Memoria y Estados Financieros Consolidados al 30 de junio de 2026（2025-2026 财年年报）",
+      "pub_date": "2026-09-04（审计报告签署日）",
+      "url": "https://cdn.aluar.com.ar/assets/uploads/EEFF_Aluar_Ejercicio_2025_2026_4_T_c41c605c28.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 7,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "p.5 LA PRODUCCIÓN — PLANTA DE PUERTO MADRYN：La utilización media de la capacidad instalada durante el ejercicio que se reseña fue del 97,9% (comparable con el 96,8% del ejercicio anterior). La producción total de aluminio líquido alcanzó las 450.677 toneladas, siendo este volumen superior en 5.350 toneladas respecto del ejercicio anterior.（西语点分千位：450,677 t，上年 445,327 t）\np.3 / p.8 风电：Etapa II – Fase IV 于 2026 年 8 月完成建设、安装与调试（finalizó durante el mes de agosto de 2026 la construcción...），56 台×6 MW＝336 MW，投资约 USD 400 millones；Con la finalización de este proyecto, se dispone de una capacidad total de generación eólica de 582 MW.（此前已运行风电 245.8 MW 见 Prospecto）\np.5 用电结构：总耗电 6.819.827 MWh，其中 Futaleufú 水电 2.946.785 MWh、自备热电 3.048.718 MWh、自有风电 824.324 MWh；p.11 可再生电力消费占 55,3%（占阿根廷全国风电装机 13%）\np.3 特许权：Futaleufú 特许权原 2025-06-15 到期，经 Resolución 231/2025、374/2025（2025-09-15）、503/2025（2025-12-11）延长至 2026-06-15 后，最终经 Resolución 130/2026（2026-06-05）延至最长 2026-12-15 inclusive（或新公开招标完成孰先，可提前 90 天终止）；购电合同随特许权延长继续执行\np.3 关税：美国（公司最大出口目的地）对铝进口持续适用 50% 关税（aranceles del 50%）"
+       }
+      ]
+     },
+     {
+      "id": 45,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 6,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "Capacity Restarts 段：During the third quarter of 2026, the Company completed the restart of the Alumar (Brazil) smelter after the continued progress in the second quarter of 2026. The total annual capacity of the site is 268 kmt (Alcoa share).\n产能表 São Luís (Alumar) (3) Brazil：September 30, 2026 Capacity 268 / Curtailed —；June 30, 2026 Capacity 268 / Curtailed 20；September 30, 2025 Capacity 268 / Curtailed 25。脚注 (3)：In the third quarter of 2026, the Company completed the restart of its 268 kmt share of capacity at the Alumar smelter... The restart was announced in the third quarter of 2021 and production began in the second quarter of 2022.\nAliGroup Acquisition（Note C）：收购 South32 在 Worsley 86%、Hillside 100%、MRN 33%、Alumar refinery 36%、Alumar smelter 40% 权益（不含 Mozal）；S-4 已生效、2026 年 9 月完成 26 亿美元发债；On October 15, 2026, South32 shareholders approved the Transaction；对价 $3,100M 现金＋约 17M 股 Alcoa 股票（约定值约 $1,000M）＋最高 $750M 或有对价＋自 2026-10-15 起现金部分 5% 年化 ticking fee；Closing is expected in the first half of 2027, subject to... regulatory approvals"
+       }
+      ]
+     },
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "World Smelter Production and Capacity 表：Brazil Smelter production 2024 e1,100、2025e 1,200；Yearend capacity 2024 1,280、2025e 1,280（单位 thousand metric tons，即 kt）\nOther countries 产量 6,680 / 7,000 kt、年末产能 10,500 / 11,000 kt（全球余项，非南美合计）；World total (rounded) 产量 72,800 / 74,000 kt、产能 78,800 / 79,700 kt\n正文：In March, the United States imposed a 25% tariff on aluminum... By June, tariffs doubled to 50% ad valorem for most countries"
+       }
+      ]
+     },
+     {
+      "id": 132,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Venezuela（Volume III, Area Reports: International）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-venezuela.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "封面 August 2026；PRODUCTION TABLE—VENEZUELA（单位 Metric tons, gross weight）：Aluminum, primary, metal, unalloyed 2020 20,000e、2021 20,000e、2022 8,400e、2023 8,000e、2024 8,000e（即 2024 为 0.8 万吨）\nFACILITIES TABLE—VENEZUELA：Alumina Bauxilum Refinery in Puerto Ordaz 脚注 1 产能 2,000,000 t；Metal 行 Alcasa Capacity 170,000 t（Facility name 带脚注 1）、Venalum Capacity 440,000 t（Facility name 为 do. 承接上行）；表末脚注 1 = Inactive\n正文 Aluminum and Bauxite and Alumina 段：In November 2024, Bauxilum alumina refinery became nonoperational following a breakdown on the company's Calciner 102... The incident halted production of metallurgical-grade alumina used by C.V.G. Venalum for aluminum production. By the end of 2024, there was no update on the future of the company"
+       }
+      ]
+     },
+     {
+      "id": 137,
+      "org": "Companhia Brasileira de Alumínio（CBA）",
+      "title": "Apresentação Institucional（2026-03 机构演示，4T25 版）",
+      "pub_date": "2026-03-19",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/6cb969cb-da91-5014-4a2d-03d9871e0943?origin=2",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "p.9 Negócio Alumínio：Salas Fornos 标 430ktpa (¹)；脚注 (1) 原文 O investimento é necessário para aumentar a capacidade 376 ktpa para 430 ktpa na Salas Fornos.（当前 376 ktpa → 投资后 430 ktpa，净增 54 ktpa）\np.26 Pipeline robusto de projetos：Restart da Sala Forno 1* — Adiciona 50ktpa de capacidade na produção de alumínio líquido；脚注 * Projeto a ser executado após a conclusão do Upgrade da Sala Pasta e da Purificação do Licor\np.25 历史项目：Restart de 78 fornos Sala Fornos 3 — Adiciona 30ktpa de capacidade，明确标 Concluído em 2022"
+       }
+      ]
+     },
+     {
+      "id": 138,
+      "org": "Companhia Brasileira de Alumínio（CBA）",
+      "title": "3T26 RESULTADOS 官方业绩发布稿（Release de Resultados）",
+      "pub_date": "2026-11-04",
+      "url": "https://filemanager-cdn.mziq.com/published/73a23c6c-b1fd-4abb-beba-056de474f2ec/7f897cc8-15e4-4306-899d-ea63f20ba39d",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "p.2 日期 São Paulo, 04 de novembro de 2026；p.3 摘要：...produção de alumínio líquido de 94 mil toneladas e custo médio de produção de R$11.845/t\nCapital Market 段：截至 30/09/2026 CBAV3 收 R$11.23；按 2026-01-29 Material Fact 向 Chalco 与 Rio Tinto 出售 68.596% 股权（参考价 R$10.50/股），As of the date of this report, the transaction had not yet been completed.（葡萄牙语：Até a data de emissão desse relatório, a operação não havia sido concluída.）"
+       }
+      ]
+     },
+     {
+      "id": 142,
+      "org": "South32 Limited",
+      "title": "Quarterly Report — September 2026（PDF）",
+      "pub_date": "2026-10-19",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/quarterly-report-september-2026-0x37edaf39755acccf.pdf?sfvrsn=67df574c_0",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "p.5 BRAZIL ALUMINIUM (40% SHARE, NON-OPERATED)：1Q27 Aluminium production 40 kt（1Q26 37 kt，+8%）；Brazil Aluminium saleable production increased by 8% (or 3kt) to 40kt in the September 2026 quarter, as the smelter ramped-up, with all pots in operation by the end of the quarter. FY27 production guidance remains unchanged at 140kt.\nProduction summary：Brazil Aluminium (non-operated) 4Q26 37 / 1Q27 40 / FY27e 140 kt\np.2 Corporate update：On 15 October 2026, South32 shareholders approved the sale of our aluminium value chain assets to Alcoa Corporation (the Transaction) at our Annual General Meeting. The Transaction is expected to complete in the June 2027 half year, subject to satisfaction or waiver of remaining conditions precedent."
+       }
+      ]
+     },
+     {
+      "id": 53,
+      "org": "Norsk Hydro ASA（公司官网年报）",
+      "title": "Integrated Annual Report 2025（p.302 Production capacity: Hydro Aluminium Metal 附表）",
+      "pub_date": "2026（2025 财年年报）",
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/annual-report/ar-2025/integrated-annual-report-2025.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "Production capacity Hydro Aluminium Metal 附表（PDF p.302）Albras Brazil 行：Electrolysis capacity 466 kmt (100% basis)、Casthouse 460 kmt；Primary aluminium production 448 kmt、Casthouse production 370 kmt\nHydro 持 Albras 51% 股份，产量与财务全额合并（fully consolidated）；长期可再生电力为其巴西运营基础"
+       }
+      ]
+     },
+     {
+      "id": 131,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Brazil（Volume III, Area Reports: International）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-brazil.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "封面 U.S. Geological Survey / August 2026；Suggested citation 注明 Minerals yearbook 2024, volume III（DOI 10.5066/P1KEQASH）\nPRODUCTION TABLE—BRAZIL（Metric tons, gross weight）：Aluminum, primary, metal 2020 685,100；2021 771,700；2022 810,900；2023 1,021,700；2024 1,100,000e\nFACILITIES TABLE—BRAZIL（Metal 行）：Albras Barcarena smelter 460,000e t；Alcoa-South32 JV Sao Luis (Alumar) smelter 447,000e t；CBA Alumínio City smelter 440,000e t"
+       }
+      ]
+     },
+     {
+      "id": 133,
+      "org": "Rio Tinto（SEC Form 6-K Exhibit 99.16）",
+      "title": "Media Release: Rio Tinto strengthens its global low-carbon aluminium footprint through joint acquisition with Chalco of Votorantim's interest in CBA",
+      "pub_date": "2026-01-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000008/ex16d30rtchalcovotorantim2.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "Rio Tinto 与 Chalco 签署最终协议，通过 33% Rio Tinto / 67% Chalco 持有的合资公司收购 Votorantim 持有的 CBA 68.596% 控股权\n现金对价 R$10.50/股（较 20 日 VWAP R$8.67 溢价约 21.2%），对应 Votorantim 股权价值约 $902.6M（Rio Tinto 份额约 $297.8M）；交割后触发剩余股份强制要约（OPA）\nCBA 背景：1.6 GW 可再生发电资产组合（21 座水电厂及风电场）、铝业务 100% 可再生电力、Alumínio Complex 含 0.8 Mt 氧化铝精炼产能与约 0.4 Mt 铝冶炼产能"
+       }
+      ]
+     },
+     {
+      "id": 134,
+      "org": "Norsk Hydro ASA",
+      "title": "官方新闻稿：Integrated Annual Report 2025: Increasing resilience to reach 2030 ambitions",
+      "pub_date": "2026-02-13",
+      "url": "https://www.hydro.com/en/global/media/news/2026/integrated-annual-report-2025-increasing-resilience-to-reach-2030-ambitions/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "页面明确标注 Published: February 13, 2026；Annual Report 2025 官方发布入口"
+       }
+      ]
+     },
+     {
+      "id": 136,
+      "org": "Companhia Brasileira de Alumínio（CBA）",
+      "title": "Material Fact（Fato Relevante）：控股股东 Votorantim 签署 SPA 出售 68.596% CBA 股权",
+      "pub_date": "2026-01-29",
+      "url": "https://api.mziq.com/mzfilemanager/v2/d/73a23c6c-b1fd-4abb-beba-056de474f2ec/36274b00-e274-7ec1-3525-f4424febc5f5?origin=2",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "São Paulo, 29 de janeiro de 2026：Votorantim 签署 SPA 向 Chalco 与 Rio Tinto 出售 446.606.615 股，占总股本与表决权的 68.596%\n交割先决条件：CADE、中国/德国/韩国/乌拉圭反垄断机构批准，以及 ANEEL、CCEE 等监管批准；交割后买方有义务进行 OPA 公开要约（拟同步寻求退市要约）"
+       }
+      ]
+     },
+     {
+      "id": 140,
+      "org": "South32 Limited",
+      "title": "South32 Quarterly Report — June 2026（2026 年 6 月季度报告 PDF）",
+      "pub_date": "2026-07-20",
+      "url": "https://www.south32.net/docs/default-source/all-financial-results/quarterly-report---june-2026.pdf?sfvrsn=af822f49_3",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "p.7 BRAZIL ALUMINIUM (40% SHARE, NON-OPERATED)：Brazil Aluminium saleable production increased by 4% (or 6kt) to 144kt in FY26, exceeding revised guidance by 7%, as the smelter continued to ramp-up all three potlines.\np.12 Approved for release to the market ... 20 July 2026；1 July 2026 公告出售铝价值链资产（excluding Mozal Aluminium）隐含 EV 最高 US$5.6B"
+       }
+      ]
+     },
+     {
+      "id": 141,
+      "org": "South32 Limited",
+      "title": "Quarterly Report June 2026 官方新闻发布页",
+      "pub_date": "2026-07-20",
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-june-2026",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "发布日期 2026-07-20，提供 June 2026 Quarterly Report PDF 官方下载链接"
+       }
+      ]
+     },
+     {
+      "id": 143,
+      "org": "South32 Limited",
+      "title": "Quarterly Report: September 2026 官方新闻发布页",
+      "pub_date": "2026-10-19",
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-september-2026",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "On 15 October, South32 shareholders approved the sale of our aluminium value chain assets to Alcoa.\nThe transaction remains on track for completion in the June 2027 half year, subject to relevant regulatory approvals"
+       }
+      ]
+     },
+     {
+      "id": 147,
+      "org": "Corporación Venezolana de Guayana（CVG）",
+      "title": "CVG 官方网站（改版维护状态留痕）",
+      "pub_date": "2026-12-28 核读",
+      "url": "https://www.cvg.com.ve/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（southAmerica）",
+        "quote": "页面显示 Nueva Versión en Construcción（新版建设中），未提供 Venalum / Alcasa 2025/2026 可核验的产能或产量公告链接"
+       }
+      ]
+     }
+    ]
+   }
   },
   "africa": {
    "name": "非洲",
@@ -7816,7 +13867,909 @@ window.OS_VIEW_DATA = {
      "neg_sum": -58.0,
      "pos_sum": null
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:africa:7",
+      "title": "IAI 非洲 2026 年 1—11 月原铝产量 107.8 万吨（同比 −27.06%），11 月单月 8.6 万吨（同比 −35.3%）",
+      "due_date": "2026-11-30",
+      "date_precision": "month",
+      "days_delta": -29,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:africa:6",
+      "title": "USGS 发布《2024 Minerals Yearbook》非洲分国卷：补齐南非、莫桑比克、埃及、加纳、喀麦隆产量与设施锚点",
+      "due_date": "2026-08-31",
+      "date_precision": "month",
+      "days_delta": -120,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:africa:3",
+      "title": "South32 6 月季报：Hillside FY26 产 71.7 万吨接近满产、FY27 指引 72.0 万吨；Mozal 权益 24.8 万吨达成指引 103%",
+      "due_date": "2026-07-20",
+      "date_precision": "day",
+      "days_delta": -162,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_cappol:africa:0",
+      "title": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养",
+      "due_date": "2026-03-15",
+      "date_precision": "day",
+      "days_delta": -289,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 4,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 8.6,
+     "m_yoy": -35.3,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 107.8,
+     "ytd_yoy": -27.1,
+     "cap_n": 5,
+     "cap_sum": 192.0,
+     "cap_pmin": "2010-04",
+     "cap_pmax": "2026-08",
+     "usgs_cap_n": 0,
+     "usgs_cap_sum": null,
+     "same_cov_n": 0,
+     "same_cov_cur": null,
+     "same_cov_usgs": null,
+     "same_cov_ratio": null,
+     "reboot_idle": null,
+     "perm_idle_exit": null,
+     "ongoing_sum": null,
+     "realized_sum": -58.0,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "ZA",
+      "name": "南非",
+      "value": 72.0,
+      "unit": "万吨/年",
+      "period": "2026-07",
+      "display_period": "2026-07—2026-12（South32 官网与季报）",
+      "caliber": "[reg:africa] 建成/批复产能展示原文：72.0｜地区子页：非洲｜Hillside Aluminium（South32 100% 拥有运营）（南非）｜在产说明：正常运行：solid metal 产能 72.0 万吨/年；FY26（2025-07—2026-06）可销售产量 71.7 万吨，接近满产；FY27 产量指引 72.0 万吨｜状态：全部计入正常运营段。Bayside 冶炼厂 2014 年已停止冶炼（仅物业与下游历史铸造关系），不计入当前电解产能。限电影响当前产出但不改变名义产能状态。｜South32 官网 Southern Africa 页：Hillside solid metal production capacity of 720kt per year（100% South32）。USGS 2024 南非矿产年鉴设施表 p.24 列 Hillside 726,000 t（差 0.6 万吨，口径差异并列参考），2024 产量表为 723,000 t（72.3 万吨）。｜时点说明：2026-07—2026-12（South32 官网与季报）",
+      "source_label": "Hillside Aluminium（South32 100% 拥有运营）",
+      "seg_run": 72.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 72.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.south32.net/what-we-do/our-locations/southern-africa",
+      "assets": []
+     },
+     {
+      "country_code": "MZ",
+      "name": "莫桑比克",
+      "value": 58.0,
+      "unit": "万吨/年",
+      "period": "2026-03-15",
+      "display_period": "2026-03-15 停产维护（产能为 100% 设施口径）",
+      "caliber": "[reg:africa] 建成/批复产能展示原文：58.0｜地区子页：非洲｜Mozal Aluminium（South32 63.7%、IDC 32.4%、莫桑比克政府 3.9%）（莫桑比克）｜在产说明：自 2026-03-15 起整厂转入 care and maintenance（停产维护保养），当前不生产铝；此前 FY26（至 2026-03）South32 63.7% 权益产量 24.8 万吨，USGS 2024 全国产量 51.18 万吨｜状态：全部 58.0 计入停产维护保养段（非在产）。原因是 2026 年 3 月电力协议到期后未能锁定充足且可负担的电力；South32 正在考虑剥离，暂无官方复产时间表。｜USGS 2024 莫桑比克矿产年鉴设施表 p.7 Mozal smelter 580,000 t（非 e）＝58.0 万吨；South32 2026-09-10 AGM 交易说明备忘录 Mozal Asset Summary 亦载 nameplate capacity approximately 580kt per annum (100% basis)。状态引 South32 官网（shut down and not currently producing aluminium）及 2026-03-16 公告。｜时点说明：2026-03-15 停产维护（产能为 100% 设施口径）",
+      "source_label": "Mozal Aluminium（South32 63.7%、IDC 32.4%、莫桑比克政府 3.9%）",
+      "seg_run": null,
+      "seg_restart": null,
+      "seg_idle": 58.0,
+      "seg_sum": 58.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+      "assets": [
+       {
+        "code": "MZ_MOZAL",
+        "name_zh": "Mozal 铝厂",
+        "name_en": "Mozal Aluminium",
+        "operator_label": "Mozal Aluminium",
+        "power_type": "gas",
+        "status": "curtailed",
+        "brief_zh": "莫桑比克铝厂（South32 运营），3 月因电力协议到期未续约转入维护保养",
+        "ref_cap": -58.0,
+        "ref_period": "2026-03-15",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0"
+       }
+      ]
+     },
+     {
+      "country_code": "EG",
+      "name": "埃及",
+      "value": 32.0,
+      "unit": "万吨/年",
+      "period": "2010-04",
+      "display_period": "2024 年鉴设施口径 / 官网现行（2010-04 升级后）",
+      "caliber": "[reg:africa] 建成/批复产能展示原文：32.0｜地区子页：非洲｜Egyptalum（Egypt Aluminium Co.，Nag Hammadi 厂；HCMI 持股 92.04%）（埃及）｜在产说明：正常运营：12 个车间共 552 台预焙槽，年产 32.0 万吨；USGS 2024 原铝产量估计 30.0 万吨（300,000e t）｜状态：全部计入正常运营段。同厂 3.0 万吨 Secondary（再生金属）设施产能与 USGS 再生铝产量均不计入原铝柱。｜Egyptalum 官网载 12 wards、552 cells、320 thousand tons annually（2010-04 改造后达 320,000 t/y）；USGS 2024 埃及矿产年鉴设施表 p.8 Primary, metal 320,000 t（非 e）。｜时点说明：2024 年鉴设施口径 / 官网现行（2010-04 升级后）",
+      "source_label": "Egyptalum（Egypt Aluminium Co.，Nag Hammadi 厂；HCMI 持股 92.04%）",
+      "seg_run": 32.0,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 32.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.egyptalum.com.eg/",
+      "assets": []
+     },
+     {
+      "country_code": "GH",
+      "name": "加纳",
+      "value": 20.0,
+      "unit": "万吨/年",
+      "period": "2026-08",
+      "display_period": "2026-08（活跃槽时点）/ 20.0 设计产能",
+      "caliber": "[reg:africa] 建成/批复产能展示原文：20.0｜地区子页：非洲｜VALCO（Volta Aluminium Co.，加纳政府 100%），Tema 厂（加纳）｜在产说明：低负荷运行：官方披露活跃电解槽 2025 年为 127 台、2026-08 降至约 90 台（设计运行 200 多台）；USGS 2024 原铝产量估计仅 1.4 万吨（14,000e t）｜状态：设计产能 20.0 计入柱长；因官方只披露槽台数、未给精确在产吨数，不自行按比例硬算在产值，未拆分部分由图例中的「低负荷运行」色块统一表示。｜GIADEC（加纳国资铝业公司）2026-08-21 官方公告：designed to operate over 200 pots with a capacity of 200,000 tonnes per annum，active cells dropping from 127 in 2025 to about 90 as of August 2026。USGS 2024 加纳年鉴设施表为 200,000e t（e 估计）。｜时点说明：2026-08（活跃槽时点）/ 20.0 设计产能",
+      "source_label": "VALCO（Volta Aluminium Co.，加纳政府 100%），Tema 厂",
+      "seg_run": null,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 0.0,
+      "unsplit_residual": 20.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://giadec.com/government-inaugurates-negotiations-team-for-valco-modernisation/",
+      "assets": []
+     },
+     {
+      "country_code": "CM",
+      "name": "喀麦隆",
+      "value": 10.0,
+      "unit": "万吨/年",
+      "period": "2026-08",
+      "display_period": "2024 产量 / 设施表口径（USGS 2026-08 出版）",
+      "caliber": "[reg:africa] 建成/批复产能展示原文：10.0｜地区子页：非洲｜Alucam Edéa 冶炼厂（ALUCAM-Socatral Joint Venture）（喀麦隆）｜在产说明：有产出但显著低负荷：USGS 报告 2024 原铝产量 2.86 万吨（28,600 t，2020—2023 为 3.65—4.75 万吨区间），仅约为 10.0 设施产能的 28.6%｜状态：10.0 设施产能计入柱长；因 2026 年官方在产吨数未披露且处于非满负荷状态，未拆分部分与加纳一样交由图例「低负荷运行」色块表示（不在文字里指定颜色）。｜USGS 2024 喀麦隆矿产年鉴设施表 p.6 Smelter at Edea Capacity 100,000 t（商品栏标 Aluminum, metal）；产量表 p.5 Aluminum, primary, metal 2024 为 28,600 t（报告值，数据收录至 2025-08-25）。｜时点说明：2024 产量 / 设施表口径（USGS 2026-08 出版）",
+      "source_label": "Alucam Edéa 冶炼厂（ALUCAM-Socatral Joint Venture）",
+      "seg_run": null,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 0.0,
+      "unsplit_residual": 10.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-cameroon.pdf",
+      "assets": []
+     }
+    ],
+    "coveredCountryCount": 5,
+    "usgsAnnual": [],
+    "usgsMybExtra": [
+     {
+      "year_key": "2024",
+      "country_code": "ZA",
+      "name": "南非",
+      "value": 72.3,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-south-africa.pdf",
+      "comparison_year": "2024",
+      "out_value": 72.3,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "MZ",
+      "name": "莫桑比克",
+      "value": 51.18,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+      "comparison_year": "2024",
+      "out_value": 51.18,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "EG",
+      "name": "埃及",
+      "value": 30.0,
+      "is_estimate": 1,
+      "period": "2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-egypt.pdf",
+      "comparison_year": "2024",
+      "out_value": 30.0,
+      "out_is_estimate": 1,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "CM",
+      "name": "喀麦隆",
+      "value": 2.86,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-cameroon.pdf",
+      "comparison_year": "2024",
+      "out_value": 2.86,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "GH",
+      "name": "加纳",
+      "value": 1.4,
+      "is_estimate": 1,
+      "period": "2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-ghana.pdf",
+      "comparison_year": "2024",
+      "out_value": 1.4,
+      "out_is_estimate": 1,
+      "out_period": "2024"
+     }
+    ],
+    "usgsChartMode": "myb_supplement",
+    "usgsChartRows": [
+     {
+      "year_key": "2024",
+      "country_code": "ZA",
+      "name": "南非",
+      "value": 72.3,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-south-africa.pdf",
+      "comparison_year": "2024",
+      "out_value": 72.3,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "MZ",
+      "name": "莫桑比克",
+      "value": 51.18,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+      "comparison_year": "2024",
+      "out_value": 51.18,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "EG",
+      "name": "埃及",
+      "value": 30.0,
+      "is_estimate": 1,
+      "period": "2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-egypt.pdf",
+      "comparison_year": "2024",
+      "out_value": 30.0,
+      "out_is_estimate": 1,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "CM",
+      "name": "喀麦隆",
+      "value": 2.86,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-cameroon.pdf",
+      "comparison_year": "2024",
+      "out_value": 2.86,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "GH",
+      "name": "加纳",
+      "value": 1.4,
+      "is_estimate": 1,
+      "period": "2024",
+      "scope_basis": "usgs_myb_est",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-ghana.pdf",
+      "comparison_year": "2024",
+      "out_value": 1.4,
+      "out_is_estimate": 1,
+      "out_period": "2024"
+     }
+    ],
+    "planCountry": [],
+    "planItems": [],
+    "inShellRefSum": null,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 1,
+      "sum_value": -58.0,
+      "items": [
+       {
+        "id": 1570,
+        "country_name": "莫桑比克",
+        "value": -58.0,
+        "unit": "万吨/年",
+        "display_period": "2026-03-15（公告 2026-03-16）",
+        "period": "2026-03-15",
+        "item": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": []
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 104,
+        "event_key": "SE_cappol:africa:0",
+        "category": "physical_supply",
+        "direction": "cut",
+        "start_date": "2026-03-15",
+        "end_date": "2026-03-15",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "MZ",
+        "jurisdiction_scope": "country",
+        "title": "South32 Mozal Aluminium 因电力协议到期未续约整厂转入维护保养",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0",
+        "org": "South32 Limited（ASX / LSE / JSE 市场公告）",
+        "origin_name": null,
+        "affected_name": "莫桑比克",
+        "realized_sum": -58.0,
+        "shock_sum": null
+       },
+       {
+        "id": 112,
+        "event_key": "SE_event:africa:3",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-07-20",
+        "end_date": "2026-07-20",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ZA",
+        "jurisdiction_scope": "country",
+        "title": "South32 6 月季报：Hillside FY26 产 71.7 万吨接近满产、FY27 指引 72.0 万吨；Mozal 权益 24.8 万吨达成指引 103%",
+        "url": "https://www.south32.net/docs/default-source/all-financial-results/quarterly-report---june-2026.pdf?sfvrsn=af822f49_3",
+        "org": "South32 Limited",
+        "origin_name": null,
+        "affected_name": "南非",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 115,
+        "event_key": "SE_event:africa:6",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ZA",
+        "jurisdiction_scope": "country",
+        "title": "USGS 发布《2024 Minerals Yearbook》非洲分国卷：补齐南非、莫桑比克、埃及、加纳、喀麦隆产量与设施锚点",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "南非",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 116,
+        "event_key": "SE_event:africa:7",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-30",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "IAI 非洲 2026 年 1—11 月原铝产量 107.8 万吨（同比 −27.06%），11 月单月 8.6 万吨（同比 −35.3%）",
+        "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+        "org": "国际铝业协会（IAI）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": [
+       {
+        "id": 114,
+        "event_key": "SE_event:africa:5",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-03-16",
+        "end_date": "2026-03-16",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "MZ",
+        "jurisdiction_scope": "country",
+        "title": "Mozal Aluminium 于 2026-03-15 正式转入 care and maintenance（2026 年 3 月后电力未达成可负担续约）",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0",
+        "org": "South32 Limited（ASX / LSE / JSE 市场公告）",
+        "origin_name": null,
+        "affected_name": "莫桑比克",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 113,
+        "event_key": "SE_event:africa:4",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-04-28",
+        "end_date": "2026-04-28",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ZA",
+        "jurisdiction_scope": "country",
+        "title": "South32 宣布推进与 Eskom 的 Hillside 新长期电力方案讨论，目标 2031 年起",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/2026-annual-report-0x26180fcdeb9a183c.pdf?sfvrsn=a7ba2fc0_0",
+        "org": "South32 Limited",
+        "origin_name": null,
+        "affected_name": "南非",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 108,
+        "event_key": "SE_cappol:africa:4",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-08-21",
+        "end_date": "2026-08-21",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "GH",
+        "jurisdiction_scope": "country",
+        "title": "加纳国土资源部与 GIADEC 成立 VALCO 现代化投资谈判组（活跃槽降至约 90 台）",
+        "url": "https://giadec.com/government-inaugurates-negotiations-team-for-valco-modernisation/",
+        "org": "Ghana Integrated Aluminium Development Corporation（GIADEC，加纳国资铝业公司）",
+        "origin_name": null,
+        "affected_name": "加纳",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 111,
+        "event_key": "SE_event:africa:2",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-08-27",
+        "end_date": "2026-08-27",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ZA",
+        "jurisdiction_scope": "country",
+        "title": "South32 2026 年报确认 Mozal 3 月停产维护、Hillside 年内运营与 Eskom 2031 接续电力谈判方向",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/2026-annual-report-0x26180fcdeb9a183c.pdf?sfvrsn=a7ba2fc0_0",
+        "org": "South32 Limited",
+        "origin_name": null,
+        "affected_name": "南非",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 107,
+        "event_key": "SE_cappol:africa:3",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2031-01-01",
+        "end_date": "2031-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "ZA",
+        "jurisdiction_scope": "country",
+        "title": "Hillside–Eskom 新长期电力方案谈判推进（目标 2031 年接续）",
+        "url": "https://www.south32.net/docs/default-source/exchange-releases/2026-annual-report-0x26180fcdeb9a183c.pdf?sfvrsn=a7ba2fc0_0",
+        "org": "South32 Limited",
+        "origin_name": null,
+        "affected_name": "南非",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     }
+    ],
+    "ownershipItems": [
+     {
+      "id": 105,
+      "start_date": "2027-01-01",
+      "end_date": "2027-06-30",
+      "date_precision": "quarter",
+      "title": "Alcoa 收购 South32 铝价值链资产（含 Hillside 100% 与 Bayside 闲置物业）获股东批准",
+      "origin_country_code": null,
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm"
+     },
+     {
+      "id": 109,
+      "start_date": "2026-10-15",
+      "end_date": "2026-10-15",
+      "date_precision": "day",
+      "title": "South32 股东大会批准向 Alcoa 出售铝价值链资产（含 Hillside，不含 Mozal）",
+      "origin_country_code": null,
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-september-2026"
+     },
+     {
+      "id": 106,
+      "start_date": "2026-10-01",
+      "end_date": "2026-10-31",
+      "date_precision": "month",
+      "title": "Mozal 排除在 Alcoa 交易之外，维持维护保养并考虑剥离",
+      "origin_country_code": null,
+      "url": "https://www.south32.net/what-we-do/aluminium-value-chain-sale"
+     },
+     {
+      "id": 110,
+      "start_date": "2026-08-21",
+      "end_date": "2026-08-21",
+      "date_precision": "day",
+      "title": "加纳政府成立 VALCO 现代化投资谈判组；活跃电解槽由 2025 年 127 台降至约 90 台",
+      "origin_country_code": null,
+      "url": "https://giadec.com/government-inaugurates-negotiations-team-for-valco-modernisation/"
+     }
+    ],
+    "timelineSpan": {
+     "min": "2026-03-15",
+     "max": "2026-11-30"
+    },
+    "fullSpanMax": "2031-12-31",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "gas",
+      "n": 1
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 140,
+      "org": "South32 Limited",
+      "title": "South32 Quarterly Report — June 2026（2026 年 6 月季度报告 PDF）",
+      "pub_date": "2026-07-20",
+      "url": "https://www.south32.net/docs/default-source/all-financial-results/quarterly-report---june-2026.pdf?sfvrsn=af822f49_3",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 6,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "p.1 表：Hillside Aluminium (kt) 脚注7 — FY26 717 vs FY26e 指引 720（表内 % 为 100%，四舍五入）；Mozal Aluminium (kt) 脚注7 — FY26 248 vs FY26e 240，达成 103%；脚注 (b) 说明 Mozal 指引反映截至 2026 年 3 月转保养期间\np.8：Hillside saleable production was largely unchanged at 717kt in FY26, as the smelter continued to test its maximum technical capacity, despite the impact of load-shedding. FY27 production guidance remains unchanged at 720kt\np.11：Hillside (100% share) FY26 717 / FY25 718；Mozal (63.7% share) FY26 248 / FY25 355；脚注 7：Production guidance for Hillside ... and Mozal ... does not assume any load-shedding impact\np.2：Mozal 转保养相关 FY26 确认成本 US$33M（遣散与合同终止）与非现金存货核销 US$89M；H1 FY26 运营单位成本指引参考 US$2,295/t（p.4）"
+       }
+      ]
+     },
+     {
+      "id": 161,
+      "org": "Ghana Integrated Aluminium Development Corporation（GIADEC，加纳国资铝业公司）",
+      "title": "Government Inaugurates Negotiations Team For VALCO Modernisation（GIADEC 官方公告）",
+      "pub_date": "2026-08-21",
+      "url": "https://giadec.com/government-inaugurates-negotiations-team-for-valco-modernisation/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "正文：active cells dropping from 127 in 2025 to about 90 as of August 2026 due to aging equipment and power and supply chain constraints\n谈判组由加纳国土资源部、GIADEC、财政部、总检察长办公室与 VALCO CEO 组成；2026-08-21 由部长揭牌启动\n背景：The Tema smelter was designed to operate more than 200 pots with a production capacity of 200,000 tonnes per annum；2008 年政府收购 100% 股权；政府承诺不整体私有化，拟让渡部分股权换取战略投资"
+       }
+      ]
+     },
+     {
+      "id": 149,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Mozambique（莫桑比克 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "产量表 p.6：Aluminum, primary, metal 2020–2024 = 571,000 / 564,800 / 570,200 / 516,500 / 511,800 t（2024 报告值，表注数据收录至 2026-03-04）\n设施表 p.7：Metal — South32-Industrial Development-Mozambican Government Joint Venture — Mozal smelter（Beluluane, Maputo Province）Capacity 580,000 t（不带 e）"
+       }
+      ]
+     },
+     {
+      "id": 156,
+      "org": "South32 Limited",
+      "title": "South32 Annual Report 2026（2026 年度报告 PDF）",
+      "pub_date": "2026-08-27",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/2026-annual-report-0x26180fcdeb9a183c.pdf?sfvrsn=a7ba2fc0_0",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "Hillside 30 周年章节：On 28 April 2026, it was announced we were advancing discussions with Eskom on a new long-term electricity solution for Hillside Aluminium, targeted to commence in 2031 subject to compliance with all regulatory...（谈判将在 FY27 继续）\n铝资产出售章节：On 30 June 2026 / 1 July 2026 宣布与 Alcoa 约束性协议，隐含企业价值最高 US$5.6B，Mozal 被排除在外并维持 care and maintenance"
+       }
+      ]
+     },
+     {
+      "id": 151,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Ghana（加纳 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-ghana.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "产量表 p.5：Aluminum, primary, metal 2020–2024 = 30,000e / 30,000e / 14,000e / 42,000e / 14,000e t（均为 e 估计值，2024 为 1.4 万吨；表注数据至 2026-01-15）\n设施表 p.6：Metal — Volta Aluminum Co., Ltd. (VALCO)（Government of Ghana, 100%）— Aluminum smelter at Tema — 200,000e t（e 估计值）"
+       }
+      ]
+     },
+     {
+      "id": 152,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Cameroon（喀麦隆 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-cameroon.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "产量表 p.5：Aluminum, primary, metal 2020–2024 = 47,500 / 36,500 / 45,700 / 47,200 / 28,600 t（2024 为报告值非 e，28,600 t＝2.86 万吨；表注数据至 2025-08-25）\n设施表 p.6：Aluminum, metal — ALUCAM-Socatral Joint Venture（ALUCAM NA%、Socatral NA%）— Smelter at Edea（Littoral Region）— 100,000 t（非 e）"
+       }
+      ]
+     },
+     {
+      "id": 155,
+      "org": "South32 Limited（ASX / LSE / JSE 市场公告）",
+      "title": "Mozal Aluminium Placed on Care and Maintenance（官方公告 PDF）",
+      "pub_date": "2026-03-16",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "确认 Mozal 于 15 March 2026 placed on care and maintenance\nCEO 引述：unable to secure sufficient and affordable power supply for Mozal beyond March 2026\n费用原文：one-off costs to place Mozal into care and maintenance ... approximately US$60M (100% basis). Ongoing annual care and maintenance costs are approximately US$5M (100% basis)\n股权原文：South32 holds 63.7% of Mozal, IDC holds 32.4%, Government of the Republic of Mozambique holds 3.9%（合计 100%）"
+       }
+      ]
+     },
+     {
+      "id": 159,
+      "org": "South32 Limited",
+      "title": "Aluminium value chain sale 官方交易说明页",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.south32.net/what-we-do/aluminium-value-chain-sale",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "拟出售给 Alcoa 资产：Worsley Alumina (86%), Hillside Aluminium (100%), MRN bauxite mine (33%), Brazil Alumina refinery (36%), Brazil Aluminium smelter (40%)\n原文：Mozal Aluminium is excluded from the Transaction and remains on care and maintenance, with divestment under active consideration\n对价构成：US$3.1B upfront cash、~17.0M Alcoa 股份（US$1.0B）、约 US$750M 净债务/租赁承担、最高 US$750M 或有现金对价"
+       }
+      ]
+     },
+     {
+      "id": 41,
+      "org": "国际铝业协会（IAI）",
+      "title": "Primary Aluminium Production（官方统计页 Includes 表与 CSV 导出）",
+      "pub_date": "持续更新（本地 CSV 至 2026-11；Includes 页 2026-12-28 核读）",
+      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "Includes 原文：Africa = Cameroon, Egypt (12/1975-Present), Ghana, Mozambique (7/2000-Present), Nigeria (10/1997-Present), South Africa（六国均无 ** 未报告标记）\nCSV Africa 列重算：2024 全年 1,576 kt、2025 全年 1,615 kt、2025 1—11 月 1,478 kt、2026 1—11 月 1,078 kt（同比 −27.06%）；2026-11 86 kt vs 2025-11 133 kt（同比 −35.3%）\n2026 各月（kt）：1 月 132、2 月 116、3 月 112、4 月 90、5 月 93、6 月 92、7 月 93、8 月 91、9 月 86、10 月 87、11 月 86"
+       }
+      ]
+     },
+     {
+      "id": 45,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "On October 15, 2026, South32 shareholders approved the Transaction；Form S-4 declared effective；2026-09 完成 26 亿美元债券发行；ticking fee 5% per annum on $3,100 cash from 2026-10-15\n范围原文：AliGroup includes South32’s 86% interests in the Boddington bauxite mine and the Worsley alumina refinery... 100% interests in the Hillside aluminum smelter and idled Bayside smelter property in South Africa...（不含 Mozal）\n交割期原文：Closing is expected in the first half of 2027, subject to the satisfaction or waiver of closing conditions, including receipt of required regulatory approvals"
+       }
+      ]
+     },
+     {
+      "id": 143,
+      "org": "South32 Limited",
+      "title": "Quarterly Report: September 2026 官方新闻发布页",
+      "pub_date": "2026-10-19",
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-september-2026",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "原文：On 15 October, South32 shareholders approved the sale of our aluminium value chain assets to Alcoa\n原文引 CEO Matt Daley：completion in the June 2027 half year, subject to relevant regulatory approvals；Hillside Aluminium continued to test nameplate"
+       }
+      ]
+     },
+     {
+      "id": 148,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — South Africa（南非 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-south-africa.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "封面 August 2026；产量表 p.21 Aluminum, primary, metal 2020–2024 = 717,000 / 714,000 / 718,000 / 716,000 / 723,000 t（2024 报告值，表注数据收录至 2026-04-27）\n正文 Aluminum 段：Hillside smelter production 723,000 t in 2024 compared with 716,000 t in 2023\n设施表 p.24：Aluminum, metal — South32 Ltd. — Hillside smelter（Richards Bay）Capacity 726,000 t；未列 Bayside 冶炼行"
+       }
+      ]
+     },
+     {
+      "id": 150,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Egypt（埃及 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-egypt.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "产量表 p.7：Aluminum, primary, metal 2020–2024 = 260,000e / 260,000e / 280,000e / 320,000e / 300,000e t（2024 为 e 估计值；表注数据至 2026-01-22）；另有 Aluminum, secondary 100,000e t（再生铝）\n设施表 p.8：Primary, metal — Egyptalum（HCMI 92.04%、Private 7.96%）— Smelter at Nag Hammadi — 320,000 t（非 e）；另有单独一行 Secondary, metal 30,000 t"
+       }
+      ]
+     },
+     {
+      "id": 153,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Nigeria（尼日利亚 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-nigeria.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "封面 August 2026；p.6 表注数据收录截至 March 19, 2026\nPRODUCTION TABLE 与 FACILITIES TABLE 均无原铝产量或电解铝产能行，全文无 aluminum/aluminium/ALSCON 字样"
+       }
+      ]
+     },
+     {
+      "id": 154,
+      "org": "South32 Limited",
+      "title": "Southern Africa 官方业务页（含 Hillside 与 Mozal 资产介绍）",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.south32.net/what-we-do/our-locations/southern-africa",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "Hillside Aluminium：100 per cent owned and operated by South32 with solid metal production capacity of 720kt per year（位于 Richards Bay，南半球最大铝厂）\nMozal Aluminium：South32 holds a 63.7 per cent share；placed on care and maintenance in March 2026 due to the inability to secure sufficient and competitively priced electricity. This means the smelter has been shut down and not currently producing aluminium"
+       }
+      ]
+     },
+     {
+      "id": 160,
+      "org": "Aluminium Company of Egypt（Egyptalum）",
+      "title": "Egyptalum 官方网站首页（About / Chairman Message）",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.egyptalum.com.eg/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（africa）",
+        "quote": "About 段：In April 2010, all production lines were rehabilitated and upgraded to pre-baked cells to reach 320,000 tons annually\nCEO 致辞段：Now it has become 12 wards with advanced technology and a total of 552 cells producing annually 320 thousand tons of raw and half forged aluminum"
+       }
+      ]
+     }
+    ]
+   }
   },
   "oceania": {
    "name": "大洋洲",
@@ -8510,7 +15463,799 @@ window.OS_VIEW_DATA = {
      "neg_sum": null,
      "pos_sum": 3.0
     }
-   ]
+   ],
+   "v2": {
+    "dataAsOf": "2026-11",
+    "curYear": 2026,
+    "upto": 11,
+    "comparisonYear": "2025",
+    "reviewDue": [
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:oceania:8",
+      "title": "IAI 大洋洲 2026 年 1—11 月产量 175.8 万吨（同比 +2.45%），11 月 16.0 万吨（+2.56%）",
+      "due_date": "2026-11-30",
+      "date_precision": "month",
+      "days_delta": -29,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:oceania:0",
+      "title": "力拓与 Contact Energy 签 3.5 年 50 MW 协议支持 Tiwai Line 4 重启（+3 万吨/年）",
+      "due_date": "2026-11-17",
+      "date_precision": "day",
+      "days_delta": -42,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:oceania:3",
+      "title": "Alcoa Q3 10-Q：Portland 权益闲置降至 12 kt（Q2 已完成 15 kt 复产）",
+      "due_date": "2026-10-29",
+      "date_precision": "day",
+      "days_delta": -61,
+      "status": "active"
+     },
+     {
+      "due_type": "overdue_event_window",
+      "item_key": "SE_event:oceania:7",
+      "title": "USGS 2024 矿产年鉴澳新卷给出 2024 报告产量：澳大利亚 157.59 万吨、新西兰 29.0 万吨",
+      "due_date": "2026-08-31",
+      "date_precision": "month",
+      "days_delta": -120,
+      "status": "active"
+     }
+    ],
+    "reviewDueTotal": 4,
+    "kpi": {
+     "iai_url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+     "m_period": "2026-11",
+     "m_val": 16.0,
+     "m_yoy": 2.6,
+     "ytd_label": "2026 年 1—11 月",
+     "ytd_val": 175.8,
+     "ytd_yoy": 2.4,
+     "cap_n": 2,
+     "cap_sum": 208.7,
+     "cap_pmin": "2026-07",
+     "cap_pmax": "2026-11",
+     "usgs_cap_n": 1,
+     "usgs_cap_sum": 173.0,
+     "same_cov_n": 1,
+     "same_cov_cur": 172.7,
+     "same_cov_usgs": 173.0,
+     "same_cov_ratio": 99.8,
+     "reboot_idle": null,
+     "perm_idle_exit": null,
+     "ongoing_sum": 3.0,
+     "realized_sum": null,
+     "shock_sum": null
+    },
+    "countryCap": [
+     {
+      "country_code": "AU",
+      "name": "澳大利亚",
+      "value": 172.7,
+      "unit": "万吨/年",
+      "period": "2026-07",
+      "display_period": "2025 年末铭牌—2026Q3 运行状态",
+      "caliber": "[reg:oceania] 建成/批复产能展示原文：172.7｜地区子页：大洋洲｜四大冶炼厂 100% 厂级铭牌加总：Tomago 59.0 + Boyne 58.4 + Portland 35.8 + Bell Bay 19.5（澳大利亚）｜在产说明：四厂全部在运营：2025 产量 Tomago 57.4、Boyne 50.4、Bell Bay 19.0 万吨（20-F 100% 口径），Portland 全厂在运但 Alcoa 权益内尚有 1.2 万吨限产（2026-09-30）｜状态：四厂全部计入当前在产运营段（USGS MCS 2025e 年末产能对照 173.0，差 0.3）。Portland 权益内 1.2 万吨限产属股东份额口径且未披露其他股东是否同比例限产，不在全厂柱硬切色段，由右下权益未限产比例展示。｜Tomago 590,000、Boyne 584,000、Bell Bay 195,000 t/y 引 Rio Tinto 2025 Form 20-F 设施表（100% ownership basis）；Portland 358 kt 引 Alcoa 2025 10-K Nameplate Capacity。合计 59.0+58.4+35.8+19.5 = 172.7。Boyne 补入使澳第二大厂不再缺席；Bell Bay 采用 20-F 精确 19.5 而非新闻稿约数 19.0。｜时点说明：2025 年末铭牌—2026Q3 运行状态",
+      "source_label": "四大冶炼厂 100% 厂级铭牌加总：Tomago 59.0 + Boyne 58.4 + Portland 35.8 + Bell Bay 19.5",
+      "seg_run": 172.7,
+      "seg_restart": null,
+      "seg_idle": null,
+      "seg_sum": 172.7,
+      "unsplit_residual": 0.0,
+      "usgs_cap": 173.0,
+      "usgs_cap_period": "2025-12-31",
+      "usgs_out": 150.0,
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+      "assets": []
+     },
+     {
+      "country_code": "NZ",
+      "name": "新西兰",
+      "value": 36.0,
+      "unit": "万吨/年",
+      "period": "2026-11",
+      "display_period": "2026-11（Line 4 公告恢复后口径）",
+      "caliber": "[reg:oceania] 建成/批复产能展示原文：36.0｜地区子页：大洋洲｜Tiwai Point / NZAS（Rio Tinto 100%）：现有在产约 33.0 + Line 4 闲置约 3.0（新西兰）｜在产说明：三线运行中（2025 产量 31.5 万吨、2026 年 1—9 月力拓 Q3 报告 Tiwai Point 100% 产量 249 kt）；Line 4 自 2020-04 闲置，已签过渡电力协议预计 2027-10 重启、2027-12 满产｜状态：柱长按力拓公告恢复后全厂约 36.0 规模列示，拆为当前在产对应约 33.0（=36.0−3.0）与 Line 4 闲置对应约 3.0，两段闭合无残差。33.0 与 3.0 均对应公告 approximately 约数口径。｜Rio Tinto 2026-11-17 公告：restart ... increase aluminium production by approximately 30,000 tonnes per year；restores ... approximately 360,000 tonnes per annum。交叉口径：Rio Tinto 20-F 设施表 Tiwai Point 323,000 t/y（32.3 万吨）；USGS 2024 新西兰年鉴设施表 350,000e t（e 估计）。｜时点说明：2026-11（Line 4 公告恢复后口径）",
+      "source_label": "Tiwai Point / NZAS（Rio Tinto 100%）：现有在产约 33.0 + Line 4 闲置约 3.0",
+      "seg_run": 33.0,
+      "seg_restart": null,
+      "seg_idle": 3.0,
+      "seg_sum": 36.0,
+      "unsplit_residual": 0.0,
+      "usgs_cap": null,
+      "usgs_cap_period": null,
+      "usgs_out": null,
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand",
+      "assets": [
+       {
+        "code": "NZ_TIWAI",
+        "name_zh": "Tiwai Point Line 4 重启",
+        "name_en": "Tiwai Point Line 4",
+        "operator_label": "Tiwai Point Line 4",
+        "power_type": "hydro",
+        "status": "planned",
+        "brief_zh": "新西兰 Tiwai Point 第 4 条电解线过渡电力协议下的复产安排（目标 2027-12）",
+        "ref_cap": 3.0,
+        "ref_period": "2027-12",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand"
+       }
+      ]
+     }
+    ],
+    "coveredCountryCount": 2,
+    "usgsAnnual": [
+     {
+      "comparison_year": "2025",
+      "country_code": "AU",
+      "name": "澳大利亚",
+      "out_value": 150.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 173.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "usgsMybExtra": [
+     {
+      "year_key": "2024",
+      "country_code": "AU",
+      "name": "澳大利亚",
+      "value": 157.5895,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-australia.pdf",
+      "comparison_year": "2024",
+      "out_value": 157.5895,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     },
+     {
+      "year_key": "2024",
+      "country_code": "NZ",
+      "name": "新西兰",
+      "value": 29.0,
+      "is_estimate": 0,
+      "period": "2024",
+      "scope_basis": "usgs_myb_reported",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-new-zealand.pdf",
+      "comparison_year": "2024",
+      "out_value": 29.0,
+      "out_is_estimate": 0,
+      "out_period": "2024"
+     }
+    ],
+    "usgsChartMode": "comparison",
+    "usgsChartRows": [
+     {
+      "comparison_year": "2025",
+      "country_code": "AU",
+      "name": "澳大利亚",
+      "out_value": 150.0,
+      "out_is_estimate": 1,
+      "out_period": "2025",
+      "cap_value": 173.0,
+      "cap_period": "2025-12-31",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf"
+     }
+    ],
+    "planCountry": [
+     {
+      "country_code": "NZ",
+      "name": "新西兰",
+      "tonnage_kind": "ongoing_nominal",
+      "n": 1,
+      "sum_value": 3.0
+     }
+    ],
+    "planItems": [
+     {
+      "id": 1593,
+      "tonnage_kind": "ongoing_nominal",
+      "value": 3.0,
+      "unit": "万吨/年",
+      "display_period": "2026-11-17",
+      "period": "2027-12",
+      "item": "Tiwai Point Line 4 重启：签 3.5 年 50 MW 电力协议（冬季降至 25 MW）",
+      "country_name": "新西兰",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand"
+     }
+    ],
+    "inShellRefSum": null,
+    "impactByKind": [
+     {
+      "tonnage_kind": "realized_delta",
+      "label": "当期已兑现增减（子集）",
+      "note": "已核子集小计（万吨/年），非全量净平衡",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "ongoing_nominal",
+      "label": "进行中 / 在建名义规模",
+      "note": "进行中名义规模，未全部兑现；不与已兑现混加",
+      "row_count": 1,
+      "sum_value": 3.0,
+      "items": [
+       {
+        "id": 1593,
+        "country_name": "新西兰",
+        "value": 3.0,
+        "unit": "万吨/年",
+        "display_period": "2026-11-17",
+        "period": "2027-12",
+        "item": "Tiwai Point Line 4 重启：签 3.5 年 50 MW 电力协议（冬季降至 25 MW）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand"
+       }
+      ]
+     },
+     {
+      "tonnage_kind": "stock_base",
+      "label": "存量闲置基数及闲置退出",
+      "note": "存量基数或永久退出闲置，不是当期流量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "snapshot_shock",
+      "label": "时点冲击规模（单列跟踪）",
+      "note": "时点冲击名义规模，跟踪恢复、不叠加进子集",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "in_shell",
+      "label": "装机内爬坡与项目内置换",
+      "note": "已含现有装机或项目内净置换，不外推为新增长",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     },
+     {
+      "tonnage_kind": "conditional_future",
+      "label": "远期 / 条件性规划",
+      "note": "远期条件性规划，未满足前提不计供给增量",
+      "row_count": 0,
+      "sum_value": null,
+      "items": []
+     }
+    ],
+    "lanes": [
+     {
+      "key": "policy_regulation",
+      "label": "泳道 1 · 政策法规与关税",
+      "items": []
+     },
+     {
+      "key": "physical_supply",
+      "label": "泳道 2 · 物理产能增减与项目",
+      "items": [
+       {
+        "id": 130,
+        "event_key": "SE_event:oceania:7",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-08-01",
+        "end_date": "2026-08-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "USGS 2024 矿产年鉴澳新卷给出 2024 报告产量：澳大利亚 157.59 万吨、新西兰 29.0 万吨",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-australia.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 126,
+        "event_key": "SE_event:oceania:3",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-10-29",
+        "end_date": "2026-10-29",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "Alcoa Q3 10-Q：Portland 权益闲置降至 12 kt（Q2 已完成 15 kt 复产）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 131,
+        "event_key": "SE_event:oceania:8",
+        "category": "physical_supply",
+        "direction": "neutral",
+        "start_date": "2026-11-01",
+        "end_date": "2026-11-30",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "IAI 大洋洲 2026 年 1—11 月产量 175.8 万吨（同比 +2.45%），11 月 16.0 万吨（+2.56%）",
+        "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+        "org": "国际铝业协会（IAI）",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 123,
+        "event_key": "SE_event:oceania:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-17",
+        "end_date": "2026-11-17",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "力拓与 Contact Energy 签 3.5 年 50 MW 协议支持 Tiwai Line 4 重启（+3 万吨/年）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 117,
+        "event_key": "SE_cappol:oceania:0",
+        "category": "physical_supply",
+        "direction": "restore",
+        "start_date": "2026-11-17",
+        "end_date": "2027-12-31",
+        "date_precision": "month",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "NZ",
+        "jurisdiction_scope": "country",
+        "title": "Tiwai Point Line 4 重启：签 3.5 年 50 MW 电力协议（冬季降至 25 MW）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": "新西兰",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     },
+     {
+      "key": "power_cost",
+      "label": "泳道 3 · 电力与成本事件",
+      "items": [
+       {
+        "id": 122,
+        "event_key": "SE_cappol:oceania:5",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2024-01-01",
+        "end_date": "2024-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "NZ",
+        "jurisdiction_scope": "country",
+        "title": "新西兰 Tiwai Point 2024 原铝产量降至 29.0 万吨（低于往年 33.3—33.6 万吨平台）",
+        "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-new-zealand.pdf",
+        "org": "美国地质调查局（USGS）",
+        "origin_name": null,
+        "affected_name": "新西兰",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 129,
+        "event_key": "SE_event:oceania:6",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-03-25",
+        "end_date": "2026-03-25",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "Boyne 获两级政府 A$20 亿支持框架（至 2040），2029 年合同到期后生产至少延至 2040",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-queensland-and-commonwealth-secure-long-term-future-for-boyne-aluminium-smelter-at-gladstone",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 128,
+        "event_key": "SE_event:oceania:5",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-07-01",
+        "end_date": "2026-07-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "Portland 与 AGL 新签的 587 MW 九年期固定换浮动互换合同自 7 月 1 日起生效",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 127,
+        "event_key": "SE_event:oceania:4",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-08-13",
+        "end_date": "2026-08-13",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Tomago 达成为期 10 年至 2038 年的电力购买协议，2033 年起 100% 可再生电力",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-welcomes-agreement-to-secure-long-term-future-of-tomago-aluminium",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 121,
+        "event_key": "SE_cappol:oceania:4",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-09-30",
+        "end_date": "2026-09-30",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "Portland Alcoa 权益内闲置由 2025 年末 28 kt 降至 12 kt（Q2 完成 15 kt 复产）",
+        "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+        "org": "Alcoa Corporation（SEC EDGAR）",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 125,
+        "event_key": "SE_event:oceania:2",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-10-01",
+        "end_date": "2026-10-01",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Bell Bay 与 Hydro Tasmania 电力供应协议延长至 2031 年底（美东 9-30 / 澳 10-1 公告）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-tasmanian-government-and-commonwealth-government-secure-the-future-of-bell-bay-aluminium-until-2031",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 124,
+        "event_key": "SE_event:oceania:1",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2026-10-14",
+        "end_date": "2026-10-14",
+        "date_precision": "day",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "力拓 Q3 运营报告：Pacific 冶炼电力重签进展顺利；Boyne Q3 产量同比增长",
+        "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+        "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 118,
+        "event_key": "SE_cappol:oceania:1",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2031-01-01",
+        "end_date": "2031-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Bell Bay 供电由 Hydro Tasmania 续供至 2031-12-31（澳联邦与塔州政府额外支持）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-tasmanian-government-and-commonwealth-government-secure-the-future-of-bell-bay-aluminium-until-2031",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 119,
+        "event_key": "SE_cappol:oceania:2",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2038-01-01",
+        "end_date": "2038-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": null,
+        "jurisdiction_scope": "region",
+        "title": "Tomago 签 10 年 PPA 至 2038（2028 年底现合同到期后接续，2033 起 100% 可再生）",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-welcomes-agreement-to-secure-long-term-future-of-tomago-aluminium",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": null,
+        "realized_sum": null,
+        "shock_sum": null
+       },
+       {
+        "id": 120,
+        "event_key": "SE_cappol:oceania:3",
+        "category": "power_cost",
+        "direction": "neutral",
+        "start_date": "2040-01-01",
+        "end_date": "2040-12-31",
+        "date_precision": "year",
+        "status": "active",
+        "origin_country_code": null,
+        "affected_country_code": "AU",
+        "jurisdiction_scope": "country",
+        "title": "Boyne：昆士兰与联邦政府 A$2bn 支持至 2040，现合同 2029 到期后续产至少至 2040",
+        "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-queensland-and-commonwealth-secure-long-term-future-for-boyne-aluminium-smelter-at-gladstone",
+        "org": "Rio Tinto",
+        "origin_name": null,
+        "affected_name": "澳大利亚",
+        "realized_sum": null,
+        "shock_sum": null
+       }
+      ]
+     }
+    ],
+    "ownershipItems": [],
+    "timelineSpan": {
+     "min": "2024-01-01",
+     "max": "2026-11-30"
+    },
+    "fullSpanMax": "2040-12-31",
+    "powerPrices": [],
+    "powerMix": [
+     {
+      "power_type": "hydro",
+      "n": 1
+     }
+    ],
+    "sourceCards": [
+     {
+      "id": 118,
+      "org": "Rio Tinto plc / Limited（SEC EDGAR）",
+      "title": "Rio Tinto 2025 Form 20-F Annual Report（2025 年报）",
+      "pub_date": "2026-02-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 5,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "设施表 Capacity (based on 100% ownership)：Bell Bay 195,000 t/y；Boyne Smelters (73.5%) 584,000 t/y；Tomago (51.6%) 590,000 t/y；Tiwai Point (New Zealand Aluminium Smelters) 323,000 t/y；Brisbane 相关子公司表确认 Boyne 有效集团持股 73.5%、Tomago 51.55%\n2025 原铝产量表 ALUMINIUM (primary) ('000 tonnes)（Total 100% / Rio Tinto share）：Bell Bay 190/190、Boyne Island 504/370、Tiwai Point 315/315、Tomago 574/296（2024 Total 分别为 187 / 507 / 290 / 587）\n力拓集团权益原铝产量合计 3,380 kt（2024 3,296 kt）为全球口径，已明确剔除出大洋洲产量表"
+       }
+      ]
+     },
+     {
+      "id": 164,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto signs 50MW electricity contract to support Line 4 restart in New Zealand",
+      "pub_date": "2026-11-17",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 4,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "a three-and-a-half year, 50MW electricity agreement with Contact Energy to bring Line 4 back into operation\n原文：increase aluminium production by approximately 30,000 tonnes per year. This restores the smelter to its production capacity of approximately 360,000 tonnes per annum\nexpected to commence in October 2027 ... full production expected by December 2027；winter months supply reduced to 25MW；Line 4 has been idle since April 2020；谈判 next two decades at least 长期 PPA"
+       }
+      ]
+     },
+     {
+      "id": 45,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 3,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "Portland (2) 行（列顺序 2026-09-30 / 2026-06-30 / 2025-09-30）：Capacity 197 / 197 / 197 kt，Curtailed 12 / 13 / 32 kt\n脚注 (1)：figures represent Alcoa Corporation’s share of the facility Nameplate Capacity based on its ownership interest\n脚注 (2) 原文：In the second quarter of 2026, the Company completed the restart of 15 kmt of previously curtailed capacity at the Portland smelter in Australia that began in the first quarter of 2026"
+       }
+      ]
+     },
+     {
+      "id": 42,
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "p.2 World Smelter Production and Capacity（列顺序 2024 产量 / 2025e 产量 / 2024 年末产能 / 2025e 年末产能，单位 kt）：Australia = 1,570 / 1,500 / 1,730 / 1,730\nNew Zealand 未单列，进入 Other countries（全球余项，2025e 7,000 kt 产量 / 11,000 kt 年末产能）"
+       }
+      ]
+     },
+     {
+      "id": 162,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Australia（澳大利亚 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-australia.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "p.10 Production Table：Aluminum, primary, metal 2020–2024 = 1,582,947 / 1,558,529 / 1,509,646 / 1,555,474 / 1,575,895 t（2024 报告精确值，1,575,895 t＝157.5895 万吨，不带 e）\np.12 设施表 Metal 四厂：Portland 358,000e t、Boyne Island 584,000e t（股权 Rio Tinto 73.5% / YKK 9.5% / UACJ 9.29% / Southern Cross 7.71%）、Bell Bay 185,000e t、Tomago 590,000e t"
+       }
+      ]
+     },
+     {
+      "id": 163,
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — New Zealand（新西兰 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-new-zealand.pdf",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "p.4 Production Table：Aluminum, primary, metal 2020–2024 = 333,000 / 333,000 / 336,000 / 334,000 / 290,000 t（2024 为 290,000 t 报告值，不带 e；表注数据至 2026-01-14）\np.5 设施表：Aluminum, metal — New Zealand Aluminium Smelters Ltd. (NZAS)（Rio Tinto Group...）— Tiwai Point smelter — 350,000e t"
+       }
+      ]
+     },
+     {
+      "id": 165,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto welcomes agreement to secure long-term future of Tomago Aluminium",
+      "pub_date": "2026-08-12（美东发稿）/ 2026-08-13（澳本地，力拓 Q3 媒体索引列示）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-welcomes-agreement-to-secure-long-term-future-of-tomago-aluminium",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "10-year PPA through to 2038，begin following the 31 December 2028 expiry of the current electricity contract（现合同与 AGL 签订，12 月 2028 到期）；power supplied by 100 per cent renewable sources from 2033\nTomago 配套 A$1.1 billion (in real terms) 投资（含 A$100M 脱碳）；2033 年起 100% 可再生后年减 Scope 1/2 排放 7.1 Mt\n股权原文：Rio Tinto (51.55 per cent), Gove Aluminium Finance Ltd (36.05 per cent) and Norsk Hydro (12.4 per cent)；Additional information：producing up to 590,000 tonnes of aluminium a year"
+       }
+      ]
+     },
+     {
+      "id": 166,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto, Tasmanian Government and Commonwealth Government secure the future of Bell Bay Aluminium until 2031",
+      "pub_date": "2026-09-30（美东发稿）/ 2026-10-01（澳本地）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-tasmanian-government-and-commonwealth-government-secure-the-future-of-bell-bay-aluminium-until-2031",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "Hydro Tasmania will continue supplying electricity to Bell Bay Aluminium until 31 December 2031；current power supply arrangement with Hydro Tasmania ends on 31 December 2026\nBell Bay 100% Rio Tinto，began operating in 1955；正文写 produces about 190,000 tonnes of aluminium a year（约数，精确铭牌以 20-F 195,000 t/y 为准）"
+       }
+      ]
+     },
+     {
+      "id": 167,
+      "org": "Rio Tinto",
+      "title": "Rio Tinto, Queensland and Commonwealth secure long-term future for Boyne aluminium smelter at Gladstone",
+      "pub_date": "2026-03-24（美东发稿）/ 2026-03-25（澳本地）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-queensland-and-commonwealth-secure-long-term-future-for-boyne-aluminium-smelter-at-gladstone",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 2,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "Queensland and Commonwealth Governments will invest a combined A$2 billion over 10 years to 2040；continue aluminium production beyond the completion of its current power contract in 2029, through to at least 2040\nBoyne 股权 Rio Tinto 73.5%, YKK 9.5%, UACJ 9.29%, Southern Cross 7.71%\nPPA 明细（公告口径）：Upper Calliope 1.1 GW、Bungaban 1.1 GW、Smoky Creek & Guthrie’s Gap 540MW / 2160MWh、Lower Wonga 112MW / 324MWh，total more than 2.8GW 与 more than 600MW storage"
+       }
+      ]
+     },
+     {
+      "id": 41,
+      "org": "国际铝业协会（IAI）",
+      "title": "Primary Aluminium Production（官方统计页 Includes 表与 CSV 导出）",
+      "pub_date": "持续更新（本地 CSV 至 2026-11；Includes 页 2026-12-28 核读）",
+      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "Includes 表：Oceania = Australia, New Zealand（仅两国）；液态原铝定义不含合金添加剂与再生铝\nCSV Oceania 列重算：2024 全年 1,863 kt、2025 全年 1,878 kt（同比 +0.81%）、2025 1—11 月 1,716 kt、2026 1—11 月 1,758 kt（同比 +2.45%）、2026-11 160 kt（2025-11 156 kt，同比 +2.56%）"
+       }
+      ]
+     },
+     {
+      "id": 117,
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Form 10-K for fiscal year ended December 31, 2025",
+      "pub_date": "2026-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "产能表：Australia Portland Nameplate Capacity 358 kt、Alcoa Consolidated Capacity 197 kt\n截至 2025-12-31 Alcoa 闲置产能 196,000 mtpy 中含 Portland 28,000 mtpy\nPortland 电力段原文：purchases power from the National Electricity Market (NEM) variable spot market in Victoria... swaps ... combined 587 MW that expire on June 30, 2026；entered into nine-year fixed-for-floating swap contracts with AGL Hydro Partnership for a combined 587 MW effective July 1, 2026"
+       }
+      ]
+     },
+     {
+      "id": 119,
+      "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+      "title": "Rio Tinto Third quarter operations review（2026 年第三季度运营报告）",
+      "pub_date": "2026-10-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+      "tier": "primary",
+      "last_checked_on": null,
+      "dp_count": 1,
+      "excerpts": [
+       {
+        "locator": "信源台账已核要点（oceania）",
+        "quote": "正文：Boyne: production increased YoY, reflecting improved operating stability and higher output；Pacific smelter repowering arrangements are now well progressed, following the Tomago and Bell Bay power agreements in Q3\n100% 厂级产量表（列顺序 Q3 2025 / Q4 2025 / Q1 2026 / Q2 2026 / Q3 2026 / 9MTHS 2025 / 9MTHS 2026，kt）：Bell Bay 49, 48, 47, 47, 48, 142, 142；Boyne 127, 127, 124, 125, 130, 377, 379；Tomago 145, 148, 141, 143, 147, 426, 431；Tiwai Point 82, 83, 82, 83, 84, 232, 249\n媒体索引确认官方发布日期：13 August 2026 | Rio Tinto welcomes agreement to secure long-term future of Tomago Aluminium（墨尔本本地日期）"
+       }
+      ]
+     }
+    ]
+   }
   }
  }
 };

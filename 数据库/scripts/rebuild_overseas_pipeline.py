@@ -6,6 +6,7 @@
   2. build_os_view.py       纯只读 al.db 导出 web/data/os_view.js（不读任何 JS 模板）
   3. verify_web.js          校验 13 个静态 HTML 页渲染、SVG 边界、时间轴与单源纪律
   4. verify_phase2_rules.py 校验 Phase 2 白名单、防 planCap 双算、写死年份清零与缺月/无吨数政策变异测试
+  5. verify_phase3_contract.py 校验 Phase 3 六类小计/国家矩阵契约与逐页切回 region.js 回滚演练
 """
 import os
 import subprocess
@@ -27,4 +28,6 @@ if r.returncode != 0:
     raise SystemExit(f'verify_web.js 失败，退出码 {r.returncode}')
 print('=== running verify_phase2_rules.py ===')
 subprocess.run([sys.executable, os.path.join(SCRIPTS, 'verify_phase2_rules.py')], check=True, cwd=ROOT)
+print('=== running verify_phase3_contract.py ===')
+subprocess.run([sys.executable, os.path.join(SCRIPTS, 'verify_phase3_contract.py')], check=True, cwd=ROOT)
 print('OVERSEAS PIPELINE REBUILD & VERIFY OK')

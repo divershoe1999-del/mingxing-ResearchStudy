@@ -9,7 +9,7 @@
   "p1_triggers_installed": 10,
   "total_triggers": 18,
   "views_count": 23,
-  "country_rows": 26,
+  "country_rows": 38,
   "asset_rows": 21,
   "asset_alias_rows": 54,
   "asset_alias_confirmed": 10,
@@ -20,7 +20,7 @@
   "datapoint_linked_asset": 35,
   "datapoint_linked_event": 144,
   "datapoint_series_key_set": 32,
-  "source_locator_rows": 0,
+  "source_locator_rows": 182,
   "tk_stats": [
     {
       "tonnage_kind": "realized_delta",
@@ -322,5 +322,12 @@
       "new_entity_level": "country"
     }
   ],
-  "country_level_region_mismatch_rows": []
+  "country_level_region_mismatch_rows": [
+    [
+      1450,
+      "TR",
+      "asiaExCn",
+      "europe"
+    ]
+  ]
 }

@@ -9,31 +9,31 @@
     "subHtmlLoads": {
       "europe": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "gcc": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "asiaExCn": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "northAmerica": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "southAmerica": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "africa": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ],
       "oceania": [
         "../data/os_view.js",
-        "region.js"
+        "region_v2.js"
       ]
     },
     "pass": true
@@ -47,105 +47,114 @@
   },
   "subpagesVsSql": {
     "europe": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 8,
-      "curOutTotalRows": 8,
-      "capPolicySubtotalGroupsExact": 5,
-      "usgsOutCapExactPairs": 3,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 62.6 万吨（同比 +7.2%）"
+      "countryMatrixRowsExact": 10,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 5,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 3,
+      "nonIaiCurOutRowsExact": 5
     },
     "gcc": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 13,
-      "curOutTotalRows": 13,
-      "capPolicySubtotalGroupsExact": 4,
-      "usgsOutCapExactPairs": 2,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 36.8 万吨（同比 -27.6%）"
+      "countryMatrixRowsExact": 5,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 4,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 2,
+      "nonIaiCurOutRowsExact": 10
     },
     "asiaExCn": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 11,
-      "curOutTotalRows": 11,
-      "capPolicySubtotalGroupsExact": 4,
-      "usgsOutCapExactPairs": 2,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 41.7 万吨（同比 +4.5%）"
+      "countryMatrixRowsExact": 5,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 7,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 2,
+      "nonIaiCurOutRowsExact": 8
     },
     "northAmerica": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 5,
-      "curOutTotalRows": 5,
-      "capPolicySubtotalGroupsExact": 5,
-      "usgsOutCapExactPairs": 2,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 32.3 万吨（同比 +0.3%）"
+      "countryMatrixRowsExact": 2,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 4,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 2,
+      "nonIaiCurOutRowsExact": 2
     },
     "southAmerica": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 9,
-      "curOutTotalRows": 9,
-      "capPolicySubtotalGroupsExact": 4,
-      "usgsOutCapExactPairs": 1,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 12.9 万吨（同比 +0.8%）"
+      "countryMatrixRowsExact": 3,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 1,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 1,
+      "nonIaiCurOutRowsExact": 6
     },
     "africa": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 10,
-      "curOutTotalRows": 10,
-      "capPolicySubtotalGroupsExact": 3,
-      "usgsOutCapExactPairs": 0,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 8.6 万吨（同比 -35.3%）"
+      "countryMatrixRowsExact": 5,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 1,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 5,
+      "nonIaiCurOutRowsExact": 7
     },
     "oceania": {
+      "renderer": "region_v2",
       "monthlyBarsExact": 23,
-      "curOutRowsExact": 7,
-      "curOutTotalRows": 7,
-      "capPolicySubtotalGroupsExact": 3,
-      "usgsOutCapExactPairs": 1,
-      "kpi0ValueMatchesSqlYtd": true,
-      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 16.0 万吨（同比 +2.6%）"
+      "countryMatrixRowsExact": 2,
+      "impactKindRowsExact": 6,
+      "impactKindRowCountSum": 1,
+      "iaiYtdMatchesSql": true,
+      "iaiFullPrevMatchesSql": true,
+      "kpiHasSqlIaiValues": true,
+      "usgsSvgExactMatchesSql": 1,
+      "nonIaiCurOutRowsExact": 4
     }
   },
   "crossPageAdditiveRules": {
-    "subpage2025Sum": 2705.9,
-    "overviewVExcl2025": 2705.9,
-    "rule2025Exact": true,
-    "subpage2026YtdSum": 2315.8,
-    "overviewOverseasExUnrep2026": 2315.8,
-    "rule2026Exact": true,
+    "subpagePrevYearSum": 2705.9,
+    "overviewPrevExUnrep": 2705.9,
+    "rulePrevYearExact": true,
+    "subpageCurYtdSum": 2315.8,
+    "overviewCurExUnrep": 2315.8,
+    "ruleCurYtdExact": true,
     "worldClosureAllYears": true
   },
   "mutationTestOnTempCopy": {
+    "allAssertionsPassed": true,
     "mutationsApplied": [
-      "IAI gcc 2026-11 月度值 36.8 → 40.0（datapoint.value）",
-      "GCC 影响表首行数值产能 -30.84 → -25.84（分组「3月减产冲击时点规模」）",
-      "大洋洲 Portland 权益未限产比例 93.9 → 88.8（recoveryProgress 正式 value 列）"
+      "IAI gcc 最新月值改 40.0 → 子页卡1与同比分解图/表及总览同步更新",
+      "GCC capImpact（snapshot_shock）数值 +5 → 六类对应单组小计更新、页面仍恰好 6 行无跨组总计",
+      "大洋洲 AU curCap 产能 +5 → 子页卡 2 国家产能合计从库更新"
     ],
-    "gccYtdBeforeAfterSql": [
-      393.2,
-      396.4
-    ],
-    "overviewMonthlyOverseasLastBeforeAfterSql": [
-      233.5,
-      236.7
-    ],
-    "gccSubtotalBeforeAfterSql": [
-      "-206.76",
-      "-201.76"
-    ],
-    "oceaniaKpi3RenderedAfter": "88.8",
     "renderedResults": {
-      "gccKpi0": "396.4",
-      "gccCurOutYtd": "396.4",
-      "gccMonthlyLastBarTitleUpdated": true,
-      "gccCapPolicySubtotalMatchesMutatedSql": true,
-      "overviewMonthlyRow11Value": "236.7",
-      "overviewMapGcc2026Label": "GCC 海湾 396.4"
-    },
-    "allAssertionsPassed": true
+      "gccYtdSqlAfter": 396.4,
+      "gccTkSumAfter": -201.76,
+      "oceaniaCapSumBeforeAfter": [
+        208.7,
+        213.7
+      ],
+      "overviewMonthlyLastAfter": "236.7"
+    }
   }
 }

@@ -471,7 +471,7 @@ ORDER BY b.country_code;
 
 CREATE VIEW v_os_event_impact_by_kind AS
 SELECT region_code, tonnage_kind,
-       COUNT(*) AS row_count,
+       COUNT(value) AS row_count,
        ROUND(SUM(value), 4) AS sum_value,
        ROUND(SUM(CASE WHEN value<0 THEN value END), 4) AS neg_sum,
        ROUND(SUM(CASE WHEN value>0 THEN value END), 4) AS pos_sum
@@ -500,14 +500,14 @@ CREATE VIEW v_os_review_due AS
 SELECT CASE WHEN se.end_date < date('now') THEN 'overdue_event_window'
             WHEN se.category='policy_regulation' THEN 'policy_due_or_check' ELSE 'project_target_window' END AS due_type,
        'supply_event' AS source_table, se.id AS ref_id, se.event_key AS item_key, se.title,
-       se.end_date AS due_date, se.date_precision,
+       se.end_date AS due_date, se.date_precision, se.region_code AS region_code,
        CAST(julianday(se.end_date) - julianday(date('now')) AS INTEGER) AS days_delta, se.status
 FROM supply_event se
 WHERE se.category IN ('policy_regulation','physical_supply') AND se.status IN ('active','review')
   AND se.end_date <= date('now', '+180 day')
 UNION ALL
 SELECT 'viewpoint_review' AS due_type, 'viewpoint' AS source_table, v.id AS ref_id, CAST(v.id AS TEXT) AS item_key, v.claim AS title,
-       v.window_end AS due_date, 'month' AS date_precision, NULL AS days_delta, v.status
+       v.window_end AS due_date, 'month' AS date_precision, NULL AS region_code, NULL AS days_delta, v.status
 FROM viewpoint v
 WHERE v.status='review' OR (v.window_end IS NOT NULL AND substr(v.window_end, 1, 7) < strftime('%Y-%m', date('now')))
 ORDER BY due_date, ref_id;
