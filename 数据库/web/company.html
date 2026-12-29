@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>行业和公司 · 电解铝研究库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>电解铝研究库 <span class="tag" style="color:#059669;border-color:#bbf7d0;background:#f0fdf4">行业和公司</span></h1>
+    <span class="sub">行业格局 = 公司产能的聚合视角 · 单公司档案采用统一字段模板（当前为版式骨架，公司数值均为待录入，不填假数）</span>
+  </div>
+  <nav>
+    <a href="index.html"><span class="dot" style="background:#7c3aed"></span>架构树</a>
+    <a href="cn.html"><span class="dot" style="background:#2563eb"></span>电解铝</a>
+    <a href="upstream.html"><span class="dot" style="background:#d97706"></span>上游</a>
+    <a href="company.html" class="on"><span class="dot" style="background:#059669"></span>行业和公司</a>
+  </nav>
+  <div class="subnav alsub">
+    <span class="lb">视图</span>
+    <a href="#overview" id="navOverview">行业格局与对比总表</a>
+    <a href="#compare=hongqiao,chalco,yunlv" id="navCompare">示例：3 家并排对比</a>
+    <a href="#hongqiao" id="navDossier">示例：单公司档案（中国宏桥）</a>
+  </div>
+</header>
+
+<main>
+  <div id="app"></div>
+</main>
+
+<script src="data/companies.js"></script>
+<script>
+(function(){
+  const DATA = (typeof window!=='undefined' && window.COMPANIES) ? window.COMPANIES : (typeof COMPANIES!=='undefined' ? COMPANIES : []);
+  const NOTE = (typeof window!=='undefined' && window.COMPANY_TEMPLATE_NOTE) ? window.COMPANY_TEMPLATE_NOTE : {};
+  const byKey = {};
+  DATA.forEach(c=>{ byKey[c.key] = c; });
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+  function val(x, unit){
+    if(x===null || x===undefined || x==='') return '<span class="na">待录入</span>';
+    return esc(x) + (unit ? ' <span class="na">'+esc(unit)+'</span>' : '');
+  }
+  function emptyRow(cols, label){
+    return '<tr><td class="wrap" colspan="'+cols+'" style="text-align:center;color:#94a3b8;padding:14px">'+esc(label||'暂无已核验一手数据 · 录入后自动展示（每条须附公告/年报链接）')+'</td></tr>';
+  }
+
+  function overviewHtml(){
+    return `
+<div class="box info" style="margin-top:0">
+  <b>行业格局与公司怎么连起来</b>
+  行业层面的集中度、省份分布、电力结构，本质上是各家公司产能明细的汇总视角，所以放在同一页顶部，与公司对比表共用底数。
+  ${esc(NOTE.coverageRule||'')}。当前公司数值尚未录入，下方格局图位显示覆盖率待算。
+</div>
+
+<section id="s-ind">
+  <h2><span class="num">01</span>行业格局（公司聚合视角）</h2>
+  <p class="lead">四个格局维度：集中度看龙头话语权，省份与电力看成本与碳约束，氧化铝自给看利润分配。</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">运行产能集中度 CR5 / CR10 <span class="btag wait">待公司产能录入</span></h3>
+      <div class="psub">指标字典 <code>cn.structure.cr</code> · 分母用 Wind 全国 ALD 在产产能，分子须统一集团或上市公司口径</div>
+      <div class="ph" style="min-height:132px">
+        <div class="pt">份额条形图占位</div>
+        <div class="pd">横条从左到右排：前 5 家分别份额 → 第 6–10 家合并 → 其他企业合计（含样本未覆盖差额）。公司口径未统一前不画饼图。</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="pt">分省产能分布与迁移 <span class="btag wait">待分基地表录入</span></h3>
+      <div class="psub">来源：各公司分基地明细表的「所在省份」字段聚合 · 与全国分省口径互验</div>
+      <div class="ph" style="min-height:132px">
+        <div class="pt">省份横向条形图占位（云南 / 新疆 / 山东 / 内蒙古 / 广西 等）</div>
+        <div class="pd">置换指标注册地与实际在产地可能不同，分省聚合统一用「实际生产基地产能」。</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="pt">电力结构：水电 / 火电 / 绿电 <span class="btag wait">待分基地表录入</span></h3>
+      <div class="psub">指标字典 <code>cn.structure.green</code> · 决定吨电成本与碳排放约束</div>
+      <div class="ph" style="min-height:132px">
+        <div class="pt">电力类型结构占比占位</div>
+        <div class="pd">按各公司分基地的电力类型汇总运行产能占比；自备电与网电另作标签区分。</div>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 class="pt">氧化铝自给率分布 <span class="btag wait">待配套产能录入</span></h3>
+      <div class="psub">指标字典 <code>cn.structure.selfSuff</code> · 高自给 vs 外购型公司分层</div>
+      <div class="ph" style="min-height:132px">
+        <div class="pt">公司自给率排序条形图占位</div>
+        <div class="pd">产能口径自给率与产量口径自给率分开标注，按同一口径排序。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="s-tbl">
+  <h2><span class="num">02</span>公司横向对比总表</h2>
+  <p class="lead">点公司名进入单公司完整档案；勾选左侧复选框（建议 2–4 家）后点「对比已选」并排比较。</p>
+  <div class="co-bar">
+    <button type="button" class="btn" id="btnCmp">对比已选公司</button>
+    <span class="src-note" style="margin-top:0" id="cmpHint">已选 0 家（对比视图也可直接点上方「示例：3 家并排对比」预览）</span>
+  </div>
+  <div class="tw tblwrap">
+    <table class="co-tbl">
+      <thead><tr>
+        <th style="width:36px;text-align:center">选</th>
+        <th>公司简称</th><th>股票代码</th>
+        <th>运行产能<br>(万吨)</th><th>权益产能<br>(万吨)</th><th>年产量<br>(万吨)</th>
+        <th>氧化铝<br>自给率</th><th>电力结构 / 特征</th><th>吨铝成本<br>(元/吨)</th><th>数据状态</th>
+      </tr></thead>
+      <tbody>
+        ${DATA.map(c=>`<tr>
+          <td style="text-align:center"><input type="checkbox" class="ckCmp" value="${esc(c.key)}" aria-label="选择${esc(c.name)}"></td>
+          <td style="font-weight:600"><a href="#${esc(c.key)}">${esc(c.name)}</a></td>
+          <td style="color:var(--muted)">${esc(c.code)}</td>
+          <td>${val(c.runCap)}</td><td>${val(c.equityCap)}</td><td>${val(c.output)}</td>
+          <td>${val(c.aluminaSelfRate)}</td><td>${c.powerType?esc(c.powerType):'<span class="na">待录入</span>'}</td>
+          <td>${val(c.costTotal)}</td><td><span class="btag wait">待录入年报</span></td>
+        </tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="src-note">口径纪律：① 集团产能与上市公司并表产能不可混在同一列排序（后续在「范围」列标注集团/股份）；② 权益产能按持股比例折算，运行产能是物理在产口径；③ 吨成本必须写明含不含税、完全成本还是现金成本、哪个年度。</div>
+</section>`;
+  }
+
+  function compareHtml(keys){
+    const valid = keys.filter(k=>byKey[k]);
+    const sel = valid.length ? valid.slice(0,5) : [DATA[0].key];
+    const selSet = new Set(sel);
+    const toggleLinks = DATA.map(c=>{
+      const on = selSet.has(c.key);
+      let next;
+      if(on){ next = sel.filter(k=>k!==c.key); }
+      else { next = sel.concat(c.key).slice(0,5); }
+      const href = next.length ? '#compare='+next.join(',') : '#overview';
+      return `<a class="btag ${on?'okb':''}" href="${href}" style="padding:3px 9px;font-size:12px">${on?'✓ ':''}${esc(c.name)}</a>`;
+    }).join(' ');
+
+    const rows = [
+      ['股票代码', c=>esc(c.code)],
+      ['运行产能（万吨）', c=>val(c.runCap)],
+      ['建成产能（万吨）', c=>val(c.builtCap)],
+      ['权益产能（万吨）', c=>val(c.equityCap)],
+      ['年产量（万吨）', c=>val(c.output)],
+      ['氧化铝自给率', c=>val(c.aluminaSelfRate)],
+      ['电力类型/结构', c=>c.powerType?esc(c.powerType):val(null)],
+      ['吨铝成本（元/吨）', c=>val(c.costTotal)],
+      ['成本口径说明', c=>c.costBasis?esc(c.costBasis):val(null)]
+    ];
+    return `
+<section style="margin-top:0">
+  <div class="co-bar" style="justify-content:space-between">
+    <div><a href="#overview" class="linkbtn">← 返回格局与对比总表</a></div>
+    <span class="btag plan">当前对比 ${sel.length} 家（上限 5 家）</span>
+  </div>
+  <h2>公司并排对比</h2>
+  <p class="lead">点下方标签加选 / 取消公司，网址 hash 同步变化，可直接收藏对比组合。</p>
+  <div class="co-bar">${toggleLinks}</div>
+  <div class="tw tblwrap">
+    <table class="co-tbl">
+      <thead><tr><th style="min-width:150px">指标 / 字段</th>${sel.map(k=>`<th><a href="#${esc(k)}" style="color:var(--cn);font-size:13px">${esc(byKey[k].name)}</a><br><span style="font-weight:400;font-size:11px">${esc(byKey[k].code)}</span></th>`).join('')}</tr></thead>
+      <tbody>
+        ${rows.map(r=>`<tr><td style="font-weight:600">${esc(r[0])}</td>${sel.map(k=>`<td>${r[1](byKey[k])}</td>`).join('')}</tr>`).join('')}
+      </tbody>
+    </table>
+  </div>
+  <div class="src-note">当前各公司数值均待录入。录入后本表直接读取 <code>data/companies.js</code> 同一字段，无需改页面代码。正式使用时建议另设「口径一致性提示」：若某行各家 costBasis 不同，自动标黄提醒。</div>
+</section>`;
+  }
+
+  function dossierHtml(key){
+    const c = byKey[key] || DATA[0];
+    const links = DATA.map(x=>`<a href="#${esc(x.key)}" class="${x.key===c.key?'on':''}" data-nm="${esc(x.name)}">${esc(x.name)}<span class="c">${esc(x.code.split('.')[0])}</span></a>`).join('');
+    return `
+<div class="co-bar" style="margin-bottom:10px">
+  <a href="#overview" class="linkbtn">← 返回行业格局与对比总表</a>
+  <span class="src-note" style="margin:0">正在浏览单公司档案 · 左侧目录可切换其他公司</span>
+</div>
+<div class="co-wrap">
+  <aside class="co-side">
+    <div style="font-size:11.5px;color:var(--faint);margin-bottom:6px">公司目录（${DATA.length} 家 · 骨架名单）</div>
+    <input id="coSearch" type="text" placeholder="搜索公司简称…" autocomplete="off">
+    <div id="coList">${links}</div>
+  </aside>
+  <div class="co-main">
+    <div class="co-hero">
+      <h2>${esc(c.name)} <span class="btag wait">模板预览 · 数值待录入</span></h2>
+      <div class="meta">代码 <b>${esc(c.code)}</b> ｜ 录入前先确定口径：本档案默认以「上市公司并表范围」为主口径，集团层面另行注明（见 01 节）。</div>
+    </div>
+
+    <div class="co-sec">
+      <h3>01 概况与股权结构 <span class="btag">文字档案</span></h3>
+      <div class="tw tblwrap"><table class="co-tbl"><tbody>
+        <tr><th style="width:160px">控股股东 / 实控人</th><td class="wrap">${val(c.profile.controller)}</td></tr>
+        <tr><th>集团与上市公司口径边界</th><td class="wrap">${val(c.profile.groupNote)}</td></tr>
+        <tr><th>海外铝土矿布局（权益矿/长协）</th><td class="wrap">${val(c.profile.bauxiteOverseas)}</td></tr>
+        <tr><th>口径备注</th><td class="wrap">录入产能数字时同时写明「集团口径 / 股份口径」及对应时点（年末 vs 期末在产）。</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <div class="co-sec">
+      <h3>02 产能与分基地布局 <span class="btag">核心结构化表</span></h3>
+      <p class="mut">单家公司最重要的一张表：基地加总对应公司运行产能，也是「行业格局」省份分布与集中度图的底数。</p>
+      <div class="tw tblwrap"><table class="co-tbl">
+        <thead><tr><th>基地 / 子公司名称</th><th>所在省份</th><th>建成产能(万吨)</th><th>运行产能(万吨)</th><th>权益比例/权益产能</th><th>电力类型</th><th>来源与链接</th></tr></thead>
+        <tbody>${c.bases.length ? '' : emptyRow(7)}</tbody>
+      </table></div>
+      <div class="src-note">来源优先级：公司年报「主要子公司分析」/ 产能公告 → 工信部产能置换公示（核指标来源与省发改委公告）。基地表汇总卡：运行产能 ${val(c.runCap)} ｜ 权益产能 ${val(c.equityCap)}。</div>
+    </div>
+
+    <div class="co-sec">
+      <h3>03 产量与开工</h3>
+      <p class="mut">公司季报/半年报常只披露产量不披露运行产能，因此产量单独建时间序列表，不用产量倒推产能。</p>
+      <div class="tw tblwrap"><table class="co-tbl">
+        <thead><tr><th>报告期</th><th>电解铝产量(万吨)</th><th>同比(%)</th><th>氧化铝产量(万吨)</th><th>来源与公告日期</th></tr></thead>
+        <tbody>${c.outputs.length ? '' : emptyRow(5)}</tbody>
+      </table></div>
+    </div>
+
+    <div class="co-sec">
+      <h3>04 成本与上游配套 <span class="btag">披露与测算严格分离</span></h3>
+      <div class="cmp-grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="box info" style="margin:0">
+          <b>公司一手披露（可入 datapoint）</b>
+          氧化铝自给产能 / 自给率：${val(c.aluminaSelfRate)}<br>
+          自备电比例 / 综合电价：待录入<br>
+          吨铝成本（若年报直接披露）：${val(c.costTotal)}
+        </div>
+        <div class="box warn" style="margin:0">
+          <b>测算与第三方估算（默认不进正式结论）</b>
+          券商测算吨成本、按现货均价推算的理论成本，除非回溯到明确原始数据并标清公式口径，否则只作背景参考、与上方白底披露值分开，不混入对比表默认排序列。<br>
+          雪球 5 家成本拆分逐项核查（水印 JM1184632，未追溯原研报，全部 usable=0）及 2022 年报一手单吨营业成本自算值见
+          <a href="cn.html#sec-xq-cost" target="_blank" rel="noopener">国内供给页 · 二手禁用留痕</a>。
+        </div>
+      </div>
+    </div>
+
+    <div class="co-sec">
+      <h3>05 财务与分红</h3>
+      <p class="mut">只录公司定期报告一手值；注意多元化公司的铝主业收入/毛利占比（年报分部数据），不盲目用合并归母净利代表电解铝盈利。</p>
+      <div class="tw tblwrap"><table class="co-tbl">
+        <thead><tr><th>报告期</th><th>营业收入(亿元)</th><th>归母净利(亿元)</th><th>经营现金流(亿元)</th><th>资产负债率(%)</th><th>分红率(%)</th><th>年报/公告链接</th></tr></thead>
+        <tbody>${c.finance.length ? '' : emptyRow(7)}</tbody>
+      </table></div>
+    </div>
+
+    <div class="co-sec">
+      <h3>06 在建与规划项目</h3>
+      <p class="mut">电解铝受产能置换天花板约束：所有新建/搬迁项目必须核对「置换指标来源（哪家退出、何时关停）」与「投产节奏是否依赖电力配套」。</p>
+      <div class="tw tblwrap"><table class="co-tbl">
+        <thead><tr><th>项目名称</th><th>地点</th><th>规划产能(万吨)</th><th>类型(新建/置换/搬迁)</th><th>预计投产时间</th><th>进度与公告链接</th></tr></thead>
+        <tbody>${c.projects.length ? '' : emptyRow(6)}</tbody>
+      </table></div>
+    </div>
+
+    <div class="co-sec">
+      <h3>07 口径备注与原始文件索引</h3>
+      <p class="mut">存放这家公司所有引用过的年报 PDF 链接、产能公告链接与关键口径解释。研报与媒体转引只在此列为「线索」，不进上方表格。</p>
+      <div class="tw tblwrap"><table class="co-tbl">
+        <thead><tr><th>文件 / 来源标题</th><th>发布日期</th><th>类型</th><th>链接</th></tr></thead>
+        <tbody>${c.sources.length ? '' : emptyRow(4, '待添加该公司年报 / 半年报 / 产能公告原文链接（数据库 source 表同源维护）')}</tbody>
+      </table></div>
+    </div>
+  </div>
+</div>`;
+  }
+
+  function parseRoute(hash){
+    const h = String(hash||'').replace(/^#/, '');
+    if(!h || h==='overview') return {type:'overview'};
+    if(h.indexOf('compare=')===0) return {type:'compare', keys:h.slice(8).split(',')};
+    if(byKey[h]) return {type:'dossier', key:h};
+    return {type:'overview'};
+  }
+
+  function routeHtml(hash){
+    const r = parseRoute(hash);
+    if(r.type==='dossier') return dossierHtml(r.key);
+    if(r.type==='compare') return compareHtml(r.keys);
+    return overviewHtml();
+  }
+  window.routeCompanyHtml = routeHtml;
+
+  function render(){
+    const app = document.getElementById('app');
+    if(!app) return;
+    const hash = (typeof location!=='undefined') ? location.hash : '';
+    app.innerHTML = routeHtml(hash);
+    const r = parseRoute(hash);
+    const setOn = (id,on)=>{ const e=document.getElementById(id); if(e) e.className = on?'on':''; };
+    setOn('navOverview', r.type==='overview');
+    setOn('navCompare', r.type==='compare');
+    setOn('navDossier', r.type==='dossier');
+    if(typeof window!=='undefined' && window.scrollTo) window.scrollTo(0,0);
+  }
+
+  if(typeof document!=='undefined' && typeof document.addEventListener==='function'){
+    document.addEventListener('input', function(e){
+      if(e.target && e.target.id==='coSearch'){
+        const kw = e.target.value.trim().toLowerCase();
+        const list = document.getElementById('coList');
+        if(!list || !list.querySelectorAll) return;
+        const items = list.querySelectorAll('a');
+        for(let i=0;i<items.length;i++){
+          const nm = items[i].getAttribute('data-nm') || items[i].textContent || '';
+          items[i].style.display = nm.toLowerCase().indexOf(kw)>=0 ? '' : 'none';
+        }
+      }
+    });
+    document.addEventListener('change', function(){
+      const hint = document.getElementById('cmpHint');
+      if(!hint || !document.querySelectorAll) return;
+      const cks = document.querySelectorAll('.ckCmp');
+      let n=0; for(let i=0;i<cks.length;i++) if(cks[i].checked) n++;
+      hint.textContent = '已选 ' + n + ' 家（建议 2–5 家并排对比）';
+    });
+    document.addEventListener('click', function(e){
+      if(e.target && e.target.id==='btnCmp'){
+        if(!document.querySelectorAll) return;
+        const cks = document.querySelectorAll('.ckCmp');
+        const ks = [];
+        for(let i=0;i<cks.length;i++) if(cks[i].checked) ks.push(cks[i].value);
+        if(ks.length<2){
+          const hint = document.getElementById('cmpHint');
+          if(hint) hint.textContent = '请至少勾选 2 家公司再对比（或先点上方「示例：3 家并排对比」）';
+          return;
+        }
+        if(typeof location!=='undefined') location.hash = '#compare=' + ks.slice(0,5).join(',');
+      }
+    });
+  }
+  if(typeof window!=='undefined' && typeof window.addEventListener==='function'){
+    window.addEventListener('hashchange', render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>

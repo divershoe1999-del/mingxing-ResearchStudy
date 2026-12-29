@@ -1,0 +1,89 @@
+{
+  "web_or_os_rules_changed_files": [],
+  "al_sha256": "a0b8c52869bcc721ab0587ce8ec563119cb0b5d7fdfb48c1318c2350e74f0b46",
+  "tables_new_counts": {
+    "country": 26,
+    "asset": 21,
+    "source_locator": 0,
+    "supply_event": 131,
+    "region_module": 7,
+    "asset_alias": 54
+  },
+  "triggers_total": 18,
+  "triggers_p1": 10,
+  "views_total": 14,
+  "base_tables_total": 12,
+  "capImpact_linked_event": 52,
+  "tk_stats": [
+    {
+      "tonnage_kind": "realized_delta",
+      "row_count": 2,
+      "sum_value": -49.1,
+      "ids": [
+        1379,
+        1570
+      ]
+    },
+    {
+      "tonnage_kind": "ongoing_nominal",
+      "row_count": 4,
+      "sum_value": 107.9,
+      "ids": [
+        1376,
+        1467,
+        1468,
+        1593
+      ]
+    },
+    {
+      "tonnage_kind": "stock_base",
+      "row_count": 2,
+      "sum_value": -43.7,
+      "ids": [
+        1380,
+        1500
+      ]
+    },
+    {
+      "tonnage_kind": "snapshot_shock",
+      "row_count": 3,
+      "sum_value": -206.76,
+      "ids": [
+        1424,
+        1425,
+        1426
+      ]
+    },
+    {
+      "tonnage_kind": "in_shell",
+      "row_count": 5,
+      "sum_value": 140.5,
+      "ids": [
+        1472,
+        1473,
+        1474,
+        1497,
+        1498
+      ]
+    },
+    {
+      "tonnage_kind": "conditional_future",
+      "row_count": 7,
+      "sum_value": 550.7,
+      "ids": [
+        1377,
+        1378,
+        1427,
+        1469,
+        1470,
+        1496,
+        1529
+      ]
+    },
+    {
+      "tonnage_kind": null,
+      "row_count": 29,
+      "sum_value": null
+    }
+  ]
+}

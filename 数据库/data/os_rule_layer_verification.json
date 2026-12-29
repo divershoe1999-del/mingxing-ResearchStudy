@@ -1,0 +1,793 @@
+{
+  "allPassed": true,
+  "dbSha256Unchanged": true,
+  "dbSha256": "a0b8c52869bcc721ab0587ce8ec563119cb0b5d7fdfb48c1318c2350e74f0b46",
+  "sqlChecks": {
+    "v_os_quality_gate": {
+      "rowCount": 0,
+      "pass": true
+    },
+    "v_os_iai_vs_datapoint_check": {
+      "rowCount": 0,
+      "pass": true
+    },
+    "v_os_iai_yoy_vs_datapoint_check": {
+      "rowCount": 0,
+      "pass": true
+    },
+    "fact_key": {
+      "nonNullRows": 1386,
+      "duplicateCount": 0,
+      "uniqueIndexExists": true,
+      "pass": true
+    },
+    "curOutSplit": {
+      "mainRegionOutput": {
+        "n": 35,
+        "prim": 35,
+        "eq": 0,
+        "iai_rows": 0,
+        "iai_src": 0
+      },
+      "outputOtherForm": {
+        "cast_metal": 3,
+        "finished_aluminium": 1,
+        "net_finished": 3,
+        "shipments": 1
+      },
+      "outputOtherFormTotal": 8,
+      "outputEquity": 5,
+      "guidanceOutput": 3,
+      "usgsMcsOutputRows": 11,
+      "ytdBadRows": 0,
+      "fake2026AnnualRows": 0
+    },
+    "viewpointSupport": [
+      {
+        "id": 1,
+        "target": "EGA Al Taweelah 复产时间指引",
+        "support_dp": "[1421, 426]"
+      }
+    ]
+  },
+  "metricCounts": {
+    "os.supply.output.africa": {
+      "metric_id": "os.supply.output.africa",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.asiaExCn": {
+      "metric_id": "os.supply.output.asiaExCn",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.cnEst": {
+      "metric_id": "os.supply.output.cnEst",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.europe": {
+      "metric_id": "os.supply.output.europe",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.gcc": {
+      "metric_id": "os.supply.output.gcc",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.iaiRegionYoy": {
+      "metric_id": "os.supply.output.iaiRegionYoy",
+      "n": 72,
+      "w": 0,
+      "pct": 72,
+      "m": 0,
+      "p": 0
+    },
+    "os.supply.output.northAmerica": {
+      "metric_id": "os.supply.output.northAmerica",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.oceania": {
+      "metric_id": "os.supply.output.oceania",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.southAmerica": {
+      "metric_id": "os.supply.output.southAmerica",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.unrep": {
+      "metric_id": "os.supply.output.unrep",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.y": {
+      "metric_id": "os.supply.output.y",
+      "n": 103,
+      "w": 103,
+      "pct": 0,
+      "m": 95,
+      "p": 8
+    },
+    "os.supply.output.yoy": {
+      "metric_id": "os.supply.output.yoy",
+      "n": 8,
+      "w": 0,
+      "pct": 8,
+      "m": 0,
+      "p": 0
+    }
+  },
+  "regressionVsBaseline": {
+    "baselineSnapshotFound": true,
+    "domestic_cn_gl": {
+      "baselineRows": 324,
+      "currentRows": 324,
+      "missingAfterIgnoringId": 0,
+      "extraAfterIgnoringId": 0,
+      "rowsWithAutoIdShift": 88,
+      "pass": true
+    },
+    "all_non_target": {
+      "baselineRows": 328,
+      "currentRows": 328,
+      "missingAfterIgnoringId": 0,
+      "extraAfterIgnoringId": 0,
+      "rowsWithAutoIdShift": 92,
+      "pass": true
+    }
+  },
+  "topicMetricRowCounts": {
+    "os.supply.curtailment.cut": 0,
+    "os.supply.curtailment.resume": 4,
+    "os.supply.curtailment.net": 0,
+    "os.supply.projects.plan": 0,
+    "os.supply.projects.net": 0,
+    "os.supply.projects.id": 0,
+    "os.supply.uncertainty.power": 0,
+    "os.supply.uncertainty.odi": 0,
+    "os.supply.uncertainty.carbon": 0,
+    "os.supply.output.y": 103,
+    "os.supply.output.yoy": 8,
+    "os.supply.output.gcc": 103,
+    "os.supply.output.africa": 103,
+    "os.supply.output.asiaExCn": 103,
+    "os.supply.output.northAmerica": 103,
+    "os.supply.output.southAmerica": 103,
+    "os.supply.output.oceania": 103,
+    "os.supply.output.unrep": 103,
+    "os.supply.output.europe": 103,
+    "os.supply.output.cnEst": 103,
+    "os.demand.energy.ira": 0,
+    "os.demand.relocation.pv": 0,
+    "os.demand.relocation.auto": 0,
+    "os.demand.consumption.c": 0,
+    "os.demand.consumption.yoy": 0,
+    "os.demand.consumption.bld": 0,
+    "os.bauxite.usgs": 0,
+    "os.bauxite.gnOut": 0
+  },
+  "pageRenderConsistency": {
+    "regions": {
+      "europe": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 8,
+          "view": 8
+        },
+        "curOutNumExact": 8,
+        "curOutNonIaiExact": "5/5",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "caliber",
+          "period"
+        ],
+        "usgsCount": {
+          "orig": 3,
+          "view": 3
+        },
+        "usgsCoreMatch": 3,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "gcc": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 13,
+          "view": 13
+        },
+        "curOutNumExact": 13,
+        "curOutNonIaiExact": "10/10",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 3,
+        "curOutIaiDiffFieldTypes": [
+          "caliber"
+        ],
+        "usgsCount": {
+          "orig": 2,
+          "view": 2
+        },
+        "usgsCoreMatch": 2,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "asiaExCn": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 11,
+          "view": 11
+        },
+        "curOutNumExact": 11,
+        "curOutNonIaiExact": "8/8",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "caliber",
+          "period"
+        ],
+        "usgsCount": {
+          "orig": 2,
+          "view": 2
+        },
+        "usgsCoreMatch": 2,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "northAmerica": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 5,
+          "view": 5
+        },
+        "curOutNumExact": 5,
+        "curOutNonIaiExact": "2/2",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "period",
+          "caliber"
+        ],
+        "usgsCount": {
+          "orig": 2,
+          "view": 2
+        },
+        "usgsCoreMatch": 2,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "southAmerica": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 9,
+          "view": 9
+        },
+        "curOutNumExact": 9,
+        "curOutNonIaiExact": "6/6",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "caliber",
+          "period"
+        ],
+        "usgsCount": {
+          "orig": 1,
+          "view": 1
+        },
+        "usgsCoreMatch": 1,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "africa": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 10,
+          "view": 10
+        },
+        "curOutNumExact": 10,
+        "curOutNonIaiExact": "7/7",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "period",
+          "caliber"
+        ],
+        "usgsCount": {
+          "orig": 0,
+          "view": 0
+        },
+        "usgsCoreMatch": 0,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      },
+      "oceania": {
+        "monthlyCount": {
+          "orig": 23,
+          "view": 23
+        },
+        "monthlyVExact": 23,
+        "monthlyYoyDiffs": [],
+        "curOutCount": {
+          "orig": 7,
+          "view": 7
+        },
+        "curOutNumExact": 7,
+        "curOutNonIaiExact": "4/4",
+        "curOutIaiNumAndUnitExact": "3/3",
+        "curOutIaiLabelDiffCount": 4,
+        "curOutIaiDiffFieldTypes": [
+          "period",
+          "caliber"
+        ],
+        "usgsCount": {
+          "orig": 1,
+          "view": 1
+        },
+        "usgsCoreMatch": 1,
+        "usgsMismatch": [],
+        "planOutDeepExact": true,
+        "curCapDeepExact": true,
+        "planCapDeepExact": true,
+        "renderedHtmlExact": {
+          "tblCapPolicy": true,
+          "tblCurCap": true,
+          "tblPlanCap": true,
+          "tblPlanOut": true,
+          "chartCurCap": true,
+          "chartUsgs": true,
+          "chartMonthly": true
+        },
+        "TOPICSMetricIds": []
+      }
+    },
+    "capPolicySubtotalThreeWayExact": [
+      {
+        "region": "europe",
+        "groups": 5,
+        "exact": true,
+        "orig": [
+          [
+            "进行中复产",
+            "7.5"
+          ],
+          [
+            "条件性规划",
+            "63.6"
+          ],
+          [
+            "已兑现净增在产",
+            "8.9"
+          ],
+          [
+            "存量停产闲置基数",
+            "-18.5"
+          ],
+          [
+            "未给精确吨数（不参与加总）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "进行中复产",
+            "7.5"
+          ],
+          [
+            "条件性规划",
+            "63.6"
+          ],
+          [
+            "已兑现净增在产",
+            "8.9"
+          ],
+          [
+            "存量停产闲置基数",
+            "-18.5"
+          ],
+          [
+            "未给精确吨数（不参与加总）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "gcc",
+        "groups": 4,
+        "exact": true,
+        "orig": [
+          [
+            "3月减产冲击时点规模",
+            "-206.76"
+          ],
+          [
+            "条件性新增产能规划",
+            "6.7"
+          ],
+          [
+            "复产进行中（未给剩余吨数）",
+            "—"
+          ],
+          [
+            "规划替换项目（非净新增）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "3月减产冲击时点规模",
+            "-206.76"
+          ],
+          [
+            "条件性新增产能规划",
+            "6.7"
+          ],
+          [
+            "复产进行中（未给剩余吨数）",
+            "—"
+          ],
+          [
+            "规划替换项目（非净新增）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "asiaExCn",
+        "groups": 4,
+        "exact": true,
+        "orig": [
+          [
+            "已动工/已公告扩建（未计入现有装机）",
+            "97.4"
+          ],
+          [
+            "远期概念/意向扩产（未计入现有装机，无 FID）",
+            "400"
+          ],
+          [
+            "装机内新线爬坡（已含于现有产能）",
+            "141.5"
+          ],
+          [
+            "减少/受损恢复事件（未披露精确吨数）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "已动工/已公告扩建（未计入现有装机）",
+            "97.4"
+          ],
+          [
+            "远期概念/意向扩产（未计入现有装机，无 FID）",
+            "400"
+          ],
+          [
+            "装机内新线爬坡（已含于现有产能）",
+            "141.5"
+          ],
+          [
+            "减少/受损恢复事件（未披露精确吨数）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "northAmerica",
+        "groups": 5,
+        "exact": true,
+        "orig": [
+          [
+            "条件性新建规划（未动工）",
+            "75"
+          ],
+          [
+            "置换扩建与配套关停（Complexe Arvida 项目内）",
+            "-1"
+          ],
+          [
+            "存量复产（已兑现并计入当前在产）",
+            "—"
+          ],
+          [
+            "永久退出铝冶炼（铭牌移除）",
+            "-25.2"
+          ],
+          [
+            "政策与产业支持（未公告精确吨数）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "条件性新建规划（未动工）",
+            "75"
+          ],
+          [
+            "置换扩建与配套关停（Complexe Arvida 项目内）",
+            "-1"
+          ],
+          [
+            "存量复产（已兑现并计入当前在产）",
+            "—"
+          ],
+          [
+            "永久退出铝冶炼（铭牌移除）",
+            "-25.2"
+          ],
+          [
+            "政策与产业支持（未公告精确吨数）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "southAmerica",
+        "groups": 4,
+        "exact": true,
+        "orig": [
+          [
+            "条件性规划扩建（未计入现有供给）",
+            "5.4"
+          ],
+          [
+            "存量复产（已兑现，非新增产能）",
+            "—"
+          ],
+          [
+            "股权与控制权变更（非产能增减）",
+            "—"
+          ],
+          [
+            "政策与原料/电力约束（未公告精确产能吨数）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "条件性规划扩建（未计入现有供给）",
+            "5.4"
+          ],
+          [
+            "存量复产（已兑现，非新增产能）",
+            "—"
+          ],
+          [
+            "股权与控制权变更（非产能增减）",
+            "—"
+          ],
+          [
+            "政策与原料/电力约束（未公告精确产能吨数）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "africa",
+        "groups": 3,
+        "exact": true,
+        "orig": [
+          [
+            "已执行停产维护保养（退出当期供给）",
+            "-58"
+          ],
+          [
+            "股权与控制权变更（物理产能不变）",
+            "—"
+          ],
+          [
+            "长期电力与产业现代化（未公告吨数变动）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "已执行停产维护保养（退出当期供给）",
+            "-58"
+          ],
+          [
+            "股权与控制权变更（物理产能不变）",
+            "—"
+          ],
+          [
+            "长期电力与产业现代化（未公告吨数变动）",
+            "—"
+          ]
+        ]
+      },
+      {
+        "region": "oceania",
+        "groups": 3,
+        "exact": true,
+        "orig": [
+          [
+            "复产 / 新增产能（已签过渡电力协议）",
+            "3"
+          ],
+          [
+            "长期电力协议 / 延寿（存量产能保障）",
+            "—"
+          ],
+          [
+            "限电 / 闲置约束（口径不同不加总）",
+            "—"
+          ]
+        ],
+        "sql": [
+          [
+            "复产 / 新增产能（已签过渡电力协议）",
+            "3"
+          ],
+          [
+            "长期电力协议 / 延寿（存量产能保障）",
+            "—"
+          ],
+          [
+            "限电 / 闲置约束（口径不同不加总）",
+            "—"
+          ]
+        ]
+      }
+    ],
+    "capPolicySubtotalTotalGroups": 28,
+    "capPolicySubtotalAllExact": true
+  },
+  "triggerTestsOnTempCopy": {
+    "ins_non_primary_form": {
+      "blocked": true,
+      "error": "规则约束：主产量指标 os.supply.region.output 仅允许液态原铝（product_form=primary_aluminium），铸金属/净成品/出货等须入 outputOtherForm"
+    },
+    "ins_ytd_disguised": {
+      "blocked": true,
+      "error": "规则约束：time_kind=ytd（年内累计未完整）必须 is_partial=1，禁止标为完整年度"
+    },
+    "ins_missing_time_dims": {
+      "blocked": true,
+      "error": "规则约束：声明了 time_kind 的数据点必须同时填写 period_start、period_end 与 is_partial"
+    },
+    "upd_non_primary_form": {
+      "blocked": true,
+      "error": "规则约束：主产量指标 os.supply.region.output 仅允许液态原铝（product_form=primary_aluminium），铸金属/净成品/出货等须入 outputOtherForm"
+    },
+    "upd_ytd_flag_off": {
+      "blocked": true,
+      "error": "规则约束：time_kind=ytd（年内累计未完整）必须 is_partial=1，禁止标为完整年度"
+    },
+    "upd_duplicate_fact_key": {
+      "blocked": true,
+      "error": "UNIQUE constraint failed: datapoint.fact_key"
+    }
+  }
+}

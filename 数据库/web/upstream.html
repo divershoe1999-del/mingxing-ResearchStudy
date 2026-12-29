@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>上游 · 铝土矿与氧化铝 · 电解铝研究库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>电解铝研究库 <span class="tag" style="color:#b45309;border-color:#fde68a;background:#fffbeb">上游 · 铝土矿与氧化铝</span></h1>
+    <span class="sub">轻量支撑层 · 默认速览关键供需与价格，出现原料端冲击时再展开专题（当前为版式骨架，尚未接入数值）</span>
+  </div>
+  <nav>
+    <a href="index.html"><span class="dot" style="background:#7c3aed"></span>架构树</a>
+    <a href="cn.html"><span class="dot" style="background:#2563eb"></span>电解铝</a>
+    <a href="upstream.html" class="on"><span class="dot" style="background:#d97706"></span>上游</a>
+    <a href="company.html"><span class="dot" style="background:#059669"></span>行业和公司</a>
+  </nav>
+  <div class="subnav alsub">
+    <span class="lb">快速跳转</span>
+    <a href="#s-alumina">氧化铝</a>
+    <a href="#s-bauxite">铝土矿</a>
+    <a href="#s-trigger">何时展开专题</a>
+    <a href="index.html">去架构树查指标字典 →</a>
+  </div>
+</header>
+
+<main>
+
+<div class="box info">
+  <b>为什么把铝土矿和氧化铝放在一页、而且刻意做得比电解铝页轻</b>
+  看上游的主要目的，是判断<strong>原料供给有没有瓶颈</strong>和<strong>氧化铝价格如何决定电解铝成本</strong>，而不是另起一套和行业总量同等规模的追踪工程。
+  平时只看下面两段的图与关键口径；万一发生几内亚矿端政策冲击或氧化铝价格剧烈波动，再按第 03 节把对应折叠区展开成专题。
+</div>
+
+<section id="s-alumina">
+  <h2><span class="num">01</span>氧化铝 · 产能产量与价格利润</h2>
+  <p class="lead">核心问题：氧化铝自身是过剩还是紧缺？氧化铝价格向电解铝成本传导多少？</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">氧化铝供给：运行产能与月度产量 <span class="btag plan">版式预览</span></h3>
+      <div class="psub">左/主：ALD 运行产能（Wind 连续序列优先）· 辅：统计局月度氧化铝产量（免费一手）</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 氧化铝运行产能 + 产量</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">运行产能（万吨，年化）/ 产量（万吨）</span>
+          <span style="left:4px;bottom:2px">月份 →</span>
+        </div>
+        <div class="pd">运行产能用折线、月度产量用柱状（双轴或上下分栏），避免把「年化产能」与「单月产量」放同一刻度直接比较。</div>
+      </div>
+      <div class="src">指标字典：<code>cn.alumina.runCap</code>（运行产能）、<code>cn.alumina.output</code>（统计局产量）、<code>cn.alumina.built</code>（建成产能，可折叠）。</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">氧化铝价格与行业利润 <span class="btag plan">版式预览</span></h3>
+      <div class="psub">主：氧化铝现货价（沿用指标 <code>cn.supply.cost.alumina</code>）· 辅：氧化铝行业利润或铝土矿成本</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 氧化铝现货价</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">氧化铝价（元/吨，含税）</span>
+          <span style="left:4px;bottom:2px">时间 →</span>
+        </div>
+        <div class="pd">氧化铝价格不重复建指标 ID，直接挂 <code>cn.supply.cost.alumina</code>，这样上游页和电解铝成本结构看到的是同一条序列。</div>
+      </div>
+      <div class="src">来源优先级：Wind EDB 收录的氧化铝价格原始序列 → ALD / SMM 官网原始报价 → 统计局流通领域旬报价（先实测覆盖品种与可访问性）。</div>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary>氧化铝进出口与口径细节（默认折叠，保持轻量）</summary>
+    <div class="grid cols2">
+      <div class="box info">
+        <b>进出口占位（海关总署 HS 28182000）</b>
+        进口量指标 <code>cn.alumina.imp</code>、出口量指标 <code>cn.alumina.exp</code>。平时只放月度净进口小卡，海外氧化铝紧缺、出口窗口打开时再展开月度折线。
+      </div>
+      <div class="box warn">
+        <b>三个最常踩的口径坑</b>
+        ① 统计局产量是单月量（万吨），运行产能是年化产能（万吨/年），不可直接相除得开工率；② 氧化铝现货价多为含税价，不同地区（山西/山东/广西/新疆）价差明显；③ 海关税号注意与 28183000 氢氧化铝区分。
+      </div>
+    </div>
+  </details>
+</section>
+
+<section id="s-bauxite">
+  <h2><span class="num">02</span>铝土矿 · 进口来源与矿价</h2>
+  <p class="lead">核心问题：国内氧化铝厂对进口矿的依赖有多深？几内亚供给一旦出问题会不会卡住氧化铝产量？</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">进口量与来源国结构 <span class="btag plan">版式预览</span></h3>
+      <div class="psub">海关总署 HS 26060000 分国别月度进口量（几内亚 / 澳大利亚 / 其他）</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 分国别铝土矿进口量</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">进口量（万吨/月）或来源占比（%）</span>
+          <span style="left:4px;bottom:2px">月份 →</span>
+        </div>
+        <div class="pd">上方折线放进口总量，下方或切换视图放几内亚 / 澳洲 / 其他堆叠柱，直观看出几内亚波动对总量的贡献。</div>
+      </div>
+      <div class="src">指标字典：<code>cn.bauxite.imp</code>（进口量）、<code>cn.bauxite.gnShare</code>（几内亚占比）、<code>cn.bauxite.dep</code>（进口依存度）。</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">进口矿价与国内矿产量 <span class="btag plan">版式预览</span></h3>
+      <div class="psub">进口 CIF 均价（美元/吨）与国内产量（万吨），观察矿价与国产替代关系</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 铝土矿价格与国内产量</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">CIF 均价（美元/吨）/ 国内产量</span>
+          <span style="left:4px;bottom:2px">时间 →</span>
+        </div>
+        <div class="pd">海关金额÷数量是被动均价，受来源品位结构影响；若用 ALD/SMM 主流品位 CIF 报价，须写明品位基准。</div>
+      </div>
+      <div class="src">指标字典：<code>cn.bauxite.cif</code>（CIF 均价）、<code>cn.bauxite.output</code>（国内产量）、<code>os.bauxite.usgs</code>（USGS 海外年产量，年度折叠表）。</div>
+    </div>
+  </div>
+
+  <details class="fold">
+    <summary>铝土矿口径速查（湿吨 / 干吨、品位、USGS 修订、官方与船运数据之别）</summary>
+    <div class="box warn">
+      <b>四条铝土矿专属口径</b>
+      ① 海关进口量按重量吨计，矿石含水率与 Al₂O₃ 品位差异使「1 吨矿 ≠ 1 吨有效氧化铝」；② 品位除了 Al₂O₃ 含量还要看铝硅比（A/S），低 A/S 矿耗碱更高；③ USGS《Mineral Commodity Summaries》年度产量为机构估算，次年修订大；④ 第三方「港口船运跟踪量」属推算数据，不能与几内亚官方或海关发布值混画，未核原文一律留痕禁用。
+    </div>
+  </details>
+</section>
+
+<section id="s-trigger">
+  <h2><span class="num">03</span>何时把上游展开成专题</h2>
+  <p class="lead">详略不是写死的：满足以下任一触发条件时，才把对应折叠区展开成完整专题（加月度分省、事件时间线或利润敏感性测算）。</p>
+  <div class="cmp-grid">
+    <div class="card">
+      <span class="btag plan">触发条件 A · 矿端政策</span>
+      <h3 style="color:var(--text);margin:8px 0 4px">几内亚矿权、出口或雨季扰动</h3>
+      <p class="lead" style="margin:0">展开内容：分国别月度进口量、几内亚官方出口公告索引、矿山停产/复产事件时间线（公司公告优先于媒体转引）。</p>
+    </div>
+    <div class="card">
+      <span class="btag plan">触发条件 B · 氧化铝价格异动</span>
+      <h3 style="color:var(--text);margin:8px 0 4px">氧化铝价短期大幅波动或利润极端</h3>
+      <p class="lead" style="margin:0">展开内容：氧化铝运行产能周/月度变化、现货升贴水与区域价差、电解铝成本被动抬升测算（测算入 estimate 表）。</p>
+    </div>
+    <div class="card">
+      <span class="btag plan">触发条件 C · 成本传导</span>
+      <h3 style="color:var(--text);margin:8px 0 4px">电解铝吨铝利润被成本挤压</h3>
+      <p class="lead" style="margin:0">联动位置：回到「电解铝 · 国内供给」与「行业和公司」页，看吨铝成本/利润在公司间的分化（高成本与一体化公司的差异）。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,326 @@
+{
+  "phase": "Phase 1 schema + backfill + paired triggers",
+  "datapoint_total": 1718,
+  "region_280_rows": 280,
+  "capImpact_rows": 52,
+  "baseline_28groups_equivalent": true,
+  "fk_violations": 0,
+  "secondary_usable_violations": 0,
+  "p1_triggers_installed": 10,
+  "total_triggers": 18,
+  "views_count": 14,
+  "country_rows": 26,
+  "asset_rows": 21,
+  "asset_alias_rows": 54,
+  "asset_alias_confirmed": 10,
+  "region_module_rows": 7,
+  "usgs_2025_paired_countries": 11,
+  "curCap_national_anchor_countries": 32,
+  "supply_event_rows": 131,
+  "datapoint_linked_asset": 35,
+  "datapoint_linked_event": 144,
+  "datapoint_series_key_set": 32,
+  "source_locator_rows": 0,
+  "tk_stats": [
+    {
+      "tonnage_kind": "realized_delta",
+      "row_count": 2,
+      "sum_value": -49.1,
+      "ids": [
+        1379,
+        1570
+      ]
+    },
+    {
+      "tonnage_kind": "ongoing_nominal",
+      "row_count": 4,
+      "sum_value": 107.9,
+      "ids": [
+        1376,
+        1467,
+        1468,
+        1593
+      ]
+    },
+    {
+      "tonnage_kind": "stock_base",
+      "row_count": 2,
+      "sum_value": -43.7,
+      "ids": [
+        1380,
+        1500
+      ]
+    },
+    {
+      "tonnage_kind": "snapshot_shock",
+      "row_count": 3,
+      "sum_value": -206.76,
+      "ids": [
+        1424,
+        1425,
+        1426
+      ]
+    },
+    {
+      "tonnage_kind": "in_shell",
+      "row_count": 5,
+      "sum_value": 140.5,
+      "ids": [
+        1472,
+        1473,
+        1474,
+        1497,
+        1498
+      ]
+    },
+    {
+      "tonnage_kind": "conditional_future",
+      "row_count": 7,
+      "sum_value": 550.7,
+      "ids": [
+        1377,
+        1378,
+        1427,
+        1469,
+        1470,
+        1496,
+        1529
+      ]
+    },
+    {
+      "tonnage_kind": null,
+      "row_count": 29,
+      "sum_value": null
+    }
+  ],
+  "country_fix_count": 24,
+  "country_fixes": [
+    {
+      "id": 1385,
+      "fact_key": "cappol:europe:9",
+      "old_country_code": "BR",
+      "new_country_code": null,
+      "label": "欧盟 CBAM 正式机制生效（间接影响产能经济性）"
+    },
+    {
+      "id": 1386,
+      "fact_key": "event:europe:0",
+      "old_country_code": "BH",
+      "new_country_code": "FR",
+      "label": "Alba 拟收购法国 Aluminium Dunkerque 获欧委会 FSR 审查批准，交易仍未交"
+    },
+    {
+      "id": 1389,
+      "fact_key": "event:europe:3",
+      "old_country_code": "BR",
+      "new_country_code": null,
+      "label": "CBAM 下游商品扩围提案 COM(2025) 989 程序状态仍为 Ongoing（欧洲议会已通过"
+    },
+    {
+      "id": 1393,
+      "fact_key": "event:europe:7",
+      "old_country_code": "BH",
+      "new_country_code": "FR",
+      "label": "Alba 签约拟以约 22 亿美元企业价值收购 AIP 旗下 Aluminium Dunkerque"
+    },
+    {
+      "id": 1397,
+      "fact_key": "event:europe:11",
+      "old_country_code": "BR",
+      "new_country_code": null,
+      "label": "CBAM 正式机制生效：铝等六大行业进口纳入证书购买/缴销与报告义务（衔接 EU ETS 免费配额至"
+    },
+    {
+      "id": 1436,
+      "fact_key": "event:gcc:4",
+      "old_country_code": "IR",
+      "new_country_code": "BH",
+      "label": "Alba 确认厂区 3-28 遭伊朗袭击（2 名员工轻伤），正在评估设施受损程度"
+    },
+    {
+      "id": 1496,
+      "fact_key": "cappol:northAmerica:0",
+      "old_country_code": "AE",
+      "new_country_code": "US",
+      "label": "EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂"
+    },
+    {
+      "id": 1511,
+      "fact_key": "event:northAmerica:8",
+      "old_country_code": "AE",
+      "new_country_code": "US",
+      "label": "EGA（60%）与 Century（40%）签署 Inola 75 万吨/年冶炼厂联合开发协议"
+    },
+    {
+      "id": 1531,
+      "fact_key": "cappol:southAmerica:2",
+      "old_country_code": "MZ",
+      "new_country_code": "BR",
+      "label": "Alcoa 收购 South32 铝价值链资产（含 Alumar 电解 40% 权益，不含 Moza"
+    },
+    {
+      "id": 1535,
+      "fact_key": "cappol:southAmerica:6",
+      "old_country_code": "US",
+      "new_country_code": null,
+      "label": "美国对铝及铝制品进口关税由 25% 上调至 50%，持续影响南美铝出口流向"
+    },
+    {
+      "id": 1539,
+      "fact_key": "event:southAmerica:3",
+      "old_country_code": "MZ",
+      "new_country_code": null,
+      "label": "South32 股东大会批准向 Alcoa 出售铝价值链资产（不含 Mozal）"
+    },
+    {
+      "id": 1541,
+      "fact_key": "event:southAmerica:5",
+      "old_country_code": "US",
+      "new_country_code": "VE",
+      "label": "2024 矿产年鉴委内瑞拉卷：设施产能 Alcasa 17 万吨（Inactive）、Venalum"
+    },
+    {
+      "id": 1542,
+      "fact_key": "event:southAmerica:6",
+      "old_country_code": "US",
+      "new_country_code": "BR",
+      "label": "2024 矿产年鉴巴西卷：2024 原铝产量 1,100,000e t；设施表列 Albras 46"
+    },
+    {
+      "id": 1547,
+      "fact_key": "event:southAmerica:11",
+      "old_country_code": "US",
+      "new_country_code": "BR",
+      "label": "MCS 2026 铝分册：巴西 2025e 产量 1,200 kt、年末产能 1,280 kt（20"
+    },
+    {
+      "id": 1376,
+      "fact_key": "cappol:europe:0",
+      "old_country_code": null,
+      "new_country_code": "SK",
+      "label": "Slovalco 首批 7.5 万吨闲置产能重启（1 亿欧元投资）"
+    },
+    {
+      "id": 1377,
+      "fact_key": "cappol:europe:1",
+      "old_country_code": null,
+      "new_country_code": "SK",
+      "label": "Slovalco 剩余闲置产能远期重启"
+    },
+    {
+      "id": 1378,
+      "fact_key": "cappol:europe:2",
+      "old_country_code": null,
+      "new_country_code": "RU",
+      "label": "Taishet 冶炼厂二期（第二阶段）新建项目"
+    },
+    {
+      "id": 1470,
+      "fact_key": "cappol:asiaExCn:3",
+      "old_country_code": null,
+      "new_country_code": "ID",
+      "label": "KAI 远期由 50 万吨扩至 150 万吨/年（本行只计增量 100）"
+    },
+    {
+      "id": 1473,
+      "fact_key": "cappol:asiaExCn:6",
+      "old_country_code": null,
+      "new_country_code": "ID",
+      "label": "KAI 北加里曼丹一期 50 万吨/年调试爬坡（装机内规模）"
+    },
+    {
+      "id": 1474,
+      "fact_key": "cappol:asiaExCn:7",
+      "old_country_code": null,
+      "new_country_code": "ID",
+      "label": "HCAI Morowali 厂 48 万吨/年装机（LME 公告口径，补原稿漏计）"
+    },
+    {
+      "id": 1497,
+      "fact_key": "cappol:northAmerica:1",
+      "old_country_code": null,
+      "new_country_code": "CA",
+      "label": "Rio Tinto AP60 扩建新增 96 台槽原铝产能（爬坡中）"
+    },
+    {
+      "id": 1498,
+      "fact_key": "cappol:northAmerica:2",
+      "old_country_code": null,
+      "new_country_code": "CA",
+      "label": "Rio Tinto Arvida 老电解车间逐步关停（项目整体口径）"
+    },
+    {
+      "id": 1500,
+      "fact_key": "cappol:northAmerica:4",
+      "old_country_code": null,
+      "new_country_code": "US",
+      "label": "Century Hawesville 冶炼厂出售给 TeraWulf 关联方改建数据中心"
+    },
+    {
+      "id": 1593,
+      "fact_key": "cappol:oceania:0",
+      "old_country_code": null,
+      "new_country_code": "NZ",
+      "label": "Tiwai Point Line 4 重启：签 3.5 年 50 MW 电力协议（冬季降至 25 M"
+    }
+  ],
+  "power_price_fixes": [
+    {
+      "id": 1368,
+      "old_country_code": null,
+      "new_country_code": "DE",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1369,
+      "old_country_code": null,
+      "new_country_code": "RO",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1370,
+      "old_country_code": null,
+      "new_country_code": "IT",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1371,
+      "old_country_code": null,
+      "new_country_code": null,
+      "old_entity_level": "country",
+      "new_entity_level": "region"
+    },
+    {
+      "id": 1372,
+      "old_country_code": null,
+      "new_country_code": "NL",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1373,
+      "old_country_code": null,
+      "new_country_code": "ES",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1374,
+      "old_country_code": null,
+      "new_country_code": "FR",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    },
+    {
+      "id": 1375,
+      "old_country_code": null,
+      "new_country_code": "NO",
+      "old_entity_level": "country",
+      "new_entity_level": "country"
+    }
+  ],
+  "country_level_region_mismatch_rows": []
+}

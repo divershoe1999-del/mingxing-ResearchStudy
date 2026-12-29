@@ -1,0 +1,1335 @@
+{
+  "generated_at": "2026-12-29T15:09:39",
+  "phase": "Phase 0 read-only inventory",
+  "counts": {
+    "base_tables": 6,
+    "all_sqlite_tables_excl_internal": 6,
+    "views": 14,
+    "v_os_views": 11,
+    "triggers": 8
+  },
+  "contract_checks": {
+    "six_base_tables_present": true,
+    "view_total_count": 14,
+    "v_os_view_count": 11,
+    "non_v_os_views": [
+      "v_caliber_conflict",
+      "v_estimate_gap",
+      "v_untraced"
+    ],
+    "view_total_is_14": true,
+    "trigger_count": 8,
+    "trigger_pairs": [
+      "trg_dp_block_untraced",
+      "trg_dp_block_untraced_upd",
+      "trg_dp_os_output_form_ins",
+      "trg_dp_os_output_form_upd",
+      "trg_dp_time_dims_ins",
+      "trg_dp_time_dims_upd",
+      "trg_dp_ytd_guard_ins",
+      "trg_dp_ytd_guard_upd"
+    ],
+    "ux_datapoint_fact_key_present": true,
+    "ux_datapoint_fact_key_unique": true
+  },
+  "tables": {
+    "datapoint": {
+      "sql": "CREATE TABLE datapoint (\n  id          INTEGER PRIMARY KEY,\n  metric_id   TEXT NOT NULL REFERENCES metric(id),\n  source_id   INTEGER NOT NULL REFERENCES source(id),\n  value       REAL,\n  value_text  TEXT,                      -- 非数值型（政策表述、进度描述）\n  unit        TEXT,\n  period      TEXT NOT NULL,             -- 时点 / 区间：'2026-10' / '2027E' / '2026Q3' / '2026-11-19'\n  period_type TEXT,                      -- 时点 | 年度 | 累计 | 预测\n  caliber     TEXT NOT NULL,             -- 这一条数据的口径（怎么定义的）\n  origin      TEXT NOT NULL CHECK (origin IN ('tool','report','official')),\n  usable      INTEGER NOT NULL DEFAULT 0 CHECK (usable IN (0,1)),\n  unverified  TEXT,                      -- usable=0 的原因（如\"研报转引，未追溯到 SMM 原始序列\"）\n  confidence  TEXT,                      -- 高 / 中 / 低 + 理由\n  added_on    TEXT NOT NULL,\n  -- ===== 2026-12-29 第二步规则层：可空维度列（国内旧数据保持 NULL，完全兼容） =====\n  region_code TEXT,                      -- IAI 区域/列键（europe/gcc/.../unrep/cn_iai/overseas），筛选不再靠 caliber 前缀\n  country_code TEXT,                     -- 国家 ISO-2（US/CA/BR/ZA...）\n  entity_level TEXT CHECK (entity_level IS NULL OR entity_level IN ('region','country','company','plant')),\n  scope_basis TEXT,                      -- 口径基础：ia_reported / usgs_est / usgs_reported / plant_100 / equity / company_total ...\n  product_form TEXT CHECK (product_form IS NULL OR product_form IN ('primary_aluminium','cast_metal','net_finished','shipments','finished_aluminium')),\n  time_kind TEXT CHECK (time_kind IS NULL OR time_kind IN ('month','ytd','half_year','quarter','calendar_year','fiscal_year','as_of','unspecified')),\n  is_partial INTEGER CHECK (is_partial IS NULL OR is_partial IN (0,1)),  -- 1=非完整周期（如 1—11 月 YTD），0=完整周期\n  period_start TEXT,                     -- 规范起始 YYYY-MM（或 YYYY-MM-DD）\n  period_end TEXT,                       -- 规范结束 YYYY-MM（或 YYYY-MM-DD）\n  display_period TEXT,                   -- 页面展示用期间原文（如 '2026 年 1—11 月'），与规范 period 分离\n  measure_kind TEXT CHECK (measure_kind IS NULL OR measure_kind IN ('output','output_yoy','cap_nameplate','cap_operating','plan_cap','guidance','impact_delta','ratio','price','qualitative')),\n  ratio_kind TEXT,                       -- 比例物理类型（pots_restart / capacity_load / output_to_cap / guidance_achievement / unlimited_share / yoy_retention）\n  additivity_group TEXT,                 -- 影响表互斥加总分组名（替代 period_type 里混存分组名）\n  record_type TEXT,                      -- 记录子类型（curOut / usgsCompare / 事件记录 / 产能说明 等，供导出还原与筛选）\n  in_current_cap INTEGER CHECK (in_current_cap IS NULL OR in_current_cap IN (0,1)),  -- 规划项是否已计入现有装机\n  value_high REAL,                       -- 区间指引上限（如 Ma'aden 95—102 的上限 102）\n  fact_key TEXT,                         -- ★ 事实全局唯一键：同一事实跨指标只允许存在一行\n  color_seg_json TEXT,                   -- 产能国家柱色段键值 JSON（配合 json_each 在 SQL 视图里校验加总闭合）\n  extra_json TEXT                        -- 原展示行小字典 JSON（仅保留文字/标签/附注，供导出器无损还原展示结构；规则数值一律读正式列）\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "metric_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "source_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "value",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "value_text",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "unit",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "period",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "period_type",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "caliber",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "origin",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "usable",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "unverified",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "confidence",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 13,
+          "name": "added_on",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 14,
+          "name": "region_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 15,
+          "name": "country_code",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 16,
+          "name": "entity_level",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 17,
+          "name": "scope_basis",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 18,
+          "name": "product_form",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 19,
+          "name": "time_kind",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 20,
+          "name": "is_partial",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 21,
+          "name": "period_start",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 22,
+          "name": "period_end",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 23,
+          "name": "display_period",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 24,
+          "name": "measure_kind",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 25,
+          "name": "ratio_kind",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 26,
+          "name": "additivity_group",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 27,
+          "name": "record_type",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 28,
+          "name": "in_current_cap",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 29,
+          "name": "value_high",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 30,
+          "name": "fact_key",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 31,
+          "name": "color_seg_json",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 32,
+          "name": "extra_json",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "source",
+          "from": "source_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "metric",
+          "from": "metric_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_dp_source",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "cols": [
+            "source_id"
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "idx_dp_metric",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "cols": [
+            "metric_id",
+            "period"
+          ]
+        },
+        {
+          "seq": 2,
+          "name": "ux_datapoint_fact_key",
+          "unique": 1,
+          "origin": "c",
+          "partial": 1,
+          "cols": [
+            "fact_key"
+          ]
+        }
+      ]
+    },
+    "estimate": {
+      "sql": "CREATE TABLE estimate (\n  id           INTEGER PRIMARY KEY,\n  metric_id    TEXT NOT NULL REFERENCES metric(id),\n  period       TEXT NOT NULL,\n  value        REAL,\n  low          REAL,                     -- 区间下限\n  high         REAL,                     -- 区间上限\n  unit         TEXT,\n  formula      TEXT NOT NULL,            -- 算式\n  assumptions  TEXT NOT NULL,            -- 假设，逐条写\n  inputs       TEXT,                     -- 用到的 datapoint id 列表（JSON 数组）\n  hint_level   INTEGER,                  -- 用了第几级提示 0-3；NULL = 未用提示\n  answered_on  TEXT NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "metric_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "period",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "value",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "low",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "high",
+          "type": "REAL",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "unit",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "formula",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "assumptions",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "inputs",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "hint_level",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "answered_on",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "metric",
+          "from": "metric_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_est_metric",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "cols": [
+            "metric_id",
+            "period"
+          ]
+        }
+      ]
+    },
+    "metric": {
+      "sql": "CREATE TABLE metric (\n  id            TEXT PRIMARY KEY,        -- 'cn.supply.capacity.operating'\n  node_id       TEXT NOT NULL REFERENCES node(id),\n  name          TEXT NOT NULL,\n  unit          TEXT,\n  definition    TEXT NOT NULL,           -- 是什么\n  why           TEXT,                    -- 为什么看\n  caliber_risk  TEXT,                    -- 常见口径分歧（不同源为什么对不上）\n  common_source TEXT,                    -- 常见来源（机构 / 数据库）\n  freq          TEXT,                    -- 更新频率：日 / 周 / 月 / 季 / 年 / 不定期\n  report_ref    TEXT,                    -- 原文位置\n  sort          INTEGER NOT NULL DEFAULT 0\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "node_id",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "unit",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "definition",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "why",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "caliber_risk",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "common_source",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "freq",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "report_ref",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "sort",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "node",
+          "from": "node_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_metric_node",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "cols": [
+            "node_id"
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_metric_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "cols": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "node": {
+      "sql": "CREATE TABLE node (\n  id          TEXT PRIMARY KEY,          -- 'cn.supply.capacity'\n  parent_id   TEXT REFERENCES node(id),\n  level       INTEGER NOT NULL,          -- 0 全球 / 1 区域 / 2 供需 / 3 主题\n  region      TEXT,                      -- cn | overseas | global | NULL(L0)\n  side        TEXT,                      -- supply | demand | summary\n  chain       TEXT,                      -- 产业链环节：bauxite | alumina | aluminum | price | company（网页产业链视图标签）\n  name        TEXT NOT NULL,\n  note        TEXT,                      -- 这个节点在论证里承担什么角色\n  report_ref  TEXT,                      -- 架构出处（研报 + 页码）—— 架构本身也要有出处\n  gap         TEXT,                      -- 若原文该部分未获取，写明缺口\n  sort        INTEGER NOT NULL DEFAULT 0\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "parent_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "level",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "region",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "side",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "chain",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "name",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "report_ref",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "gap",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "sort",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": "0",
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "node",
+          "from": "parent_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": [
+        {
+          "seq": 0,
+          "name": "idx_node_parent",
+          "unique": 0,
+          "origin": "c",
+          "partial": 0,
+          "cols": [
+            "parent_id"
+          ]
+        },
+        {
+          "seq": 1,
+          "name": "sqlite_autoindex_node_1",
+          "unique": 1,
+          "origin": "pk",
+          "partial": 0,
+          "cols": [
+            "id"
+          ]
+        }
+      ]
+    },
+    "source": {
+      "sql": "CREATE TABLE source (\n  id           INTEGER PRIMARY KEY,\n  org          TEXT NOT NULL,            -- 机构\n  title        TEXT NOT NULL,\n  pub_date     TEXT,                     -- 发布日期 YYYY-MM-DD\n  url          TEXT NOT NULL,            -- 链接（NOT NULL：没有链接的来源不入库）\n  access_way   TEXT NOT NULL,            -- 获取方式：广发投研平台 / 官网 / API / 交易所 / Wind / iFinD\n  source_type  TEXT,                     -- 研报 / 官方统计 / 第三方数据商 / 交易所 / 行情终端 / 媒体\n  tier         TEXT NOT NULL DEFAULT 'secondary'\n               CHECK (tier IN ('primary','secondary')),\n  upstream     TEXT,                     -- 二手来源声称的原始出处（\"引 SMM\" / \"引 ALD\" / \"引统计局\"）\n  upstream_url TEXT,                     -- 追溯到的原始链接（追溯完成后填）\n  traced_on    TEXT,                     -- 追溯完成日期\n  note         TEXT,\n  added_on     TEXT NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "org",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "title",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "pub_date",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "url",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "access_way",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "source_type",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "tier",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": "'secondary'",
+          "pk": 0
+        },
+        {
+          "cid": 8,
+          "name": "upstream",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 9,
+          "name": "upstream_url",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 10,
+          "name": "traced_on",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 11,
+          "name": "note",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 12,
+          "name": "added_on",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [],
+      "indexes": []
+    },
+    "viewpoint": {
+      "sql": "CREATE TABLE viewpoint (\n  id          INTEGER PRIMARY KEY,\n  source_id   INTEGER NOT NULL REFERENCES source(id),\n  node_id     TEXT REFERENCES node(id),\n  target      TEXT,                      -- 标的 / 主题\n  claim       TEXT NOT NULL,\n  support_dp  TEXT,                      -- 支撑数据点 id（JSON 数组）\n  my_comment  TEXT,                      -- 我的评价\n  added_on    TEXT NOT NULL\n)",
+      "columns": [
+        {
+          "cid": 0,
+          "name": "id",
+          "type": "INTEGER",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 1
+        },
+        {
+          "cid": 1,
+          "name": "source_id",
+          "type": "INTEGER",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 2,
+          "name": "node_id",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 3,
+          "name": "target",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 4,
+          "name": "claim",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 5,
+          "name": "support_dp",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 6,
+          "name": "my_comment",
+          "type": "TEXT",
+          "notnull": 0,
+          "dflt_value": null,
+          "pk": 0
+        },
+        {
+          "cid": 7,
+          "name": "added_on",
+          "type": "TEXT",
+          "notnull": 1,
+          "dflt_value": null,
+          "pk": 0
+        }
+      ],
+      "foreign_keys": [
+        {
+          "id": 0,
+          "seq": 0,
+          "table": "node",
+          "from": "node_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        },
+        {
+          "id": 1,
+          "seq": 0,
+          "table": "source",
+          "from": "source_id",
+          "to": "id",
+          "on_update": "NO ACTION",
+          "on_delete": "NO ACTION",
+          "match": "NONE"
+        }
+      ],
+      "indexes": []
+    }
+  },
+  "views": {
+    "v_caliber_conflict": {
+      "sql": "CREATE VIEW v_caliber_conflict AS\nSELECT d.metric_id,\n       m.name  AS metric,\n       d.period,\n       s.org,\n       d.value,\n       d.unit,\n       d.caliber,\n       s.url\nFROM datapoint d\nJOIN metric m ON m.id = d.metric_id\nJOIN source s ON s.id = d.source_id\nORDER BY d.metric_id, d.period, s.org",
+      "columns": [
+        "metric_id",
+        "metric",
+        "period",
+        "org",
+        "value",
+        "unit",
+        "caliber",
+        "url"
+      ],
+      "row_count": 1718
+    },
+    "v_estimate_gap": {
+      "sql": "CREATE VIEW v_estimate_gap AS\nSELECT e.metric_id,\n       m.name AS metric,\n       e.period,\n       e.value  AS my_value,\n       e.low, e.high,\n       d.value  AS report_value,\n       s.org    AS report_org,\n       (e.value - d.value) AS gap,\n       e.hint_level\nFROM estimate e\nJOIN metric m   ON m.id = e.metric_id\nLEFT JOIN datapoint d ON d.metric_id = e.metric_id\n                     AND d.period    = e.period\n                     AND d.origin    = 'report'\nLEFT JOIN source s    ON s.id = d.source_id",
+      "columns": [
+        "metric_id",
+        "metric",
+        "period",
+        "my_value",
+        "low",
+        "high",
+        "report_value",
+        "report_org",
+        "gap",
+        "hint_level"
+      ],
+      "row_count": 4
+    },
+    "v_os_cap_impact_summary": {
+      "sql": "CREATE VIEW v_os_cap_impact_summary AS\nSELECT region_code, additivity_group AS grp,\n       MIN(id) AS first_id,\n       COUNT(*) AS row_count,\n       SUM(CASE WHEN value IS NOT NULL THEN 1 ELSE 0 END) AS numeric_count,\n       ROUND(SUM(value), 4) AS sum_value,\n       CASE WHEN SUM(value) IS NOT NULL THEN printf('%.10g', ROUND(SUM(value), 4)) ELSE '—' END AS display_subtotal,\n       '本组数值行加总（共 ' || CAST(SUM(CASE WHEN value IS NOT NULL THEN 1 ELSE 0 END) AS TEXT) || ' 行带数字）' AS display_caption,\n       ROUND(SUM(CASE WHEN value<0 THEN value END), 4) AS neg_sum,\n       ROUND(SUM(CASE WHEN value>0 THEN value END), 4) AS pos_sum\nFROM datapoint\nWHERE metric_id='os.supply.region.capImpact' AND usable=1 AND additivity_group IS NOT NULL\nGROUP BY region_code, additivity_group\nORDER BY region_code, first_id",
+      "columns": [
+        "region_code",
+        "grp",
+        "first_id",
+        "row_count",
+        "numeric_count",
+        "sum_value",
+        "display_subtotal",
+        "display_caption",
+        "neg_sum",
+        "pos_sum"
+      ],
+      "row_count": 28
+    },
+    "v_os_cap_stack": {
+      "sql": "CREATE VIEW v_os_cap_stack AS\nSELECT d.id AS dp_id, d.region_code, d.country_code, d.display_period AS asof_display, d.value AS built_value, d.value_text AS built_text,\n       ROUND(SUM(CAST(j.value AS REAL)), 4) AS seg_sum,\n       ROUND(d.value - SUM(CAST(j.value AS REAL)), 4) AS unsplit_residual,\n       CASE WHEN d.value - SUM(CAST(j.value AS REAL)) > 0.05 THEN ROUND(d.value - SUM(CAST(j.value AS REAL)), 2) ELSE 0 END AS grey_segment_value,\n       CASE WHEN SUM(CAST(j.value AS REAL)) > d.value + 0.051 THEN 1 ELSE 0 END AS overlap_error\nFROM datapoint d\nJOIN json_each(d.color_seg_json) j\nWHERE d.metric_id='os.supply.region.builtCap' AND d.record_type='curCap'\n  AND d.color_seg_json IS NOT NULL AND d.color_seg_json <> '{}'\nGROUP BY d.id\nUNION ALL\nSELECT d.id, d.region_code, d.country_code, d.display_period, d.value, d.value_text,\n       0.0, d.value, CASE WHEN d.value > 0.05 THEN ROUND(d.value, 2) ELSE 0 END, 0\nFROM datapoint d\nWHERE d.metric_id='os.supply.region.builtCap' AND d.record_type='curCap'\n  AND (d.color_seg_json IS NULL OR d.color_seg_json = '{}')",
+      "columns": [
+        "dp_id",
+        "region_code",
+        "country_code",
+        "asof_display",
+        "built_value",
+        "built_text",
+        "seg_sum",
+        "unsplit_residual",
+        "grey_segment_value",
+        "overlap_error"
+      ],
+      "row_count": 32
+    },
+    "v_os_iai_monthly": {
+      "sql": "CREATE VIEW v_os_iai_monthly AS\nSELECT d.period AS period, CAST(substr(d.period,1,4) AS INTEGER) AS y, CAST(substr(d.period,6,2) AS INTEGER) AS mm,\n       ROUND(SUM(CASE WHEN d.region_code='europe' THEN d.value END), 4) AS europe,\n       ROUND(SUM(CASE WHEN d.region_code='gcc' THEN d.value END), 4) AS gcc,\n       ROUND(SUM(CASE WHEN d.region_code='asiaExCn' THEN d.value END), 4) AS asiaExCn,\n       ROUND(SUM(CASE WHEN d.region_code='northAmerica' THEN d.value END), 4) AS northAmerica,\n       ROUND(SUM(CASE WHEN d.region_code='southAmerica' THEN d.value END), 4) AS southAmerica,\n       ROUND(SUM(CASE WHEN d.region_code='africa' THEN d.value END), 4) AS africa,\n       ROUND(SUM(CASE WHEN d.region_code='oceania' THEN d.value END), 4) AS oceania,\n       ROUND(SUM(CASE WHEN d.region_code='unrep' THEN d.value END), 4) AS unrep,\n       ROUND(SUM(CASE WHEN d.region_code='cn_iai' THEN d.value END), 4) AS cn_iai,\n       ROUND(SUM(CASE WHEN d.region_code IN ('europe','gcc','asiaExCn','northAmerica','southAmerica','africa','oceania') THEN d.value END), 4) AS overseas_ex_unrep,\n       ROUND(SUM(CASE WHEN d.region_code IN ('europe','gcc','asiaExCn','northAmerica','southAmerica','africa','oceania','unrep') THEN d.value END), 4) AS overseas_total,\n       ROUND(SUM(CASE WHEN d.region_code IN ('europe','gcc','asiaExCn','northAmerica','southAmerica','africa','oceania','unrep','cn_iai') THEN d.value END), 4) AS world_total\nFROM datapoint d\nWHERE d.usable=1 AND d.measure_kind='output' AND d.time_kind='month'\n  AND d.region_code IN ('europe','gcc','asiaExCn','northAmerica','southAmerica','africa','oceania','unrep','cn_iai')\nGROUP BY d.period\nORDER BY d.period",
+      "columns": [
+        "period",
+        "y",
+        "mm",
+        "europe",
+        "gcc",
+        "asiaExCn",
+        "northAmerica",
+        "southAmerica",
+        "africa",
+        "oceania",
+        "unrep",
+        "cn_iai",
+        "overseas_ex_unrep",
+        "overseas_total",
+        "world_total"
+      ],
+      "row_count": 95
+    },
+    "v_os_iai_monthly_cum": {
+      "sql": "CREATE VIEW v_os_iai_monthly_cum AS\nSELECT m.period, m.y, m.mm, m.overseas_total AS v_month,\n       (SELECT ROUND(SUM(m2.europe), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_europe,\n       (SELECT ROUND(SUM(p2.europe), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_europe,\n       (SELECT ROUND(SUM(m2.gcc), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_gcc,\n       (SELECT ROUND(SUM(p2.gcc), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_gcc,\n       (SELECT ROUND(SUM(m2.asiaExCn), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_asiaExCn,\n       (SELECT ROUND(SUM(p2.asiaExCn), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_asiaExCn,\n       (SELECT ROUND(SUM(m2.northAmerica), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_northAmerica,\n       (SELECT ROUND(SUM(p2.northAmerica), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_northAmerica,\n       (SELECT ROUND(SUM(m2.southAmerica), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_southAmerica,\n       (SELECT ROUND(SUM(p2.southAmerica), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_southAmerica,\n       (SELECT ROUND(SUM(m2.africa), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_africa,\n       (SELECT ROUND(SUM(p2.africa), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_africa,\n       (SELECT ROUND(SUM(m2.oceania), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_oceania,\n       (SELECT ROUND(SUM(p2.oceania), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_oceania,\n       (SELECT ROUND(SUM(m2.unrep), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_unrep,\n       (SELECT ROUND(SUM(p2.unrep), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_unrep,\n       (SELECT ROUND(SUM(m2.cn_iai), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_cn_iai,\n       (SELECT ROUND(SUM(p2.cn_iai), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_cn_iai,\n       (SELECT ROUND(SUM(m2.overseas_ex_unrep), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_overseas_ex_unrep,\n       (SELECT ROUND(SUM(p2.overseas_ex_unrep), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_overseas_ex_unrep,\n       (SELECT ROUND(SUM(m2.overseas_total), 6) FROM v_os_iai_monthly m2 WHERE m2.y=m.y AND m2.mm<=m.mm) AS cum_overseas_total,\n       (SELECT ROUND(SUM(p2.overseas_total), 6) FROM v_os_iai_monthly p2 WHERE p2.y=m.y-1 AND p2.mm<=m.mm) AS prev_cum_overseas_total\nFROM v_os_iai_monthly m\nORDER BY m.period",
+      "columns": [
+        "period",
+        "y",
+        "mm",
+        "v_month",
+        "cum_europe",
+        "prev_cum_europe",
+        "cum_gcc",
+        "prev_cum_gcc",
+        "cum_asiaExCn",
+        "prev_cum_asiaExCn",
+        "cum_northAmerica",
+        "prev_cum_northAmerica",
+        "cum_southAmerica",
+        "prev_cum_southAmerica",
+        "cum_africa",
+        "prev_cum_africa",
+        "cum_oceania",
+        "prev_cum_oceania",
+        "cum_unrep",
+        "prev_cum_unrep",
+        "cum_cn_iai",
+        "prev_cum_cn_iai",
+        "cum_overseas_ex_unrep",
+        "prev_cum_overseas_ex_unrep",
+        "cum_overseas_total",
+        "prev_cum_overseas_total"
+      ],
+      "row_count": 95
+    },
+    "v_os_iai_monthly_yoy": {
+      "sql": "CREATE VIEW v_os_iai_monthly_yoy AS\nSELECT m.period, m.y, m.mm,\n       m.europe AS europe,\n       ROUND((m.europe/p.europe - 1)*100, 1) AS yoy_europe,\n       m.gcc AS gcc,\n       ROUND((m.gcc/p.gcc - 1)*100, 1) AS yoy_gcc,\n       m.asiaExCn AS asiaExCn,\n       ROUND((m.asiaExCn/p.asiaExCn - 1)*100, 1) AS yoy_asiaExCn,\n       m.northAmerica AS northAmerica,\n       ROUND((m.northAmerica/p.northAmerica - 1)*100, 1) AS yoy_northAmerica,\n       m.southAmerica AS southAmerica,\n       ROUND((m.southAmerica/p.southAmerica - 1)*100, 1) AS yoy_southAmerica,\n       m.africa AS africa,\n       ROUND((m.africa/p.africa - 1)*100, 1) AS yoy_africa,\n       m.oceania AS oceania,\n       ROUND((m.oceania/p.oceania - 1)*100, 1) AS yoy_oceania,\n       m.unrep AS unrep,\n       ROUND((m.unrep/p.unrep - 1)*100, 1) AS yoy_unrep,\n       m.cn_iai AS cn_iai,\n       ROUND((m.cn_iai/p.cn_iai - 1)*100, 1) AS yoy_cn_iai,\n       m.overseas_ex_unrep AS overseas_ex_unrep,\n       ROUND((m.overseas_ex_unrep/p.overseas_ex_unrep - 1)*100, 1) AS yoy_overseas_ex_unrep,\n       m.overseas_total AS overseas_total,\n       ROUND((m.overseas_total/p.overseas_total - 1)*100, 1) AS yoy_overseas_total,\n       m.world_total AS world_total,\n       ROUND((m.world_total/p.world_total - 1)*100, 1) AS yoy_world_total\nFROM v_os_iai_monthly m\nLEFT JOIN v_os_iai_monthly p ON p.y = m.y - 1 AND p.mm = m.mm\nWHERE p.period IS NOT NULL\nORDER BY m.period",
+      "columns": [
+        "period",
+        "y",
+        "mm",
+        "europe",
+        "yoy_europe",
+        "gcc",
+        "yoy_gcc",
+        "asiaExCn",
+        "yoy_asiaExCn",
+        "northAmerica",
+        "yoy_northAmerica",
+        "southAmerica",
+        "yoy_southAmerica",
+        "africa",
+        "yoy_africa",
+        "oceania",
+        "yoy_oceania",
+        "unrep",
+        "yoy_unrep",
+        "cn_iai",
+        "yoy_cn_iai",
+        "overseas_ex_unrep",
+        "yoy_overseas_ex_unrep",
+        "overseas_total",
+        "yoy_overseas_total",
+        "world_total",
+        "yoy_world_total"
+      ],
+      "row_count": 83
+    },
+    "v_os_iai_period": {
+      "sql": "CREATE VIEW v_os_iai_period AS\nWITH yrs AS (\n    SELECT y, MAX(mm) AS upto FROM v_os_iai_monthly GROUP BY y\n),\ngrids AS (\n    SELECT y.y AS y, u.upto AS upto FROM yrs y CROSS JOIN (SELECT DISTINCT upto FROM yrs) u\n),\nagg AS (\n    SELECT g.y AS y, g.upto AS upto,\n       ROUND(SUM(b.europe), 4) AS europe,\n       ROUND(SUM(b.gcc), 4) AS gcc,\n       ROUND(SUM(b.asiaExCn), 4) AS asiaExCn,\n       ROUND(SUM(b.northAmerica), 4) AS northAmerica,\n       ROUND(SUM(b.southAmerica), 4) AS southAmerica,\n       ROUND(SUM(b.africa), 4) AS africa,\n       ROUND(SUM(b.oceania), 4) AS oceania,\n       ROUND(SUM(b.unrep), 4) AS unrep,\n       ROUND(SUM(b.cn_iai), 4) AS cn_iai,\n       ROUND(SUM(b.overseas_ex_unrep), 4) AS overseas_ex_unrep,\n       ROUND(SUM(b.overseas_total), 4) AS overseas_total,\n       ROUND(SUM(b.world_total), 4) AS world_total\n    FROM grids g\n    JOIN v_os_iai_monthly b ON b.y = g.y AND b.mm <= g.upto\n    GROUP BY g.y, g.upto\n)\nSELECT c.y AS year_int, CAST(c.y AS TEXT) AS year_str, c.upto AS upto,\n       CASE WHEN c.upto < 12 THEN 1 ELSE 0 END AS is_partial,\n       CASE WHEN c.upto < 12 THEN 'ytd' ELSE 'calendar_year' END AS time_kind,\n       CASE WHEN c.upto < 12 THEN CAST(c.y AS TEXT)||'-01/'||CAST(c.y AS TEXT)||'-'||printf('%02d', c.upto) ELSE CAST(c.y AS TEXT) END AS period_key,\n       CAST(c.y AS TEXT)||'-01' AS period_start,\n       CAST(c.y AS TEXT)||'-'||printf('%02d', c.upto) AS period_end,\n       CASE WHEN c.upto < 12 THEN CAST(c.y AS TEXT)||' 年 1—'||CAST(c.upto AS TEXT)||' 月' ELSE CAST(c.y AS TEXT) END AS display_period,\n       c.europe AS europe,\n       c.gcc AS gcc,\n       c.asiaExCn AS asiaExCn,\n       c.northAmerica AS northAmerica,\n       c.southAmerica AS southAmerica,\n       c.africa AS africa,\n       c.oceania AS oceania,\n       c.unrep AS unrep,\n       c.cn_iai AS cn_iai,\n       c.overseas_ex_unrep AS overseas_ex_unrep,\n       c.overseas_total AS overseas_total,\n       c.world_total AS world_total,\n       p.europe AS prev_europe,\n       p.gcc AS prev_gcc,\n       p.asiaExCn AS prev_asiaExCn,\n       p.northAmerica AS prev_northAmerica,\n       p.southAmerica AS prev_southAmerica,\n       p.africa AS prev_africa,\n       p.oceania AS prev_oceania,\n       p.unrep AS prev_unrep,\n       p.cn_iai AS prev_cn_iai,\n       p.overseas_ex_unrep AS prev_overseas_ex_unrep,\n       p.overseas_total AS prev_overseas_total,\n       p.world_total AS prev_world_total,\n       ROUND(c.europe - p.europe, 4) AS delta_europe,\n       ROUND(c.gcc - p.gcc, 4) AS delta_gcc,\n       ROUND(c.asiaExCn - p.asiaExCn, 4) AS delta_asiaExCn,\n       ROUND(c.northAmerica - p.northAmerica, 4) AS delta_northAmerica,\n       ROUND(c.southAmerica - p.southAmerica, 4) AS delta_southAmerica,\n       ROUND(c.africa - p.africa, 4) AS delta_africa,\n       ROUND(c.oceania - p.oceania, 4) AS delta_oceania,\n       ROUND(c.unrep - p.unrep, 4) AS delta_unrep,\n       ROUND(c.cn_iai - p.cn_iai, 4) AS delta_cn_iai,\n       ROUND(c.overseas_ex_unrep - p.overseas_ex_unrep, 4) AS delta_overseas_ex_unrep,\n       ROUND(c.overseas_total - p.overseas_total, 4) AS delta_overseas_total,\n       ROUND(c.world_total - p.world_total, 4) AS delta_world_total,\n       ROUND((c.europe/p.europe - 1)*100, 1) AS yoy_europe,\n       ROUND((c.gcc/p.gcc - 1)*100, 1) AS yoy_gcc,\n       ROUND((c.asiaExCn/p.asiaExCn - 1)*100, 1) AS yoy_asiaExCn,\n       ROUND((c.northAmerica/p.northAmerica - 1)*100, 1) AS yoy_northAmerica,\n       ROUND((c.southAmerica/p.southAmerica - 1)*100, 1) AS yoy_southAmerica,\n       ROUND((c.africa/p.africa - 1)*100, 1) AS yoy_africa,\n       ROUND((c.oceania/p.oceania - 1)*100, 1) AS yoy_oceania,\n       ROUND((c.unrep/p.unrep - 1)*100, 1) AS yoy_unrep,\n       ROUND((c.cn_iai/p.cn_iai - 1)*100, 1) AS yoy_cn_iai,\n       ROUND((c.overseas_ex_unrep/p.overseas_ex_unrep - 1)*100, 1) AS yoy_overseas_ex_unrep,\n       ROUND((c.overseas_total/p.overseas_total - 1)*100, 1) AS yoy_overseas_total,\n       ROUND((c.world_total/p.world_total - 1)*100, 1) AS yoy_world_total,\n       ROUND((c.europe/p.europe - 1)*100, 2) AS yoy_europe_2dp,\n       ROUND((c.gcc/p.gcc - 1)*100, 2) AS yoy_gcc_2dp,\n       ROUND((c.asiaExCn/p.asiaExCn - 1)*100, 2) AS yoy_asiaExCn_2dp,\n       ROUND((c.northAmerica/p.northAmerica - 1)*100, 2) AS yoy_northAmerica_2dp,\n       ROUND((c.southAmerica/p.southAmerica - 1)*100, 2) AS yoy_southAmerica_2dp,\n       ROUND((c.africa/p.africa - 1)*100, 2) AS yoy_africa_2dp,\n       ROUND((c.oceania/p.oceania - 1)*100, 2) AS yoy_oceania_2dp,\n       ROUND((c.unrep/p.unrep - 1)*100, 2) AS yoy_unrep_2dp,\n       ROUND((c.cn_iai/p.cn_iai - 1)*100, 2) AS yoy_cn_iai_2dp,\n       ROUND((c.overseas_ex_unrep/p.overseas_ex_unrep - 1)*100, 2) AS yoy_overseas_ex_unrep_2dp,\n       ROUND((c.overseas_total/p.overseas_total - 1)*100, 2) AS yoy_overseas_total_2dp,\n       ROUND((c.world_total/p.world_total - 1)*100, 2) AS yoy_world_total_2dp\nFROM yrs y\nJOIN agg c ON c.y = y.y AND c.upto = y.upto\nLEFT JOIN agg p ON p.y = c.y - 1 AND p.upto = c.upto\nORDER BY c.y",
+      "columns": [
+        "year_int",
+        "year_str",
+        "upto",
+        "is_partial",
+        "time_kind",
+        "period_key",
+        "period_start",
+        "period_end",
+        "display_period",
+        "europe",
+        "gcc",
+        "asiaExCn",
+        "northAmerica",
+        "southAmerica",
+        "africa",
+        "oceania",
+        "unrep",
+        "cn_iai",
+        "overseas_ex_unrep",
+        "overseas_total",
+        "world_total",
+        "prev_europe",
+        "prev_gcc",
+        "prev_asiaExCn",
+        "prev_northAmerica",
+        "prev_southAmerica",
+        "prev_africa",
+        "prev_oceania",
+        "prev_unrep",
+        "prev_cn_iai",
+        "prev_overseas_ex_unrep",
+        "prev_overseas_total",
+        "prev_world_total",
+        "delta_europe",
+        "delta_gcc",
+        "delta_asiaExCn",
+        "delta_northAmerica",
+        "delta_southAmerica",
+        "delta_africa",
+        "delta_oceania",
+        "delta_unrep",
+        "delta_cn_iai",
+        "delta_overseas_ex_unrep",
+        "delta_overseas_total",
+        "delta_world_total",
+        "yoy_europe",
+        "yoy_gcc",
+        "yoy_asiaExCn",
+        "yoy_northAmerica",
+        "yoy_southAmerica",
+        "yoy_africa",
+        "yoy_oceania",
+        "yoy_unrep",
+        "yoy_cn_iai",
+        "yoy_overseas_ex_unrep",
+        "yoy_overseas_total",
+        "yoy_world_total",
+        "yoy_europe_2dp",
+        "yoy_gcc_2dp",
+        "yoy_asiaExCn_2dp",
+        "yoy_northAmerica_2dp",
+        "yoy_southAmerica_2dp",
+        "yoy_africa_2dp",
+        "yoy_oceania_2dp",
+        "yoy_unrep_2dp",
+        "yoy_cn_iai_2dp",
+        "yoy_overseas_ex_unrep_2dp",
+        "yoy_overseas_total_2dp",
+        "yoy_world_total_2dp"
+      ],
+      "row_count": 8
+    },
+    "v_os_iai_vs_datapoint_check": {
+      "sql": "CREATE VIEW v_os_iai_vs_datapoint_check AS\nSELECT d.id AS dp_id, d.metric_id, d.region_code, d.period AS stored_period,\n       d.value AS stored_value, t.calc_value AS view_value, ROUND(d.value - t.calc_value, 4) AS diff\nFROM datapoint d\nJOIN (\n    SELECT d_inner.id AS id, p.period_key AS pkey,\n           CASE\n                WHEN d_inner.region_code='europe' THEN p.europe\n                WHEN d_inner.region_code='gcc' THEN p.gcc\n                WHEN d_inner.region_code='asiaExCn' THEN p.asiaExCn\n                WHEN d_inner.region_code='northAmerica' THEN p.northAmerica\n                WHEN d_inner.region_code='southAmerica' THEN p.southAmerica\n                WHEN d_inner.region_code='africa' THEN p.africa\n                WHEN d_inner.region_code='oceania' THEN p.oceania\n                WHEN d_inner.region_code='unrep' THEN p.unrep\n                WHEN d_inner.region_code='cn_iai' THEN p.cn_iai\n                WHEN d_inner.region_code='overseas' THEN p.overseas_total\n           END AS calc_value\n    FROM datapoint d_inner\n    JOIN v_os_iai_period p ON p.period_key = d_inner.period\n    WHERE d_inner.fact_key LIKE 'iai\\_p:%' ESCAPE '\\'\n      AND d_inner.usable=1 AND d_inner.measure_kind='output'\n      AND d_inner.unit='万吨'\n) t ON t.id = d.id\nWHERE t.calc_value IS NULL OR ABS(d.value - t.calc_value) > 0.051",
+      "columns": [
+        "dp_id",
+        "metric_id",
+        "region_code",
+        "stored_period",
+        "stored_value",
+        "view_value",
+        "diff"
+      ],
+      "row_count": 0
+    },
+    "v_os_iai_yoy_vs_datapoint_check": {
+      "sql": "CREATE VIEW v_os_iai_yoy_vs_datapoint_check AS\nSELECT d.id AS dp_id, d.metric_id, d.region_code, d.period AS stored_period,\n       d.value AS stored_value, t.calc_yoy AS view_yoy, ROUND(d.value - t.calc_yoy, 4) AS diff\nFROM datapoint d\nJOIN (\n    SELECT d_inner.id AS id,\n           CASE\n                WHEN d_inner.region_code='europe' THEN p.yoy_europe_2dp\n                WHEN d_inner.region_code='gcc' THEN p.yoy_gcc_2dp\n                WHEN d_inner.region_code='asiaExCn' THEN p.yoy_asiaExCn_2dp\n                WHEN d_inner.region_code='northAmerica' THEN p.yoy_northAmerica_2dp\n                WHEN d_inner.region_code='southAmerica' THEN p.yoy_southAmerica_2dp\n                WHEN d_inner.region_code='africa' THEN p.yoy_africa_2dp\n                WHEN d_inner.region_code='oceania' THEN p.yoy_oceania_2dp\n                WHEN d_inner.region_code='unrep' THEN p.yoy_unrep_2dp\n                WHEN d_inner.region_code='cn_iai' THEN p.yoy_cn_iai_2dp\n                WHEN d_inner.region_code='overseas' THEN p.yoy_overseas_total_2dp\n           END AS calc_yoy\n    FROM datapoint d_inner\n    JOIN v_os_iai_period p ON p.period_key = d_inner.period\n    WHERE d_inner.fact_key LIKE 'iai\\_yoy:%' ESCAPE '\\'\n      AND d_inner.usable=1 AND d_inner.measure_kind='output_yoy' AND d_inner.unit='%'\n) t ON t.id = d.id\nWHERE t.calc_yoy IS NOT NULL AND ABS(d.value - t.calc_yoy) > 0.06",
+      "columns": [
+        "dp_id",
+        "metric_id",
+        "region_code",
+        "stored_period",
+        "stored_value",
+        "view_yoy",
+        "diff"
+      ],
+      "row_count": 0
+    },
+    "v_os_quality_gate": {
+      "sql": "CREATE VIEW v_os_quality_gate AS\nSELECT id AS dp_id, 'non_primary_in_main_output' AS rule_code, metric_id, product_form AS detail\nFROM datapoint WHERE metric_id='os.supply.region.output' AND product_form IS NOT NULL AND product_form <> 'primary_aluminium'\nUNION ALL\nSELECT id, 'equity_in_main_output', metric_id, scope_basis\nFROM datapoint WHERE metric_id='os.supply.region.output' AND scope_basis = 'equity'\nUNION ALL\nSELECT id, 'iai_row_in_subpage_main_output', metric_id, fact_key\nFROM datapoint WHERE metric_id='os.supply.region.output' AND (fact_key LIKE 'iai\\_%' ESCAPE '\\' OR scope_basis LIKE 'ia\\_%' ESCAPE '\\')\nUNION ALL\nSELECT id, 'ytd_missing_partial_flag', metric_id, CAST(is_partial AS TEXT)\nFROM datapoint WHERE time_kind='ytd' AND is_partial <> 1\nUNION ALL\nSELECT id, 'partial_year_disguised_as_annual', metric_id, period_type\nFROM datapoint WHERE time_kind='ytd' AND period_type LIKE '年度%'\nUNION ALL\nSELECT id, 'impact_group_missing_or_in_period_type', metric_id, COALESCE(additivity_group, '(null)')\nFROM datapoint WHERE metric_id='os.supply.region.capImpact' AND (additivity_group IS NULL OR additivity_group = '' OR period_type = additivity_group)\nUNION ALL\nSELECT id, 'cap_overlap_segments_exceed_bar', metric_id, color_seg_json\nFROM datapoint WHERE id IN (SELECT dp_id FROM v_os_cap_stack WHERE overlap_error=1)\nUNION ALL\nSELECT id, 'iai_row_origin_not_tool', metric_id, origin\nFROM datapoint WHERE fact_key LIKE 'iai\\_%' ESCAPE '\\' AND origin <> 'tool'\nUNION ALL\nSELECT id, 'metric_unit_mismatch_wan_dun', metric_id, unit\nFROM datapoint WHERE (fact_key LIKE 'iai\\_m:%' OR fact_key LIKE 'iai\\_p:%') AND unit <> '万吨'",
+      "columns": [
+        "dp_id",
+        "rule_code",
+        "metric_id",
+        "detail"
+      ],
+      "row_count": 0
+    },
+    "v_os_region_metric_summary": {
+      "sql": "CREATE VIEW v_os_region_metric_summary AS\nSELECT COALESCE(region_code, 'untagged') AS region_code, metric_id, measure_kind, scope_basis, time_kind, unit,\n       COUNT(*) AS n_rows, COUNT(value) AS numeric_rows, ROUND(SUM(value), 4) AS sum_value\nFROM datapoint\nWHERE region_code IS NOT NULL\nGROUP BY region_code, metric_id, measure_kind, scope_basis, time_kind, unit\nORDER BY region_code, metric_id, scope_basis",
+      "columns": [
+        "region_code",
+        "metric_id",
+        "measure_kind",
+        "scope_basis",
+        "time_kind",
+        "unit",
+        "n_rows",
+        "numeric_rows",
+        "sum_value"
+      ],
+      "row_count": 168
+    },
+    "v_os_usgs_compare": {
+      "sql": "CREATE VIEW v_os_usgs_compare AS\nSELECT b.region_code, b.country_code, b.id AS cap_dp_id,\n       json_extract(b.extra_json, '$.country') AS country,\n       o.value AS out_value, b.value AS cap_value,\n       json_extract(b.extra_json, '$.note') AS note,\n       b.source_id AS cap_source_id,\n       CAST(json_extract(o.extra_json, '$.u_orig_idx') AS INTEGER) AS u_orig_idx\nFROM datapoint b\nJOIN datapoint o\n  ON o.metric_id='os.supply.region.output' AND o.region_code=b.region_code\n AND o.country_code=b.country_code AND o.scope_basis='usgs_est' AND o.period='2025'\n AND o.measure_kind='output' AND o.usable=1\nWHERE b.metric_id='os.supply.region.builtCap' AND b.record_type='usgsCompare' AND b.usable=1\nORDER BY b.id",
+      "columns": [
+        "region_code",
+        "country_code",
+        "cap_dp_id",
+        "country",
+        "out_value",
+        "cap_value",
+        "note",
+        "cap_source_id",
+        "u_orig_idx"
+      ],
+      "row_count": 11
+    },
+    "v_untraced": {
+      "sql": "CREATE VIEW v_untraced AS\nSELECT d.id AS dp_id,\n       m.name AS metric,\n       d.period, d.value, d.unit,\n       s.org, s.title, s.url,\n       s.upstream AS claimed_upstream,\n       d.unverified\nFROM datapoint d\nJOIN metric m ON m.id = d.metric_id\nJOIN source s ON s.id = d.source_id\nWHERE s.tier = 'secondary' AND s.upstream_url IS NULL\nORDER BY m.name, d.period",
+      "columns": [
+        "dp_id",
+        "metric",
+        "period",
+        "value",
+        "unit",
+        "org",
+        "title",
+        "url",
+        "claimed_upstream",
+        "unverified"
+      ],
+      "row_count": 65
+    }
+  },
+  "triggers": [
+    {
+      "name": "trg_dp_block_untraced",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_block_untraced\nBEFORE INSERT ON datapoint\nWHEN NEW.usable = 1\n AND (SELECT s.tier FROM source s WHERE s.id = NEW.source_id) = 'secondary'\n AND (SELECT s.upstream_url FROM source s WHERE s.id = NEW.source_id) IS NULL\nBEGIN\n  SELECT RAISE(ABORT, '违反来源纪律：二手来源（研报/媒体转述）未追溯到原始数据源，不得标记 usable=1');\nEND"
+    },
+    {
+      "name": "trg_dp_block_untraced_upd",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_block_untraced_upd\nBEFORE UPDATE ON datapoint\nWHEN NEW.usable = 1\n AND (SELECT s.tier FROM source s WHERE s.id = NEW.source_id) = 'secondary'\n AND (SELECT s.upstream_url FROM source s WHERE s.id = NEW.source_id) IS NULL\nBEGIN\n  SELECT RAISE(ABORT, '违反来源纪律：二手来源（研报/媒体转述）未追溯到原始数据源，不得标记 usable=1');\nEND"
+    },
+    {
+      "name": "trg_dp_os_output_form_ins",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_os_output_form_ins\nBEFORE INSERT ON datapoint\nWHEN NEW.metric_id = 'os.supply.region.output'\n AND NEW.product_form IS NOT NULL\n AND NEW.product_form <> 'primary_aluminium'\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：主产量指标 os.supply.region.output 仅允许液态原铝（product_form=primary_aluminium），铸金属/净成品/出货等须入 outputOtherForm');\nEND"
+    },
+    {
+      "name": "trg_dp_os_output_form_upd",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_os_output_form_upd\nBEFORE UPDATE ON datapoint\nWHEN NEW.metric_id = 'os.supply.region.output'\n AND NEW.product_form IS NOT NULL\n AND NEW.product_form <> 'primary_aluminium'\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：主产量指标 os.supply.region.output 仅允许液态原铝（product_form=primary_aluminium），铸金属/净成品/出货等须入 outputOtherForm');\nEND"
+    },
+    {
+      "name": "trg_dp_time_dims_ins",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_time_dims_ins\nBEFORE INSERT ON datapoint\nWHEN NEW.time_kind IS NOT NULL AND NEW.time_kind <> 'unspecified'\n AND (NEW.period_start IS NULL OR NEW.period_end IS NULL OR NEW.is_partial IS NULL)\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：声明了 time_kind 的数据点必须同时填写 period_start、period_end 与 is_partial');\nEND"
+    },
+    {
+      "name": "trg_dp_time_dims_upd",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_time_dims_upd\nBEFORE UPDATE ON datapoint\nWHEN NEW.time_kind IS NOT NULL AND NEW.time_kind <> 'unspecified'\n AND (NEW.period_start IS NULL OR NEW.period_end IS NULL OR NEW.is_partial IS NULL)\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：声明了 time_kind 的数据点必须同时填写 period_start、period_end 与 is_partial');\nEND"
+    },
+    {
+      "name": "trg_dp_ytd_guard_ins",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_ytd_guard_ins\nBEFORE INSERT ON datapoint\nWHEN NEW.time_kind = 'ytd' AND NEW.is_partial IS NOT 1\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：time_kind=ytd（年内累计未完整）必须 is_partial=1，禁止标为完整年度');\nEND"
+    },
+    {
+      "name": "trg_dp_ytd_guard_upd",
+      "table": "datapoint",
+      "sql": "CREATE TRIGGER trg_dp_ytd_guard_upd\nBEFORE UPDATE ON datapoint\nWHEN NEW.time_kind = 'ytd' AND NEW.is_partial IS NOT 1\nBEGIN\n  SELECT RAISE(ABORT, '规则约束：time_kind=ytd（年内累计未完整）必须 is_partial=1，禁止标为完整年度');\nEND"
+    }
+  ],
+  "indexes": [
+    {
+      "name": "idx_dp_metric",
+      "tbl_name": "datapoint",
+      "sql": "CREATE INDEX idx_dp_metric    ON datapoint(metric_id, period)"
+    },
+    {
+      "name": "idx_dp_source",
+      "tbl_name": "datapoint",
+      "sql": "CREATE INDEX idx_dp_source    ON datapoint(source_id)"
+    },
+    {
+      "name": "idx_est_metric",
+      "tbl_name": "estimate",
+      "sql": "CREATE INDEX idx_est_metric   ON estimate(metric_id, period)"
+    },
+    {
+      "name": "idx_metric_node",
+      "tbl_name": "metric",
+      "sql": "CREATE INDEX idx_metric_node  ON metric(node_id)"
+    },
+    {
+      "name": "idx_node_parent",
+      "tbl_name": "node",
+      "sql": "CREATE INDEX idx_node_parent  ON node(parent_id)"
+    },
+    {
+      "name": "sqlite_autoindex_metric_1",
+      "tbl_name": "metric",
+      "sql": null
+    },
+    {
+      "name": "sqlite_autoindex_node_1",
+      "tbl_name": "node",
+      "sql": null
+    },
+    {
+      "name": "ux_datapoint_fact_key",
+      "tbl_name": "datapoint",
+      "sql": "CREATE UNIQUE INDEX ux_datapoint_fact_key\nON datapoint(fact_key) WHERE fact_key IS NOT NULL"
+    }
+  ]
+}

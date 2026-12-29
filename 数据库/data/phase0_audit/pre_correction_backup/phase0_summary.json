@@ -1,0 +1,221 @@
+{
+  "phase": "Phase 0",
+  "generated_at": "2026-12-29T15:09:39",
+  "region_row_total": 280,
+  "row_conservation_check": true,
+  "curCap_metric_scope": "metric_id=os.supply.region.builtCap AND record_type=curCap → 32 行（若只按 record_type=curCap 全表筛会误中 operatingCap 5 行变成 37 行）",
+  "builtCap_43_split": {
+    "curCap": 32,
+    "usgsCompare": 11
+  },
+  "capImpact": {
+    "total": 52,
+    "numeric": 23,
+    "null_value": 29,
+    "in_current_cap_all_null": true
+  },
+  "capImpact_tk_proposal": [
+    {
+      "tonnage_kind": "realized_delta",
+      "row_count": 3,
+      "numeric_count": 3,
+      "sum_value": -74.3,
+      "ids": "1570, 1379, 1500"
+    },
+    {
+      "tonnage_kind": "ongoing_nominal",
+      "row_count": 4,
+      "numeric_count": 4,
+      "sum_value": 107.9,
+      "ids": "1467, 1468, 1376, 1593"
+    },
+    {
+      "tonnage_kind": "stock_base",
+      "row_count": 1,
+      "numeric_count": 1,
+      "sum_value": -18.5,
+      "ids": "1380"
+    },
+    {
+      "tonnage_kind": "snapshot_shock",
+      "row_count": 3,
+      "numeric_count": 3,
+      "sum_value": -206.76,
+      "ids": "1424, 1425, 1426"
+    },
+    {
+      "tonnage_kind": "in_shell",
+      "row_count": 5,
+      "numeric_count": 5,
+      "sum_value": 140.5,
+      "ids": "1472, 1473, 1474, 1497, 1498"
+    },
+    {
+      "tonnage_kind": "conditional_future",
+      "row_count": 7,
+      "numeric_count": 7,
+      "sum_value": 550.7,
+      "ids": "1469, 1470, 1377, 1378, 1427, 1496, 1529"
+    },
+    {
+      "tonnage_kind": "NULL（无吨数）",
+      "row_count": 29,
+      "numeric_count": 0,
+      "sum_value": null,
+      "ids": "1571, 1572, 1573, 1574, 1471, 1475, 1381, 1382, 1383, 1384, 1385, 1428, 1429, 1430, 1431, 1499, 1501, 1502, 1594, 1595, 1596, 1597, 1598, 1530, 1531, 1532, 1533, 1534, 1535"
+    }
+  ],
+  "planCap_overlap": {
+    "planCap_total": 14,
+    "duplicated_in_capImpact_pairs": 12,
+    "duplicated_sum_value": 674.6,
+    "non_cap_stocks_restart": {
+      "ids": [
+        1415,
+        1416
+      ],
+      "sum_value": 214.8,
+      "note": "EGA 150 + Qatalum 64.8 为存量复产，不是新建增量"
+    },
+    "naive_planCap_sum": 889.4
+  },
+  "country_code_null_in_capImpact": 19,
+  "country_code_null_in_curCap": 0,
+  "entity_level_company_count_280": 187,
+  "non_dominant_14": {
+    "count": 14,
+    "ids": [
+      1385,
+      1386,
+      1389,
+      1393,
+      1397,
+      1436,
+      1496,
+      1511,
+      1531,
+      1535,
+      1539,
+      1541,
+      1542,
+      1547
+    ],
+    "dual_countries_all_rows": 81
+  },
+  "powerPrice_null_country": {
+    "count": 8,
+    "eu27_row_id": 1371
+  },
+  "usgs_pair_check": {
+    "usgs_est_output_2025_countries": [
+      "AE",
+      "AU",
+      "BH",
+      "BR",
+      "CA",
+      "IN",
+      "IS",
+      "MY",
+      "NO",
+      "RU",
+      "US"
+    ],
+    "usgsCompare_cap_2025_countries": [
+      "AE",
+      "AU",
+      "BH",
+      "BR",
+      "CA",
+      "IN",
+      "IS",
+      "MY",
+      "NO",
+      "RU",
+      "US"
+    ],
+    "paired_both_usgs_2025": [
+      "AE",
+      "AU",
+      "BH",
+      "BR",
+      "CA",
+      "IN",
+      "IS",
+      "MY",
+      "NO",
+      "RU",
+      "US"
+    ],
+    "paired_both_usgs_2025_count": 11,
+    "curCap_also_year_2025_countries": [
+      "AR",
+      "CA",
+      "IN",
+      "MY",
+      "RU",
+      "SE",
+      "US"
+    ],
+    "curCap_not_2025_count": 25,
+    "other_myb_output_countries": [
+      "CM",
+      "EG",
+      "GH",
+      "IR",
+      "MZ",
+      "NZ",
+      "VE",
+      "ZA"
+    ],
+    "conclusion": "严格同年 USGS 产能(usgsCompare, 2025-12-31)与 USGS 产量(usgs_est, 2025)可在 comparison_year=2025 下干净配对 11 国；若改拿一手 curCap 配 2025 产量，curCap 仅 7 国时点年份为 2025（23 国为 2026），会产生大量「缺项」。建议：curCap 作各国最新一手时点产能独立列（标各自 asof），USGS 同年对照列用 usgsCompare 与 USGS 产量配对。"
+  },
+  "traceability": {
+    "region_280_missing_pub_date": 16,
+    "all_os_pct_metrics_total": 1394,
+    "all_os_pct_metrics_missing_pub_date": 1126,
+    "v_untraced_count": 65,
+    "secondary_and_usable_1": 0
+  },
+  "needs_manual_review_count_280": 40,
+  "capImpact_needs_review_count": 19,
+  "baseline28_groups": 28,
+  "hardcode_hits_count_build_os_view": 35,
+  "sha256_unchanged_all": true,
+  "sha256_before_after": {
+    "al.db": {
+      "before": "4507168c999736b30e5e2ba9451d61399e9f0f13a51839a808bdaddeb58ce219",
+      "after": "4507168c999736b30e5e2ba9451d61399e9f0f13a51839a808bdaddeb58ce219",
+      "unchanged": true
+    },
+    "os.html": {
+      "before": "3fe252532050245ac386ac4218a7c93c905dadb7110a40353f1c61821598e576",
+      "after": "3fe252532050245ac386ac4218a7c93c905dadb7110a40353f1c61821598e576",
+      "unchanged": true
+    },
+    "region.js": {
+      "before": "0985629e7c4a48224e143651c6c2d4d9967fca840866afeb5c661fc4d8c6c5cc",
+      "after": "0985629e7c4a48224e143651c6c2d4d9967fca840866afeb5c661fc4d8c6c5cc",
+      "unchanged": true
+    },
+    "regions.js": {
+      "before": "93d1726045e0bb6efdeca4dad94f0878454356dcdc4d2ec0ec48765f660410da",
+      "after": "93d1726045e0bb6efdeca4dad94f0878454356dcdc4d2ec0ec48765f660410da",
+      "unchanged": true
+    },
+    "os_view.js": {
+      "before": "902206c79bd032364430ba2a38a704922631974fb80603b5e2936ed83f95044e",
+      "after": "902206c79bd032364430ba2a38a704922631974fb80603b5e2936ed83f95044e",
+      "unchanged": true
+    },
+    "build_os_view.py": {
+      "before": "7641fcd40dbe5d6580b64403dae4cc6097eff21f7908b69efb037fb0fb597fc2",
+      "after": "7641fcd40dbe5d6580b64403dae4cc6097eff21f7908b69efb037fb0fb597fc2",
+      "unchanged": true
+    },
+    "os_rule_views.py": {
+      "before": "9ca7a5653434d6de3ccb893fb744f24de3f2706729d702e497af017859789056",
+      "after": "9ca7a5653434d6de3ccb893fb744f24de3f2706729d702e497af017859789056",
+      "unchanged": true
+    }
+  }
+}

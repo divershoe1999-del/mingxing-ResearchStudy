@@ -1,0 +1,253 @@
+/* =====================================================================
+   电解铝研究库 · 共享样式（国内 / 海外 / 首页）
+   配色沿用架构树页面：国内蓝 #2563eb，海外青 #0d9488，汇总紫 #7c3aed
+   涨跌按 A 股惯例：涨=红，跌=绿
+   ===================================================================== */
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --line:#e2e5ea; --line2:#eef0f3;
+  --text:#1d2530; --muted:#6b7684; --faint:#9aa3af;
+  --cn:#2563eb; --os:#0d9488; --gl:#7c3aed;
+  --up:#c0392b; --down:#1e8449;
+  --warn:#b7791f; --warnbg:#fdf6e7; --warnline:#f0e0bd;
+  --ok:#15803d; --okbg:#f0fdf4; --okline:#bbf7d0;
+  --block:#b42318; --blockbg:#fef3f2; --blockline:#fecdca;
+  --r:8px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--text);background:var(--bg);
+}
+a{color:var(--cn);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- 顶栏 + 导航 ---------- */
+header{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:8px 22px 0;position:sticky;top:0;z-index:20;
+}
+.hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.hd h1{font-size:16px;margin:0;font-weight:650}
+.hd .sub{color:var(--muted);font-size:12.5px}
+nav{display:flex;gap:2px;margin-top:6px}
+nav a{
+  padding:5px 12px;font-size:13px;color:var(--muted);
+  border:1px solid transparent;border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+}
+nav a:hover{color:var(--text);background:#f3f5f7;text-decoration:none}
+nav a.on{color:var(--text);background:var(--bg);border-color:var(--line);font-weight:600;margin-bottom:-1px}
+nav a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+.subnav{display:flex;gap:4px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line2);padding:5px 0 6px}
+.subnav .lb{font-size:11.5px;color:var(--faint);margin-right:4px}
+.subnav a{font-size:12px;color:var(--muted);padding:3px 9px;border-radius:5px;border:1px solid transparent}
+.subnav a:hover{background:#f3f5f7;color:var(--text);text-decoration:none}
+.subnav a.on{background:var(--os);color:#fff;font-weight:600}
+.subnav a.overview{border-color:var(--line);color:var(--text);font-weight:600}
+.subnav a.overview.on{background:var(--text);color:#fff;border-color:var(--text)}
+
+/* ---------- 布局 ---------- */
+main{max-width:1200px;margin:0 auto;padding:16px 20px 40px}
+section{margin-bottom:20px}
+h2{font-size:15.5px;margin:0 0 3px;font-weight:650;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+h2 .num{
+  font-size:11px;font-weight:600;color:#fff;background:var(--muted);
+  border-radius:5px;padding:1px 6px;letter-spacing:.5px;
+}
+h3{font-size:12.5px;color:var(--muted);margin:12px 0 6px;font-weight:650;letter-spacing:.4px}
+.lead{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+
+/* ---------- 标签 ---------- */
+.tag{font-size:11.5px;padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-weight:400}
+.tag.pri{color:var(--ok);background:var(--okbg);border-color:var(--okline)}
+.tag.sec{color:var(--block);background:var(--blockbg);border-color:var(--blockline)}
+.tag.cn{color:var(--cn);border-color:#c7d7f7;background:#f2f6fe}
+.tag.os{color:var(--os);border-color:#a7e3dc;background:#f0fbfa}
+
+/* ---------- 卡片 ---------- */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.card+.card{margin-top:10px}
+.grid{display:grid;gap:10px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* ---------- 提示框 ---------- */
+.box{border-radius:var(--r);padding:8px 11px;font-size:12.5px;margin:8px 0}
+.box>b:first-child{display:block;margin-bottom:4px;font-weight:650}
+.box b{font-weight:650}
+.box.warn{background:var(--warnbg);border:1px solid var(--warnline);color:#8a5b12}
+.box.block{background:var(--blockbg);border:1px solid var(--blockline);color:#8a2a20}
+.box.ok{background:var(--okbg);border:1px solid var(--okline);color:#14532d}
+.box.info{background:#f7f9fb;border:1px solid var(--line2);color:#3a4553}
+.box code{background:rgba(0,0,0,.05);padding:1px 5px;border-radius:4px;font-size:12px}
+
+/* ---------- 图表 ---------- */
+.chartwrap{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 10px}
+.chartwrap svg{display:block;width:100%;height:auto}
+.yearbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.yinfo{font-size:12.5px;color:var(--muted)}
+.yinfo b{color:var(--text);font-weight:650}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fafbfc}
+.seg button{border:0;background:transparent;padding:3px 8px;cursor:pointer;font-size:12px;color:var(--muted);font-family:inherit}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button:hover{background:#f3f5f7;color:var(--text)}
+.seg button.on{background:var(--text);color:#fff}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:4px;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend i.ln{height:2px;width:14px;vertical-align:3px}
+
+/* ---------- 无序列表 ---------- */
+ul.plain{margin:0;padding-left:18px}
+ul.plain li{padding:4px 0;font-size:13px;color:#3a4553;line-height:1.65}
+ul.plain li+li{border-top:1px solid var(--line2)}
+
+/* ---------- 表格 ---------- */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:5px 9px;text-align:right;font-size:12.5px;border-bottom:1px solid var(--line2);white-space:nowrap}
+th{background:#fafbfc;color:var(--muted);font-weight:600;font-size:12px;position:sticky;top:0}
+th:first-child,td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#fafcfd}
+td.up{color:var(--up);font-weight:600}
+td.down{color:var(--down);font-weight:600}
+td.dim{color:var(--faint)}
+td .sm{font-size:11.5px;color:var(--faint);display:block;font-weight:400}
+
+/* ---------- 来源条 ---------- */
+.src{font-size:12px;color:var(--muted);margin-top:9px;line-height:1.7}
+.src a{color:var(--cn)}
+.src .k{color:var(--faint)}
+
+/* ---------- 链条 / 列表 ---------- */
+.chain{list-style:none;margin:0;padding:0;counter-reset:c}
+.chain li{
+  position:relative;padding:8px 0 8px 34px;border-bottom:1px solid var(--line2);
+  font-size:13px;color:#3a4553;
+}
+.chain li:last-child{border-bottom:0}
+.chain li::before{
+  counter-increment:c;content:counter(c);
+  position:absolute;left:0;top:9px;width:21px;height:21px;border-radius:50%;
+  background:#eef2f7;color:var(--muted);font-size:11.5px;font-weight:650;
+  display:grid;place-items:center;
+}
+.chain li.hit{background:#f2f6fe;margin:0 -8px;padding-left:42px;padding-right:8px;border-radius:6px}
+.chain li.hit::before{left:8px;background:var(--cn);color:#fff}
+
+.quote{
+  border-left:3px solid var(--line);padding:2px 0 2px 11px;margin:7px 0;
+  color:#3a4553;font-size:13px;
+}
+
+/* ---------- 空态 ---------- */
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:16px;color:var(--muted);font-size:13px;background:#fbfcfd}
+.empty b{color:var(--text);font-weight:600}
+
+footer{
+  max-width:1200px;margin:0 auto;padding:16px 22px 40px;
+  border-top:1px solid var(--line);font-size:11.5px;color:var(--faint);line-height:1.8;
+}
+
+/* ---------- 紧凑双栏面板与折叠块（国内 / 海外共用） ---------- */
+.grid.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:start}
+@media(max-width:920px){.grid.cols2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px 12px}
+.panel+.panel{margin-top:0}
+.panel h3.pt{margin:0 0 2px;color:var(--text);font-size:13.5px;font-weight:650;display:flex;align-items:center;gap:6px;flex-wrap:wrap;letter-spacing:0}
+.panel .psub{font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.panel .chartwrap{border:0;background:transparent;padding:0;margin:0}
+.panel .yearbar{margin:4px 0 2px}
+.subnote{font-size:11.5px;color:var(--muted);line-height:1.6;margin-top:6px}
+details.fold{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:7px 12px;margin-top:10px}
+details.fold summary{cursor:pointer;font-size:12.5px;font-weight:600;color:var(--muted);user-select:none;list-style-position:inside}
+details.fold[open] summary{margin-bottom:8px;color:var(--text)}
+details.fold .box:first-child{margin-top:4px}
+.chain li{padding:5px 0 5px 30px;font-size:12.5px}
+.chain li::before{top:6px;width:19px;height:19px;font-size:11px}
+.quote{margin:4px 0;font-size:12px}
+ul.plain li{padding:3px 0;font-size:12.5px}
+
+.subh{font-size:14px;color:var(--text);margin:10px 0 8px;padding-left:8px;border-left:3px solid var(--cn);font-weight:650;letter-spacing:0}
+
+section[id],div[id="s-monthly"]{scroll-margin-top:84px}
+
+
+/* ---------- 新版 4 入口导航与电解铝二级标签（2026-12-28） ---------- */
+.subnav.alsub{border-top:1px solid var(--line2);padding:4px 0 5px;background:var(--bg)}
+.subnav.alsub .lb{font-weight:600;color:var(--muted);font-size:11.5px}
+.subnav.alsub a.on{background:var(--cn);color:#fff;border-color:var(--cn);font-weight:600}
+.subnav.alsub a:hover:not(.on){background:#e8eefc;color:var(--cn)}
+
+/* ---------- 骨架占位与通用标签 ---------- */
+.btag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#f8fafc;white-space:nowrap}
+.btag.wait{background:var(--warnbg);border-color:var(--warnline);color:var(--warn)}
+.btag.plan{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+.btag.okb{background:var(--okbg);border-color:var(--okline);color:var(--ok)}
+.ph{
+  border:1.5px dashed #cbd5e1;border-radius:var(--r);background:#fafbfc;
+  min-height:196px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:16px;text-align:center;color:var(--muted);gap:6px;
+}
+.ph .pt{font-size:12.5px;font-weight:650;color:#475569}
+.ph .pd{font-size:11.5px;color:var(--faint);line-height:1.55;max-width:420px}
+.ph .axes{width:100%;max-width:360px;height:62px;margin:2px 0;border-left:1px solid #cbd5e1;border-bottom:1px solid #cbd5e1;position:relative}
+.ph .axes span{position:absolute;font-size:10px;color:#94a3b8}
+.seg.mini button{padding:3px 10px;font-size:12px}
+.seg.mini button.on{background:var(--text);color:#fff}
+.linkbtn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:6px;font-size:12.5px;font-weight:600}
+.linkbtn:hover{text-decoration:none;background:#dbeafe}
+
+/* ---------- 行业和公司页 ---------- */
+.co-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+.co-wrap{display:grid;grid-template-columns:196px minmax(0,1fr);gap:14px;align-items:start}
+.co-side{position:sticky;top:150px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:10px}
+.co-side input{width:100%;border:1px solid var(--line);border-radius:6px;padding:5px 8px;font-size:12.5px;margin-bottom:8px}
+.co-side a{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-radius:6px;font-size:12.5px;color:var(--text)}
+.co-side a:hover{background:#f3f5f7;text-decoration:none}
+.co-side a.on{background:#eff6ff;color:#1d4ed8;font-weight:650}
+.co-side a .c{font-size:10.5px;color:var(--faint);font-weight:400}
+.co-main{min-width:0}
+.co-hero{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:12px}
+.co-hero h2{font-size:18px;margin:0}
+.co-hero .meta{color:var(--muted);font-size:12.5px;margin-top:4px}
+.co-sec{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin-bottom:12px}
+.co-sec h3{color:var(--text);font-size:13.5px;margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.co-sec p.mut{margin:4px 0 8px;font-size:12px;color:var(--muted)}
+.tblwrap{overflow-x:auto}
+table.co-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+table.co-tbl th{background:#f8fafc;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);color:var(--muted);font-weight:600;white-space:nowrap}
+table.co-tbl td{padding:7px 8px;border-bottom:1px solid var(--line2);white-space:nowrap;vertical-align:top;text-align:left}
+table.co-tbl td.wrap{white-space:normal;min-width:180px}
+table.co-tbl tr:last-child td{border-bottom:0}
+.na{color:#a3aab6;font-size:12px}
+.src-note{font-size:11.5px;color:var(--muted);background:#f8fafc;border-radius:6px;padding:6px 10px;margin-top:8px;line-height:1.55}
+.cmp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:960px){.co-wrap{grid-template-columns:1fr}.co-side{position:static}.cmp-grid{grid-template-columns:1fr}}
+
+.btn{display:inline-block;border:1px solid var(--line);background:#fff;border-radius:6px;padding:5px 12px;cursor:pointer;font-size:12.5px;color:var(--text);font-family:inherit}
+.btn:hover{background:#f3f5f7}
+
+/* 00 世界地图年度时间轴（2026-12-28） */
+.tl-year{font-size:30px;font-weight:750;color:#0f766e;letter-spacing:.5px;min-width:120px;line-height:1.15}
+.tl-year span{font-size:13px;font-weight:600;color:#6b7684;margin-left:5px}
+.btn-play{border:1px solid #0d9488;background:#0d9488;color:#fff;border-radius:999px;padding:7px 16px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn-play:hover{background:#0f766e}
+.btn-play.playing{background:#fff;color:#0d9488}
+.tl-track{margin-top:10px;padding:0 6px}
+#osGeoYearRange{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:999px;background:linear-gradient(90deg,#ccfbf1,#5eead4,#0d9488);outline:none;cursor:pointer;margin:0;display:block}
+#osGeoYearRange::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;background:#ffffff;border:4px solid #0d9488;box-shadow:0 2px 8px rgba(13,148,136,.35);cursor:grab}
+#osGeoYearRange::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:4px solid #0d9488;box-shadow:0 2px 8px rgba(13,148,136,.35);cursor:grab}
+.tl-ticks.seg{display:flex;width:100%;border:0;background:transparent;overflow:visible;margin-top:3px}
+.tl-ticks.seg button{flex:1;border:0!important;background:transparent!important;padding:4px 0 2px;font-size:12px;color:#6b7684;cursor:pointer;font-family:inherit;text-align:center}
+.tl-ticks.seg button:hover{background:transparent!important;color:#0f766e}
+.tl-ticks.seg button.on{background:transparent!important;color:#0d9488;font-weight:700}
+.tl-hint{font-size:11.5px;color:#8a94a0;margin-top:3px}
+#chartOsWorld .bub-c{transition:r .24s ease-out, fill .24s ease-out}
+#chartOsWorld .bub-t{transition:all .24s ease-out}
+.geo-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 10px}
+.geo-kpi{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:#fafbfc}
+.geo-kpi .k{font-size:11.5px;color:#6b7684}
+.geo-kpi .v{font-size:22px;font-weight:700;margin-top:2px;color:var(--text)}
+.geo-kpi .s{font-size:11px;color:#6b7684;margin-top:2px}
+
+#chartOsGeoPie .pie-s:hover{opacity:.84;}

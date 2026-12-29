@@ -1,0 +1,63 @@
+{
+  "usgs_est_output_2025_countries": [
+    "AE",
+    "AU",
+    "BH",
+    "BR",
+    "CA",
+    "IN",
+    "IS",
+    "MY",
+    "NO",
+    "RU",
+    "US"
+  ],
+  "usgsCompare_cap_2025_countries": [
+    "AE",
+    "AU",
+    "BH",
+    "BR",
+    "CA",
+    "IN",
+    "IS",
+    "MY",
+    "NO",
+    "RU",
+    "US"
+  ],
+  "paired_both_usgs_2025": [
+    "AE",
+    "AU",
+    "BH",
+    "BR",
+    "CA",
+    "IN",
+    "IS",
+    "MY",
+    "NO",
+    "RU",
+    "US"
+  ],
+  "paired_both_usgs_2025_count": 11,
+  "curCap_also_year_2025_countries": [
+    "AR",
+    "CA",
+    "IN",
+    "MY",
+    "RU",
+    "SE",
+    "US"
+  ],
+  "curCap_not_2025_count": 25,
+  "other_myb_output_countries": [
+    "CM",
+    "EG",
+    "GH",
+    "IR",
+    "MZ",
+    "NZ",
+    "VE",
+    "ZA"
+  ],
+  "conclusion": "严格同年 USGS 产能(usgsCompare, 2025-12-31)与 USGS 产量(usgs_est, 2025)可在 comparison_year=2025 下干净配对 11 国；若改拿一手 curCap 配 2025 产量，curCap 仅 7 国时点年份为 2025（23 国为 2026），会产生大量「缺项」。建议：curCap 作各国最新一手时点产能独立列（标各自 asof），USGS 同年对照列用 usgsCompare 与 USGS 产量配对。"
+}

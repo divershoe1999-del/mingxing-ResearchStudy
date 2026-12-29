@@ -1,0 +1,151 @@
+{
+  "allPassed": true,
+  "dbAndViewUnchangedDuringMutation": true,
+  "sourceCodeChecks": {
+    "osHtmlLoads": [
+      "data/world_outline.js",
+      "data/os_view.js"
+    ],
+    "subHtmlLoads": {
+      "europe": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "gcc": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "asiaExCn": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "northAmerica": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "southAmerica": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "africa": [
+        "../data/os_view.js",
+        "region.js"
+      ],
+      "oceania": [
+        "../data/os_view.js",
+        "region.js"
+      ]
+    },
+    "pass": true
+  },
+  "overviewVsSql": {
+    "annualRowsExact": true,
+    "worldBubblesExactCount": 64,
+    "worldBubblesTotal": 64,
+    "ytdRowsExact": true,
+    "monthlyRowsExactCount": 35
+  },
+  "subpagesVsSql": {
+    "europe": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 8,
+      "curOutTotalRows": 8,
+      "capPolicySubtotalGroupsExact": 5,
+      "usgsOutCapExactPairs": 3,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 62.6 万吨（同比 +7.2%）"
+    },
+    "gcc": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 13,
+      "curOutTotalRows": 13,
+      "capPolicySubtotalGroupsExact": 4,
+      "usgsOutCapExactPairs": 2,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 36.8 万吨（同比 -27.6%）"
+    },
+    "asiaExCn": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 11,
+      "curOutTotalRows": 11,
+      "capPolicySubtotalGroupsExact": 4,
+      "usgsOutCapExactPairs": 2,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 41.7 万吨（同比 +4.5%）"
+    },
+    "northAmerica": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 5,
+      "curOutTotalRows": 5,
+      "capPolicySubtotalGroupsExact": 5,
+      "usgsOutCapExactPairs": 2,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 32.3 万吨（同比 +0.3%）"
+    },
+    "southAmerica": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 9,
+      "curOutTotalRows": 9,
+      "capPolicySubtotalGroupsExact": 4,
+      "usgsOutCapExactPairs": 1,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 12.9 万吨（同比 +0.8%）"
+    },
+    "africa": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 10,
+      "curOutTotalRows": 10,
+      "capPolicySubtotalGroupsExact": 3,
+      "usgsOutCapExactPairs": 0,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 8.6 万吨（同比 -35.3%）"
+    },
+    "oceania": {
+      "monthlyBarsExact": 23,
+      "curOutRowsExact": 7,
+      "curOutTotalRows": 7,
+      "capPolicySubtotalGroupsExact": 3,
+      "usgsOutCapExactPairs": 1,
+      "kpi0ValueMatchesSqlYtd": true,
+      "monthlySubText": "柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；最新 2026-11 为 16.0 万吨（同比 +2.6%）"
+    }
+  },
+  "crossPageAdditiveRules": {
+    "subpage2025Sum": 2705.9,
+    "overviewVExcl2025": 2705.9,
+    "rule2025Exact": true,
+    "subpage2026YtdSum": 2315.8,
+    "overviewOverseasExUnrep2026": 2315.8,
+    "rule2026Exact": true,
+    "worldClosureAllYears": true
+  },
+  "mutationTestOnTempCopy": {
+    "mutationsApplied": [
+      "IAI gcc 2026-11 月度值 36.8 → 40.0（datapoint.value）",
+      "GCC 影响表首行数值产能 -30.84 → -25.84（分组「3月减产冲击时点规模」）",
+      "大洋洲 Portland 权益未限产比例 93.9 → 88.8（recoveryProgress 正式 value 列）"
+    ],
+    "gccYtdBeforeAfterSql": [
+      393.2,
+      396.4
+    ],
+    "overviewMonthlyOverseasLastBeforeAfterSql": [
+      233.5,
+      236.7
+    ],
+    "gccSubtotalBeforeAfterSql": [
+      "-206.76",
+      "-201.76"
+    ],
+    "oceaniaKpi3RenderedAfter": "88.8",
+    "renderedResults": {
+      "gccKpi0": "396.4",
+      "gccCurOutYtd": "396.4",
+      "gccMonthlyLastBarTitleUpdated": true,
+      "gccCapPolicySubtotalMatchesMutatedSql": true,
+      "overviewMonthlyRow11Value": "236.7",
+      "overviewMapGcc2026Label": "GCC 海湾 396.4"
+    },
+    "allAssertionsPassed": true
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "region": "africa",
+  "generated_on": "2026-12-28",
+  "scope": "非洲（africa）子页复核修订版一手信源台账（与 regions.js 引用 URL 一一对应）",
+  "storage_policy": "链接追溯模式：本地不保留大体积 PDF/HTML 原件，只保留官方原文链接、来源元数据与关键数值摘录；全部 tier=primary。",
+  "sources": [
+    {
+      "key": "af_iai",
+      "org": "国际铝业协会（IAI）",
+      "title": "Primary Aluminium Production（官方统计页 Includes 表与 CSV 导出）",
+      "pub_date": "持续更新（本地 CSV 至 2026-11；Includes 页 2026-12-28 核读）",
+      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+      "access_way": "IAI 官网 Includes 表在线核读 + 本地官方 CSV 重算 Africa 列",
+      "tier": "primary",
+      "key_facts": [
+        "Includes 原文：Africa = Cameroon, Egypt (12/1975-Present), Ghana, Mozambique (7/2000-Present), Nigeria (10/1997-Present), South Africa（六国均无 ** 未报告标记）",
+        "CSV Africa 列重算：2024 全年 1,576 kt、2025 全年 1,615 kt、2025 1—11 月 1,478 kt、2026 1—11 月 1,078 kt（同比 −27.06%）；2026-11 86 kt vs 2025-11 133 kt（同比 −35.3%）",
+        "2026 各月（kt）：1 月 132、2 月 116、3 月 112、4 月 90、5 月 93、6 月 92、7 月 93、8 月 91、9 月 86、10 月 87、11 月 86"
+      ],
+      "caliber_risk": "只公布区域合计不单列各国；公司数据自愿报告（定义见官网），月度可修订。"
+    },
+    {
+      "key": "af_mcs26",
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.2 全球表",
+      "tier": "primary",
+      "key_facts": [
+        "全球冶炼产量与年末产能表单列国家中无任何非洲国家；Other countries 2024 产量 6,680 kt / 2025e 7,000 kt、年末产能 2024 10,500 kt / 2025e 11,000 kt"
+      ],
+      "caliber_risk": "Other countries 是全球余项而非非洲区域合计；2025e 为 USGS 估计值。"
+    },
+    {
+      "key": "af_myb_za",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — South Africa（南非 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-south-africa.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读产量表与 p.24 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "封面 August 2026；产量表 p.21 Aluminum, primary, metal 2020–2024 = 717,000 / 714,000 / 718,000 / 716,000 / 723,000 t（2024 报告值，表注数据收录至 2026-04-27）",
+        "正文 Aluminum 段：Hillside smelter production 723,000 t in 2024 compared with 716,000 t in 2023",
+        "设施表 p.24：Aluminum, metal — South32 Ltd. — Hillside smelter（Richards Bay）Capacity 726,000 t；未列 Bayside 冶炼行"
+      ],
+      "caliber_risk": "年鉴设施表 Hillside 为 72.6 万吨，公司官网当前 solid metal 产能为 72.0 万吨（差 0.6 万吨口径差异）；产量 72.3 万吨为 2024 精确报告值。"
+    },
+    {
+      "key": "af_myb_mz",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Mozambique（莫桑比克 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-mozambique.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.6 产量表与 p.7 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "产量表 p.6：Aluminum, primary, metal 2020–2024 = 571,000 / 564,800 / 570,200 / 516,500 / 511,800 t（2024 报告值，表注数据收录至 2026-03-04）",
+        "设施表 p.7：Metal — South32-Industrial Development-Mozambican Government Joint Venture — Mozal smelter（Beluluane, Maputo Province）Capacity 580,000 t（不带 e）"
+      ],
+      "caliber_risk": "年鉴数据描述 2024 年生产状态（当时 Mozal 仍在产），不能代表 2026-03-15 之后仍在产；产量为 100% 口径。"
+    },
+    {
+      "key": "af_myb_eg",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Egypt（埃及 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-egypt.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.7 产量表与 p.8 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "产量表 p.7：Aluminum, primary, metal 2020–2024 = 260,000e / 260,000e / 280,000e / 320,000e / 300,000e t（2024 为 e 估计值；表注数据至 2026-01-22）；另有 Aluminum, secondary 100,000e t（再生铝）",
+        "设施表 p.8：Primary, metal — Egyptalum（HCMI 92.04%、Private 7.96%）— Smelter at Nag Hammadi — 320,000 t（非 e）；另有单独一行 Secondary, metal 30,000 t"
+      ],
+      "caliber_risk": "注意把 Primary 32.0 万吨与 Secondary 3.0 万吨分开，避免把再生铝产能混入原铝。"
+    },
+    {
+      "key": "af_myb_gh",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Ghana（加纳 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-ghana.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.5 产量表与 p.6 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "产量表 p.5：Aluminum, primary, metal 2020–2024 = 30,000e / 30,000e / 14,000e / 42,000e / 14,000e t（均为 e 估计值，2024 为 1.4 万吨；表注数据至 2026-01-15）",
+        "设施表 p.6：Metal — Volta Aluminum Co., Ltd. (VALCO)（Government of Ghana, 100%）— Aluminum smelter at Tema — 200,000e t（e 估计值）"
+      ],
+      "caliber_risk": "产量与设施产能均带 e（估计值），1.4÷20.0 的比值为基于估计数的本库计算；2026 年活跃槽情况以 GIADEC 更新公告为准。"
+    },
+    {
+      "key": "af_myb_cm",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Cameroon（喀麦隆 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-cameroon.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.5 产量表与 p.6 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "产量表 p.5：Aluminum, primary, metal 2020–2024 = 47,500 / 36,500 / 45,700 / 47,200 / 28,600 t（2024 为报告值非 e，28,600 t＝2.86 万吨；表注数据至 2025-08-25）",
+        "设施表 p.6：Aluminum, metal — ALUCAM-Socatral Joint Venture（ALUCAM NA%、Socatral NA%）— Smelter at Edea（Littoral Region）— 100,000 t（非 e）"
+      ],
+      "caliber_risk": "设施表商品栏写的是 Aluminum, metal 而非 Primary, metal（本页按 Alucam 原铝厂口径引用并在口径框如实注明标签原文），且未给 2026 在产槽数。"
+    },
+    {
+      "key": "af_myb_ng",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Nigeria（尼日利亚 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-nigeria.pdf",
+      "access_way": "USGS 官方 PDF 下载后全文检索 aluminum / aluminium / ALSCON（0 命中）",
+      "tier": "primary",
+      "key_facts": [
+        "封面 August 2026；p.6 表注数据收录截至 March 19, 2026",
+        "PRODUCTION TABLE 与 FACILITIES TABLE 均无原铝产量或电解铝产能行，全文无 aluminum/aluminium/ALSCON 字样"
+      ],
+      "caliber_risk": "用于证明「尼日利亚缺乏 USGS 年鉴一手铝产能锚点」这一负面事实，不从该文件提取任何铝数值。"
+    },
+    {
+      "key": "af_s32_sa",
+      "org": "South32 Limited",
+      "title": "Southern Africa 官方业务页（含 Hillside 与 Mozal 资产介绍）",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.south32.net/what-we-do/our-locations/southern-africa",
+      "access_way": "South32 官网在线核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "Hillside Aluminium：100 per cent owned and operated by South32 with solid metal production capacity of 720kt per year（位于 Richards Bay，南半球最大铝厂）",
+        "Mozal Aluminium：South32 holds a 63.7 per cent share；placed on care and maintenance in March 2026 due to the inability to secure sufficient and competitively priced electricity. This means the smelter has been shut down and not currently producing aluminium"
+      ],
+      "caliber_risk": "Hillside 为 72.0 万吨固体金属产能；Mozal 明确当前不产铝，排除权益 63.7% 与全厂 100% 混淆。"
+    },
+    {
+      "key": "af_s32_cm",
+      "org": "South32 Limited（ASX / LSE / JSE 市场公告）",
+      "title": "Mozal Aluminium Placed on Care and Maintenance（官方公告 PDF）",
+      "pub_date": "2026-03-16",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/mozal-aluminium-placed-on-care-and-maintenance-0x8ed442965ecaad1c.pdf?sfvrsn=2528f830_0",
+      "access_way": "South32 官网公告 PDF 下载用 layout 模式核读全文",
+      "tier": "primary",
+      "key_facts": [
+        "确认 Mozal 于 15 March 2026 placed on care and maintenance",
+        "CEO 引述：unable to secure sufficient and affordable power supply for Mozal beyond March 2026",
+        "费用原文：one-off costs to place Mozal into care and maintenance ... approximately US$60M (100% basis). Ongoing annual care and maintenance costs are approximately US$5M (100% basis)",
+        "股权原文：South32 holds 63.7% of Mozal, IDC holds 32.4%, Government of the Republic of Mozambique holds 3.9%（合计 100%）"
+      ],
+      "caliber_risk": "公告本身未写 58 万吨产能吨数（吨数引自同页来源墙的 USGS 年鉴与 South32 AGM 备忘录）；US$60M/US$5M 是预估口径，区别于季报 US$33M+US$89M 会计确认。"
+    },
+    {
+      "key": "af_s32_jun",
+      "org": "South32 Limited",
+      "title": "South32 Quarterly Report — June 2026（2026 年 6 月季度报告 PDF）",
+      "pub_date": "2026-07-20",
+      "url": "https://www.south32.net/docs/default-source/all-financial-results/quarterly-report---june-2026.pdf?sfvrsn=af822f49_3",
+      "access_way": "South32 官网 PDF 下载用 layout 模式核读 p.1、p.4、p.8–11（curl 加 UA 下载成功）",
+      "tier": "primary",
+      "key_facts": [
+        "p.1 表：Hillside Aluminium (kt) 脚注7 — FY26 717 vs FY26e 指引 720（表内 % 为 100%，四舍五入）；Mozal Aluminium (kt) 脚注7 — FY26 248 vs FY26e 240，达成 103%；脚注 (b) 说明 Mozal 指引反映截至 2026 年 3 月转保养期间",
+        "p.8：Hillside saleable production was largely unchanged at 717kt in FY26, as the smelter continued to test its maximum technical capacity, despite the impact of load-shedding. FY27 production guidance remains unchanged at 720kt",
+        "p.11：Hillside (100% share) FY26 717 / FY25 718；Mozal (63.7% share) FY26 248 / FY25 355；脚注 7：Production guidance for Hillside ... and Mozal ... does not assume any load-shedding impact",
+        "p.2：Mozal 转保养相关 FY26 确认成本 US$33M（遣散与合同终止）与非现金存货核销 US$89M；H1 FY26 运营单位成本指引参考 US$2,295/t（p.4）"
+      ],
+      "caliber_risk": "Hillside 是 100% 厂级口径，Mozal 248 kt 是 63.7% 股东权益口径；财年为 7 月—次年 6 月，不与 IAI 自然年相加。"
+    },
+    {
+      "key": "af_s32_sep_news",
+      "org": "South32 Limited",
+      "title": "Quarterly Report: September 2026 官方新闻发布页",
+      "pub_date": "2026-10-19",
+      "url": "https://www.south32.net/news-media/latest-news/quarterly-report-september-2026",
+      "access_way": "South32 官网 HTML 新闻页在线核读（FetchURL 200）",
+      "tier": "primary",
+      "key_facts": [
+        "原文：On 15 October, South32 shareholders approved the sale of our aluminium value chain assets to Alcoa",
+        "原文引 CEO Matt Daley：completion in the June 2027 half year, subject to relevant regulatory approvals；Hillside Aluminium continued to test nameplate"
+      ],
+      "caliber_risk": "June 2027 half year 指 South32 财年半年（2027 年 1—6 月），与 Alcoa 10-Q 的 first half of 2027（日历年上半年）同义。"
+    },
+    {
+      "key": "af_s32_ar26",
+      "org": "South32 Limited",
+      "title": "South32 Annual Report 2026（2026 年度报告 PDF）",
+      "pub_date": "2026-08-27",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/2026-annual-report-0x26180fcdeb9a183c.pdf?sfvrsn=a7ba2fc0_0",
+      "access_way": "South32 官方 PDF 经 WebSearch 全文核读（定位 Hillside Aluminium: 30 years of meaningful relationships 与 Sale of Aluminium Value Chain Assets 章节）",
+      "tier": "primary",
+      "key_facts": [
+        "Hillside 30 周年章节：On 28 April 2026, it was announced we were advancing discussions with Eskom on a new long-term electricity solution for Hillside Aluminium, targeted to commence in 2031 subject to compliance with all regulatory...（谈判将在 FY27 继续）",
+        "铝资产出售章节：On 30 June 2026 / 1 July 2026 宣布与 Alcoa 约束性协议，隐含企业价值最高 US$5.6B，Mozal 被排除在外并维持 care and maintenance"
+      ],
+      "caliber_risk": "2031 起新电力方案为谈判目标、须满足监管审批，并非已生效新电价合同；本页取章节定位不写未下载核对的具体 PDF 页码。"
+    },
+    {
+      "key": "af_s32_sale",
+      "org": "South32 Limited",
+      "title": "Aluminium value chain sale 官方交易说明页",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.south32.net/what-we-do/aluminium-value-chain-sale",
+      "access_way": "South32 官网在线核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "拟出售给 Alcoa 资产：Worsley Alumina (86%), Hillside Aluminium (100%), MRN bauxite mine (33%), Brazil Alumina refinery (36%), Brazil Aluminium smelter (40%)",
+        "原文：Mozal Aluminium is excluded from the Transaction and remains on care and maintenance, with divestment under active consideration",
+        "对价构成：US$3.1B upfront cash、~17.0M Alcoa 股份（US$1.0B）、约 US$750M 净债务/租赁承担、最高 US$750M 或有现金对价"
+      ],
+      "caliber_risk": "该页正文保留股东批准前的措辞（will seek approval...），股东批准后的最新进展以 2026-10-19 季报新闻页和 Alcoa Q3 10-Q 为准。"
+    },
+    {
+      "key": "af_s32_agm",
+      "org": "South32 Limited",
+      "title": "Notice of Annual General Meeting 2026（含 Annexure B 交易说明备忘录，2026-09-10）",
+      "pub_date": "2026-09-10",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/notice-of-annual-general-meeting-0x54889bc4391ee278.pdf?sfvrsn=60108797_0",
+      "access_way": "South32 官方 PDF 经 WebSearch 全文提取核读（直接 curl 大文件连接中断，按 Annexure B 具体 Asset Summary 表名定位核对）",
+      "tier": "primary",
+      "key_facts": [
+        "Annexure B「Hillside Asset Summary」：Ownership 100%、FY26A 产量 717 kt（FY25A 718 / FY24A 720）、Operating unit cost FY26A US$2,298/t（FY25A 2,507）；正文载与 Eskom 供电协议 expiring in 2031，AP3XLE 节能技术截至 FY26 末约 66% pots converted",
+        "Annexure B「Bayside smelter」段：The Bayside smelter commenced operations in 1971 ... Smelting operations at the Bayside smelter ceased in 2014；Bayside casthouse 2015 年售予 Isizinda（由 Hillside 供液态铝）",
+        "Annexure B「Mozal Aluminium Asset Summary」段：nameplate capacity of approximately 580kt per annum (100% basis)，historically consumed ~950MW；Ownership South32 63.7%, IDC 32.4%, Government of Mozambique 3.9%；Status On care and maintenance since 15 March 2026；South32 share 产量 FY26A 248 / FY25A 355 / FY24A 314 kt"
+      ],
+      "caliber_risk": "大 PDF 本地直连中断未留存完整原件（遵守链接追溯纪律），以上均来自官方 URL 的原文提取；引用时按 Asset Summary 表名核对。"
+    },
+    {
+      "key": "af_s32_eskom21",
+      "org": "South32 Limited",
+      "title": "South32 Finalises Energy Supply Agreement for Hillside Aluminium（Eskom 电力协议公告）",
+      "pub_date": "2021-07-23",
+      "url": "https://www.south32.net/docs/default-source/exchange-releases/south32-finalises-energy-supply-agreement-for-hillside-0x3d6b83949c13d55a.pdf?sfvrsn=c7686bcb_0",
+      "access_way": "South32 官方 PDF 经 WebSearch 全文核读",
+      "tier": "primary",
+      "key_facts": [
+        "NERSA 批准 Hillside 与 Eskom 长期供电协议：secures the smelter’s energy supply until 2031",
+        "电价为 South African rand based with a rate of escalation linked to the South Africa Producer Price Index（PPI）；Eskom retains the current flexibility to interrupt supply ... minimise load-shedding"
+      ],
+      "caliber_risk": "现行电价机制条款（2021 签至 2031），2031 年后的新合同仍在谈判中。"
+    },
+    {
+      "key": "af_aa_10q",
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026（Note C AliGroup Acquisition）",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "access_way": "SEC EDGAR 官方 HTML 下载解析 Note C 原文",
+      "tier": "primary",
+      "key_facts": [
+        "On October 15, 2026, South32 shareholders approved the Transaction；Form S-4 declared effective；2026-09 完成 26 亿美元债券发行；ticking fee 5% per annum on $3,100 cash from 2026-10-15",
+        "范围原文：AliGroup includes South32’s 86% interests in the Boddington bauxite mine and the Worsley alumina refinery... 100% interests in the Hillside aluminum smelter and idled Bayside smelter property in South Africa...（不含 Mozal）",
+        "交割期原文：Closing is expected in the first half of 2027, subject to the satisfaction or waiver of closing conditions, including receipt of required regulatory approvals"
+      ],
+      "caliber_risk": "交易尚未交割（截至 10-Q 披露日），Alcoa 还未成为 Hillside 当前运营股东；对价数字单位为百万美元。"
+    },
+    {
+      "key": "af_egyptalum",
+      "org": "Aluminium Company of Egypt（Egyptalum）",
+      "title": "Egyptalum 官方网站首页（About / Chairman Message）",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.egyptalum.com.eg/",
+      "access_way": "Egyptalum 官网在线核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "About 段：In April 2010, all production lines were rehabilitated and upgraded to pre-baked cells to reach 320,000 tons annually",
+        "CEO 致辞段：Now it has become 12 wards with advanced technology and a total of 552 cells producing annually 320 thousand tons of raw and half forged aluminum"
+      ],
+      "caliber_risk": "官网英文措辞含 raw and half forged aluminum，与 USGS 设施表 Primary metal 320,000 t 相互印证为原铝产能；CEO 致辞还提及寻求本地/国际投资者合作，未给具体扩产吨数。"
+    },
+    {
+      "key": "af_giadec",
+      "org": "Ghana Integrated Aluminium Development Corporation（GIADEC，加纳国资铝业公司）",
+      "title": "Government Inaugurates Negotiations Team For VALCO Modernisation（GIADEC 官方公告）",
+      "pub_date": "2026-08-21",
+      "url": "https://giadec.com/government-inaugurates-negotiations-team-for-valco-modernisation/",
+      "access_way": "GIADEC 官网公告在线核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "正文：active cells dropping from 127 in 2025 to about 90 as of August 2026 due to aging equipment and power and supply chain constraints",
+        "谈判组由加纳国土资源部、GIADEC、财政部、总检察长办公室与 VALCO CEO 组成；2026-08-21 由部长揭牌启动",
+        "背景：The Tema smelter was designed to operate more than 200 pots with a production capacity of 200,000 tonnes per annum；2008 年政府收购 100% 股权；政府承诺不整体私有化，拟让渡部分股权换取战略投资"
+      ],
+      "caliber_risk": "活跃槽为槽台数口径（about 90 为约数），不是吨数；找战略伙伴的谈判尚未给出已签署的产能恢复合同。"
+    }
+  ]
+}

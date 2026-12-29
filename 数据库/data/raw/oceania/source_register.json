@@ -1,0 +1,211 @@
+{
+  "region": "oceania",
+  "generated_on": "2026-12-28",
+  "scope": "大洋洲（oceania）子页复核修订版一手信源台账（与 regions.js 引用 URL 一一对应）",
+  "storage_policy": "链接追溯模式：本地不保留大体积 PDF/HTML 原件，只保留官方原文链接、来源元数据与关键数值摘录；全部 tier=primary。",
+  "sources": [
+    {
+      "key": "oc_iai",
+      "org": "国际铝业协会（IAI）",
+      "title": "Primary Aluminium Production（官方统计页 Includes 表与 CSV 导出）",
+      "pub_date": "持续更新（本地 CSV 至 2026-11；Includes 页 2026-12-28 核读）",
+      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+      "access_way": "IAI 官网 Includes 表在线核读 + 本地官方 CSV 重算 Oceania 列",
+      "tier": "primary",
+      "key_facts": [
+        "Includes 表：Oceania = Australia, New Zealand（仅两国）；液态原铝定义不含合金添加剂与再生铝",
+        "CSV Oceania 列重算：2024 全年 1,863 kt、2025 全年 1,878 kt（同比 +0.81%）、2025 1—11 月 1,716 kt、2026 1—11 月 1,758 kt（同比 +2.45%）、2026-11 160 kt（2025-11 156 kt，同比 +2.56%）"
+      ],
+      "caliber_risk": "IAI 只给澳新合并区域月度合计，不单列澳/新各自产量。"
+    },
+    {
+      "key": "oc_mcs26",
+      "org": "美国地质调查局（USGS）",
+      "title": "Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）",
+      "pub_date": "2026-02-06",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.2 全球表全部列",
+      "tier": "primary",
+      "key_facts": [
+        "p.2 World Smelter Production and Capacity（列顺序 2024 产量 / 2025e 产量 / 2024 年末产能 / 2025e 年末产能，单位 kt）：Australia = 1,570 / 1,500 / 1,730 / 1,730",
+        "New Zealand 未单列，进入 Other countries（全球余项，2025e 7,000 kt 产量 / 11,000 kt 年末产能）"
+      ],
+      "caliber_risk": "2025e 为 USGS 估计值，三位有效数字舍入；澳大利亚 150.0 万吨只经 usgsCompare 落库一次。"
+    },
+    {
+      "key": "oc_myb_au",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — Australia（澳大利亚 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-australia.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.10 产量表与 p.12 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "p.10 Production Table：Aluminum, primary, metal 2020–2024 = 1,582,947 / 1,558,529 / 1,509,646 / 1,555,474 / 1,575,895 t（2024 报告精确值，1,575,895 t＝157.5895 万吨，不带 e）",
+        "p.12 设施表 Metal 四厂：Portland 358,000e t、Boyne Island 584,000e t（股权 Rio Tinto 73.5% / YKK 9.5% / UACJ 9.29% / Southern Cross 7.71%）、Bell Bay 185,000e t、Tomago 590,000e t"
+      ],
+      "caliber_risk": "设施表数字均带 e（估计值）且 Bell Bay 185,000e 与 20-F 195,000 不同；产能主柱采用公司 20-F/10-K 精确值，年鉴主用其 2024 报告产量。"
+    },
+    {
+      "key": "oc_myb_nz",
+      "org": "美国地质调查局（USGS）",
+      "title": "2024 Minerals Yearbook — New Zealand（新西兰 2024 矿产年鉴）",
+      "pub_date": "2026-08",
+      "url": "https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-new-zealand.pdf",
+      "access_way": "USGS 官方 PDF 下载 layout 模式核读 p.4 产量表与 p.5 设施表",
+      "tier": "primary",
+      "key_facts": [
+        "p.4 Production Table：Aluminum, primary, metal 2020–2024 = 333,000 / 333,000 / 336,000 / 334,000 / 290,000 t（2024 为 290,000 t 报告值，不带 e；表注数据至 2026-01-14）",
+        "p.5 设施表：Aluminum, metal — New Zealand Aluminium Smelters Ltd. (NZAS)（Rio Tinto Group...）— Tiwai Point smelter — 350,000e t"
+      ],
+      "caliber_risk": "年鉴设施表 350,000e 带 e，与 20-F 的 323,000 t/y 和力拓公告的约 360,000 tpa 属不同口径，本页已并列说明。"
+    },
+    {
+      "key": "oc_aa_10k",
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-K for fiscal year ended December 31, 2025",
+      "pub_date": "2026-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm",
+      "access_way": "SEC EDGAR 官方 HTML 下载解析产能表与 Portland 电力段落",
+      "tier": "primary",
+      "key_facts": [
+        "产能表：Australia Portland Nameplate Capacity 358 kt、Alcoa Consolidated Capacity 197 kt",
+        "截至 2025-12-31 Alcoa 闲置产能 196,000 mtpy 中含 Portland 28,000 mtpy",
+        "Portland 电力段原文：purchases power from the National Electricity Market (NEM) variable spot market in Victoria... swaps ... combined 587 MW that expire on June 30, 2026；entered into nine-year fixed-for-floating swap contracts with AGL Hydro Partnership for a combined 587 MW effective July 1, 2026"
+      ],
+      "caliber_risk": "Portland 197 kt 为 Alcoa 55% 权益份额（非全厂）；587 MW 为固定换浮动价格互换，不是到户固定电价。"
+    },
+    {
+      "key": "oc_aa_10q",
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "access_way": "SEC EDGAR 官方 HTML 下载解析产能表与脚注 (1)(2)",
+      "tier": "primary",
+      "key_facts": [
+        "Portland (2) 行（列顺序 2026-09-30 / 2026-06-30 / 2025-09-30）：Capacity 197 / 197 / 197 kt，Curtailed 12 / 13 / 32 kt",
+        "脚注 (1)：figures represent Alcoa Corporation’s share of the facility Nameplate Capacity based on its ownership interest",
+        "脚注 (2) 原文：In the second quarter of 2026, the Company completed the restart of 15 kmt of previously curtailed capacity at the Portland smelter in Australia that began in the first quarter of 2026"
+      ],
+      "caliber_risk": "12 kt 为 Alcoa 权益口径闲置（占 197 kt 的 6.1%），不能直接当作全厂 358 kt 的闲置吨数。"
+    },
+    {
+      "key": "oc_rt_20f",
+      "org": "Rio Tinto plc / Limited（SEC EDGAR）",
+      "title": "Rio Tinto 2025 Form 20-F Annual Report（2025 年报）",
+      "pub_date": "2026-02-19",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm",
+      "access_way": "SEC EDGAR 官方 HTML 下载解析设施表（Table 956）与产量表（Table 853）（官网 PDF 下载有对象流损坏，SEC HTML 完整可靠）",
+      "tier": "primary",
+      "key_facts": [
+        "设施表 Capacity (based on 100% ownership)：Bell Bay 195,000 t/y；Boyne Smelters (73.5%) 584,000 t/y；Tomago (51.6%) 590,000 t/y；Tiwai Point (New Zealand Aluminium Smelters) 323,000 t/y；Brisbane 相关子公司表确认 Boyne 有效集团持股 73.5%、Tomago 51.55%",
+        "2025 原铝产量表 ALUMINIUM (primary) ('000 tonnes)（Total 100% / Rio Tinto share）：Bell Bay 190/190、Boyne Island 504/370、Tiwai Point 315/315、Tomago 574/296（2024 Total 分别为 187 / 507 / 290 / 587）",
+        "力拓集团权益原铝产量合计 3,380 kt（2024 3,296 kt）为全球口径，已明确剔除出大洋洲产量表"
+      ],
+      "caliber_risk": "设施表括号内如 (73.5%) 是力拓持股比例而非产能乘数；产量表 Total 为 100% 厂级、Rio Tinto share 为权益份额，本页主用 100% 厂级列。"
+    },
+    {
+      "key": "oc_rt_q3",
+      "org": "Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）",
+      "title": "Rio Tinto Third quarter operations review（2026 Q3 运营报告）",
+      "pub_date": "2026-10-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm",
+      "access_way": "SEC EDGAR 6-K 附件 HTML 下载核读",
+      "tier": "primary",
+      "key_facts": [
+        "正文：Boyne: production increased YoY, reflecting improved operating stability and higher output；Pacific smelter repowering arrangements are now well progressed, following the Tomago and Bell Bay power agreements in Q3",
+        "100% 厂级产量表（列顺序 Q3 2025 / Q4 2025 / Q1 2026 / Q2 2026 / Q3 2026 / 9MTHS 2025 / 9MTHS 2026，kt）：Bell Bay 49, 48, 47, 47, 48, 142, 142；Boyne 127, 127, 124, 125, 130, 377, 379；Tomago 145, 148, 141, 143, 147, 426, 431；Tiwai Point 82, 83, 82, 83, 84, 232, 249",
+        "媒体索引确认官方发布日期：13 August 2026 | Rio Tinto welcomes agreement to secure long-term future of Tomago Aluminium（墨尔本本地日期）"
+      ],
+      "caliber_risk": "力拓 2026 全年集团原铝指引 3.25—3.45 Mt 为全球权益口径，不作为大洋洲产量或计划产量填列。"
+    },
+    {
+      "key": "oc_rt_line4",
+      "org": "Rio Tinto",
+      "title": "Rio Tinto signs 50MW electricity contract to support Line 4 restart in New Zealand",
+      "pub_date": "2026-11-17",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-signs-50mw-electricity-contract-to-support-line-4-restart-in-new-zealand",
+      "access_way": "力拓官网新闻稿在线核读（FetchURL HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "a three-and-a-half year, 50MW electricity agreement with Contact Energy to bring Line 4 back into operation",
+        "原文：increase aluminium production by approximately 30,000 tonnes per year. This restores the smelter to its production capacity of approximately 360,000 tonnes per annum",
+        "expected to commence in October 2027 ... full production expected by December 2027；winter months supply reduced to 25MW；Line 4 has been idle since April 2020；谈判 next two decades at least 长期 PPA"
+      ],
+      "caliber_risk": "36.0 与 3.0 均为 approximately 约数；长期 20 年 PPA 仍在谈，当前只签了 3.5 年过渡协议。"
+    },
+    {
+      "key": "oc_rt_tomago",
+      "org": "Rio Tinto",
+      "title": "Rio Tinto welcomes agreement to secure long-term future of Tomago Aluminium",
+      "pub_date": "2026-08-12（美东发稿）/ 2026-08-13（澳本地，力拓 Q3 媒体索引列示）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-welcomes-agreement-to-secure-long-term-future-of-tomago-aluminium",
+      "access_way": "力拓官网新闻稿在线核读（FetchURL HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "10-year PPA through to 2038，begin following the 31 December 2028 expiry of the current electricity contract（现合同与 AGL 签订，12 月 2028 到期）；power supplied by 100 per cent renewable sources from 2033",
+        "Tomago 配套 A$1.1 billion (in real terms) 投资（含 A$100M 脱碳）；2033 年起 100% 可再生后年减 Scope 1/2 排放 7.1 Mt",
+        "股权原文：Rio Tinto (51.55 per cent), Gove Aluminium Finance Ltd (36.05 per cent) and Norsk Hydro (12.4 per cent)；Additional information：producing up to 590,000 tonnes of aluminium a year"
+      ],
+      "caliber_risk": "属延寿合同（2029 起生效）非新建产能；up to 590,000 t/y 与 20-F 590,000 一致。"
+    },
+    {
+      "key": "oc_rt_boyne",
+      "org": "Rio Tinto",
+      "title": "Rio Tinto, Queensland and Commonwealth secure long-term future for Boyne aluminium smelter at Gladstone",
+      "pub_date": "2026-03-24（美东发稿）/ 2026-03-25（澳本地）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-queensland-and-commonwealth-secure-long-term-future-for-boyne-aluminium-smelter-at-gladstone",
+      "access_way": "力拓官网新闻稿在线核读（FetchURL HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "Queensland and Commonwealth Governments will invest a combined A$2 billion over 10 years to 2040；continue aluminium production beyond the completion of its current power contract in 2029, through to at least 2040",
+        "Boyne 股权 Rio Tinto 73.5%, YKK 9.5%, UACJ 9.29%, Southern Cross 7.71%",
+        "PPA 明细（公告口径）：Upper Calliope 1.1 GW、Bungaban 1.1 GW、Smoky Creek & Guthrie’s Gap 540MW / 2160MWh、Lower Wonga 112MW / 324MWh，total more than 2.8GW 与 more than 600MW storage"
+      ],
+      "caliber_risk": "政府支持金额与投资承诺不是产能吨数；Boyne 现有电力合同 2029 年才到期，延寿 2030—2040 保障。"
+    },
+    {
+      "key": "oc_rt_bellbay",
+      "org": "Rio Tinto",
+      "title": "Rio Tinto, Tasmanian Government and Commonwealth Government secure the future of Bell Bay Aluminium until 2031",
+      "pub_date": "2026-09-30（美东发稿）/ 2026-10-01（澳本地）",
+      "url": "https://www.riotinto.com/en/news/releases/2026/rio-tinto-tasmanian-government-and-commonwealth-government-secure-the-future-of-bell-bay-aluminium-until-2031",
+      "access_way": "力拓官网修正后 URL 在线核读（FetchURL HTTP 200；Hy 原 URL 缺连字符已实测为 404 页面）",
+      "tier": "primary",
+      "key_facts": [
+        "Hydro Tasmania will continue supplying electricity to Bell Bay Aluminium until 31 December 2031；current power supply arrangement with Hydro Tasmania ends on 31 December 2026",
+        "Bell Bay 100% Rio Tinto，began operating in 1955；正文写 produces about 190,000 tonnes of aluminium a year（约数，精确铭牌以 20-F 195,000 t/y 为准）"
+      ],
+      "caliber_risk": "Hy 原链接 `...tasmaniangovernmentandcommonwealthgovernmentsecure...` 拼接缺连字符导致 404，已彻底替换；延寿不新增吨数。"
+    },
+    {
+      "key": "oc_rt_boyne_page",
+      "org": "Rio Tinto",
+      "title": "Boyne Smelters Limited 官方资产页",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.riotinto.com/en/operations/anz/gladstone/boyne-smelters-ltd",
+      "access_way": "力拓官网资产页在线核读（FetchURL HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "Boyne Australia’s second largest aluminium smelter，operating since 1982；BSL JV Rio Tinto 73.5% / YKK 9.50% / UACJ Australia 9.29% / Southern Cross 7.71%",
+        "capacity from 210,000 t/y at opening to today’s capacity of more than 500,000 tonnes of aluminium a year"
+      ],
+      "caliber_risk": "资产页只给大于 50 万吨的概数，精确 58.4 万吨采用力拓 20-F 法定表 584,000 t/y。"
+    },
+    {
+      "key": "oc_rt_nzas",
+      "org": "Rio Tinto / NZAS",
+      "title": "NZAS（Tiwai Point）官方资产页",
+      "pub_date": "官网现行（2026-12-28 核读）",
+      "url": "https://www.riotinto.com/en/operations/anz/nzas",
+      "access_way": "力拓官网资产页在线核读（FetchURL HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "原文：In May 2024, NZAS signed 20-year electricity arrangements that secured the future of the smelter ... backed by a diversified mix of renewable electricity from New Zealand’s South Island",
+        "NZAS 使用可再生水电，大部分氧化铝由 Yarwun 与 Queensland Alumina 供应，约 90% 产品出口"
+      ],
+      "caliber_risk": "官网此页未显示 572 MW 数值（Hy 稿中的 572 MW 与部分需求响应精确日期本次未在该页核到原文，已删去未核实数字）；2025 产量 315 kt 用 20-F 法定表核实。"
+    }
+  ]
+}

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国内模块 · 电解铝研究库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>电解铝研究库</h1>
+    <span class="sub">国内模块 · 国家统计局 + 统计年鉴一手序列已落库</span>
+  </div>
+  <nav>
+    <a href="index.html"><span class="dot" style="background:#7c3aed"></span>架构树</a>
+    <a href="cn.html" class="on"><span class="dot" style="background:#2563eb"></span>电解铝</a>
+    <a href="upstream.html"><span class="dot" style="background:#d97706"></span>上游</a>
+    <a href="company.html"><span class="dot" style="background:#059669"></span>行业和公司</a>
+  </nav>
+  <div class="subnav alsub">
+    <span class="lb">电解铝</span>
+    <a href="cn.html" class="on">国内供给</a>
+    <a href="os.html">海外供给</a>
+    <a href="price.html">价格与价差</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ 01 整体层面（年度 + 月度） ============ -->
+<section id="s-output">
+  <h2><span class="num">01</span>整体层面 · 产能与产量
+    <span class="tag pri">主图一手连续序列</span>
+  </h2>
+
+  <!-- 年度子节 -->
+  <h3 class="subh">年度</h3>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">官方原铝年末生产能力 <span class="tag pri">年鉴 13-15</span></h3>
+      <div class="psub">单位：万吨（柱顶 1 位小数，精确值见明细）· 设备能力口径 · 代码 3130710</div>
+      <div class="chartwrap">
+        <svg id="chartCapOfficial" viewBox="0 0 600 285" role="img" aria-label="中国原铝年末生产能力 2016-2025"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2563eb"></i>年末生产能力（万吨）</span>
+        <span><i class="ln" style="background:#c0392b"></i>4,500 参考线（不同口径）</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">历年原铝（电解铝）产量 <span class="tag pri">月报/月度库</span></h3>
+      <div class="psub">规模以上工业快报口径 · 上区产量（万吨）/ 下区同比（%）</div>
+      <div class="chartwrap">
+        <svg id="chartOutput" viewBox="0 0 600 320" role="img" aria-label="中国电解铝历年产量与同比增速"></svg>
+      </div>
+      <div class="legend">
+        <span><i style="background:#2563eb"></i>产量（万吨）</span>
+        <span><i style="background:repeating-linear-gradient(45deg,#93b4f5,#93b4f5 3px,#eaf1fe 3px,#eaf1fe 6px);border:1px solid #93b4f5"></i>未完整年度</span>
+        <span><i class="ln" style="background:#c0392b"></i>同比（%）</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols2" style="margin-top:10px">
+    <div class="box warn" id="caliberWarn" style="margin:0"></div>
+    <div class="box info" id="ybMini" style="margin:0"></div>
+  </div>
+
+  <details class="fold">
+    <summary>年度明细：产量表、官方年末产能 10 年精确表、年鉴 13-12 对照与原图链接</summary>
+    <div class="grid cols2">
+      <div>
+        <h3 style="margin-top:2px">月报/月度库产量明细</h3>
+        <div class="tw"><table id="tblOutput"></table></div>
+        <div class="src" id="srcOutput"></div>
+      </div>
+      <div>
+        <h3 style="margin-top:2px">年末生产能力精确表</h3>
+        <div class="tw"><table id="tblOfficialCap"></table></div>
+        <div class="src" id="srcOfficialCap"></div>
+      </div>
+    </div>
+    <h3>年鉴表 13-12（核实值） vs 月报/月度库（快报值）</h3>
+    <div class="tw"><table id="tblYearbook"></table></div>
+    <div class="subnote" id="yearbookNote"></div>
+    <div class="src" id="srcYearbook"></div>
+  </details>
+
+  <!-- 月度子节 -->
+  <div id="s-monthly">
+    <h3 class="subh" style="margin-top:18px">月度</h3>
+    <div class="grid cols2">
+      <div class="panel">
+        <h3 class="pt">月度产能 · ALD 在产产能 <span class="tag pri">Wind EDB 连续序列</span></h3>
+        <div class="psub">北京阿拉丁（ALD）原始序列 · Wind 代码 S5809465 · 月末时点万吨</div>
+        <div class="chartwrap">
+          <svg id="chartAld" viewBox="0 0 600 275" role="img" aria-label="ALD 电解铝月度在产产能（Wind 连续序列）"></svg>
+        </div>
+        <div class="subnote" id="aldIntro"></div>
+        <div class="box ok" id="tracedCapBox" style="margin:8px 0 0"></div>
+        <details class="fold" style="margin-top:8px">
+          <summary>主图所用 Wind ALD 在产产能 23 个月数值表</summary>
+          <div class="tw"><table id="tblAld"></table></div>
+          <div class="src" id="srcAld"></div>
+        </details>
+      </div>
+
+      <div class="panel">
+        <h3 class="pt">月度产量 · 统计局原铝 <span class="tag pri">统计局接口直取</span></h3>
+        <div class="yearbar">
+          <div class="seg" id="yearSeg">
+            <button data-y="2026" class="on">26</button>
+            <button data-y="2025">25</button>
+            <button data-y="2024">24</button>
+            <button data-y="2023">23</button>
+            <button data-y="cmp">25/26 对比</button>
+          </div>
+          <span class="yinfo" id="yearInfo"></span>
+        </div>
+        <div class="chartwrap">
+          <svg id="chartMonthly" viewBox="0 0 600 330" role="img" aria-label="中国电解铝月度产量（统计局一手）"></svg>
+        </div>
+        <div class="legend">
+          <span><i style="background:#2563eb"></i>当月产量（万吨）</span>
+          <span><i style="background:repeating-linear-gradient(45deg,#93b4f5,#93b4f5 3px,#eaf1fe 3px,#eaf1fe 6px);border:1px solid #93b4f5"></i>1—2 月合并累计</span>
+          <span><i class="ln" style="background:#c0392b"></i>当月同比（%）</span>
+        </div>
+        <div class="subnote">官方 1、2 月当月值为空（不画单月柱），第三方均分值已剔除。对比模式：浅蓝=2025，深蓝=2026。</div>
+        <details class="fold" style="margin-top:8px">
+          <summary>逐月明细、来源链接、加总校验与读法</summary>
+          <div class="tw"><table id="tblMonthly"></table></div>
+          <div class="box warn" id="mergedWarn" style="margin-top:8px"></div>
+          <div class="src" id="srcMonthly"></div>
+          <h3>加总校验（含 1—2 月累计）</h3>
+          <div class="tw"><table id="tblReconcile"></table></div>
+          <h3>曲线读法</h3>
+          <div class="card" style="padding:8px 10px"><ul class="plain" id="monthlyReading"></ul></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="box info" id="aldWebNote" style="margin-top:10px"></div>
+    <details class="fold">
+      <summary>其他数据源参考与口径对照：ALD 官网免费预览「运行产能」明细（不进主图）+ 四种产能口径速览</summary>
+      <div class="tw"><table id="tblAldWeb"></table></div>
+      <div class="subnote" id="aldWebListLink" style="margin-bottom:10px"></div>
+      <div class="tw"><table id="caliberMap"></table></div>
+      <div class="subnote" id="whyConclusion" style="margin-top:8px"></div>
+      <div class="card" id="whySurvey" style="margin-top:8px;padding:10px 12px"></div>
+      <div class="subnote" id="whyCorrect"></div>
+    </details>
+  </div>
+</section>
+
+<!-- ============ 03 天花板与政策（紧凑并排） ============ -->
+<section id="s-ceiling">
+  <h2><span class="num">02</span>产能天花板与政策机制
+    <span class="tag">机制一手 · 4,500 数字为存量共识</span>
+  </h2>
+
+  <div class="grid cols2">
+    <div class="panel">
+      <p class="lead" id="ceilingVerdict" style="margin:0 0 6px;font-size:12.5px"></p>
+      <ol class="chain" id="ceilingChain"></ol>
+      <div class="box ok" id="ceilingWrite"></div>
+      <details class="fold" style="margin-top:6px">
+        <summary>4,500 出处明细与禁写提醒</summary>
+        <div class="tw"><table id="tblCeiling"></table></div>
+        <div class="box block" id="ceilingDont"></div>
+      </details>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt" style="margin-bottom:6px">政策原文（成文文件只给机制，不给上限数字）</h3>
+      <div class="tw"><table><thead><tr><th style="text-align:left">文件 / 文号</th><th style="text-align:left">关键表述与出处</th></tr></thead><tbody id="policyList"></tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 缺口 ============ -->
+<section id="s-gaps">
+  <h2><span class="num">03</span>待补齐缺口</h2>
+  <div class="tw"><table id="tblGaps"></table></div>
+</section>
+
+<!-- ============ 05 留痕存档（默认折叠，保持页面紧凑） ============ -->
+<section id="s-capacity">
+  <h2><span class="num">04</span>留痕存档与官方取数入口 <span class="tag sec">二手禁用区折叠保存</span></h2>
+
+  <div class="box ok" style="margin:0 0 6px"><b>官方取数入口（2026-12-23 实测 200，Python 可直连）</b>
+    <a href="https://data.stats.gov.cn/dg/website/page.html#/pc/national/monthData" target="_blank" rel="noopener">国家数据 · 月度数据</a>　·
+    <a href="https://data.stats.gov.cn/dg/website/page.html#/pc/national/yearData" target="_blank" rel="noopener">年度数据</a>　·
+    <a href="https://www.stats.gov.cn/sj/ndsj/2026/indexch.htm" target="_blank" rel="noopener">《中国统计年鉴 2026》</a>　·
+    复现脚本：<code>数据库/scripts/fetch_nbs_monthly.py</code>
+  </div>
+
+  <details class="fold" id="sec-secondary-cap">
+    <summary><span style="color:#b42318">二手禁用留痕</span>：券商 / 期货转引的运行产能与利用率（未追溯 SMM 原始序列，不可引用）</summary>
+    <div class="box block" id="capBlock"></div>
+    <div class="tw"><table id="tblCapacity"></table></div>
+    <div class="subnote" id="capTrace"></div>
+    <div class="subnote" id="capClash"></div>
+    <div class="subnote" id="capAlt"></div>
+  </details>
+
+  <details class="fold" id="sec-xq-cost">
+    <summary><span style="color:#b42318">二手禁用留痕</span>：雪球《电解铝企业成本对比》5 图逐项核查（JM1184632 水印，未追溯原始研报，不可引用）</summary>
+    <div class="box block" id="xqConclusion"></div>
+    <div class="tw"><table id="tblXqAudit"></table></div>
+    <div class="subnote" id="xqDetailNote"></div>
+    <div class="tw"><table id="tblXqRows"></table></div>
+    <h3>一手锚点对照（可用，usable=1）</h3>
+    <div class="tw"><table id="tblXqCoefs"></table></div>
+    <div class="tw"><table id="tblXqOfficial"></table></div>
+    <h3>本库自算单吨营业成本（estimate 表，输入均为一手年报值）</h3>
+    <div class="tw"><table id="tblXqEst"></table></div>
+    <h3>来源墙（6 条二手禁用 + 10 条一手可用，全部附链接）</h3>
+    <div class="tw"><table id="tblXqSources"></table></div>
+  </details>
+
+  <details class="fold" id="s-blocked">
+    <summary>原 403 旧链接存档与 WAF UrlACL 根因说明（点击展开）</summary>
+    <div class="subnote" id="blockedNote" style="margin-bottom:8px"></div>
+    <div class="tw"><table id="tblBlocked"></table></div>
+    <h3>可用的新版官方入口</h3>
+    <div class="tw"><table id="tblNewLinks"></table></div>
+    <div class="subnote" id="blockedAlt" style="margin-top:8px"></div>
+  </details>
+</section>
+
+</main>
+
+<footer>
+  数据来源均附公开链接；「二手」数据来自研报或媒体转述，<b>未追溯到原始数据源前不进入可用图表与结论</b>。个人学习用途，不构成投资建议。
+</footer>
+
+<script src="data/cn.js"></script>
+<script src="data/cost_audit.js"></script>
+<script>
+(function(){
+  var D = window.CN_DATA;
+  var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var $ = function(id){ return document.getElementById(id); };
+  var defsHatch = function(id){
+    return '<defs><pattern id="'+id+'" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
+      '<rect width="7" height="7" fill="#eaf1fe"/><line x1="0" y1="0" x2="0" y2="7" stroke="#93b4f5" stroke-width="3"/></pattern></defs>';
+  };
+
+  /* ---------------- 01 右：年度产量（viewBox 600x320） ---------------- */
+  function drawOutput(){
+    var pts = D.output.points, n = pts.length;
+    var W=600, H=320, L=48, R=18;
+    var T1=28, H1=162, T2=248, H2=52;
+    var pw = W-L-R, maxV = 5000, maxY = 6;
+    var step = pw/n, bw = Math.min(52, step*0.5);
+    var yV = function(v){ return T1 + H1 - (v/maxV)*H1; };
+    var yY = function(v){ return T2 + H2 - (v/maxY)*H2; };
+    var cx = function(i){ return L + step*i + step/2; };
+    var s = '<text x="'+L+'" y="'+(T1-10)+'" font-size="11" font-weight="600" fill="#6b7684">产量（万吨）</text>';
+    for(var v=0; v<=maxV; v+=1000){
+      s += '<line x1="'+L+'" y1="'+yV(v)+'" x2="'+(W-R)+'" y2="'+yV(v)+'" stroke="#eef0f3" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(yV(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+v+'</text>';
+    }
+    pts.forEach(function(p,i){
+      var x = cx(i)-bw/2, y = yV(p.value), h = T1+H1-y;
+      var fill = p.complete ? '#2563eb' : 'url(#hatchO)';
+      s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="'+fill+'" opacity=".92"'+
+           (p.complete?'':' stroke="#93b4f5" stroke-dasharray="4 3"')+'>'+
+           '<title>'+esc(p.period)+'：'+p.value+' 万吨，同比 '+p.yoy+'%</title></rect>';
+      s += '<text x="'+cx(i)+'" y="'+(y-6)+'" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1d2530">'+p.value+'</text>';
+      s += '<text x="'+cx(i)+'" y="'+(T1+H1+17)+'" text-anchor="middle" font-size="11.5" fill="#1d2530">'+esc(p.period)+'</text>';
+      if(!p.complete){
+        s += '<text x="'+cx(i)+'" y="'+(T1+H1+31)+'" text-anchor="middle" font-size="10" fill="#b7791f">'+esc(p.label)+'·未完整</text>';
+      }
+    });
+    s += '<line x1="'+L+'" y1="'+(T1+H1)+'" x2="'+(W-R)+'" y2="'+(T1+H1)+'" stroke="#d6dae0" stroke-width="1"/>';
+
+    s += '<text x="'+L+'" y="'+(T2-8)+'" font-size="11" font-weight="600" fill="#6b7684">同比（%）</text>';
+    [0,2,4,6].forEach(function(g){
+      s += '<line x1="'+L+'" y1="'+yY(g)+'" x2="'+(W-R)+'" y2="'+yY(g)+'" stroke="#eef0f3" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(yY(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'%</text>';
+    });
+    s += '<path d="'+pts.map(function(p,i){ return (i?'L':'M')+cx(i)+' '+yY(p.yoy); }).join(' ')+'" fill="none" stroke="#c0392b" stroke-width="2"/>';
+    pts.forEach(function(p,i){
+      s += '<circle cx="'+cx(i)+'" cy="'+yY(p.yoy)+'" r="3.5" fill="#fff" stroke="#c0392b" stroke-width="2">'+
+           '<title>'+esc(p.period)+' 同比 '+p.yoy+'%</title></circle>';
+      var above = (i===0) ? false : (p.yoy >= pts[i-1].yoy);
+      var ly = yY(p.yoy) + (above ? -9 : 15);
+      s += '<text x="'+cx(i)+'" y="'+ly+'" text-anchor="middle" font-size="10.5" font-weight="600" fill="#c0392b">'+
+           (p.yoy>0?'+':'')+p.yoy+'%</text>';
+    });
+    s += '<line x1="'+L+'" y1="'+(T2+H2)+'" x2="'+(W-R)+'" y2="'+(T2+H2)+'" stroke="#d6dae0" stroke-width="1"/>';
+    $('chartOutput').innerHTML = defsHatch('hatchO') + s;
+  }
+
+  /* ---------------- 01 左：官方年末产能（viewBox 600x285） ---------------- */
+  function drawOfficialCap(){
+    var C=D.officialCapacity, pts=C.points, n=pts.length;
+    var W=600, H=285, L=46, R=14, T=28, BH=186;
+    var pw=W-L-R, step=pw/n, bw=32, maxV=5000;
+    var yV=function(v){ return T+BH-(v/maxV)*BH; };
+    var cx=function(i){ return L+step*i+step/2; };
+    var s='<text x="'+L+'" y="'+(T-10)+'" font-size="11" font-weight="600" fill="#6b7684">年末生产能力（万吨）</text>';
+    [0,1000,2000,3000,4000,5000].forEach(function(v){
+      s += '<line x1="'+L+'" y1="'+yV(v)+'" x2="'+(W-R)+'" y2="'+yV(v)+'" stroke="#eef0f3" stroke-width="1"/>'+
+           '<text x="'+(L-6)+'" y="'+(yV(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+v+'</text>';
+    });
+    var ry=yV(4500);
+    s += '<line x1="'+L+'" y1="'+ry+'" x2="'+(W-R)+'" y2="'+ry+'" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="5 4"/>';
+    pts.forEach(function(p,i){
+      var x=cx(i)-bw/2, y=yV(p.v), h=T+BH-y;
+      s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="#2563eb" opacity=".88">'+
+           '<title>'+p.year+' 年：'+p.v+' 万吨（'+esc(p.book)+'）</title></rect>';
+      s += '<text x="'+cx(i)+'" y="'+(y-6)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#1d2530" style="paint-order:stroke;stroke:#ffffff;stroke-width:3">'+p.v.toFixed(1)+'</text>';
+      s += '<text x="'+cx(i)+'" y="'+(T+BH+17)+'" text-anchor="middle" font-size="10.5" fill="#1d2530">'+p.year+'</text>';
+    });
+    s += '<line x1="'+L+'" y1="'+(T+BH)+'" x2="'+(W-R)+'" y2="'+(T+BH)+'" stroke="#d6dae0" stroke-width="1"/>';
+    s += '<text x="'+L+'" y="'+(H-8)+'" font-size="10.5" fill="#c0392b">红虚线 = 4,500 合规指标参考线（与设备能力不同口径，不可相减算超产）</text>';
+    $('chartCapOfficial').innerHTML = s;
+  }
+
+  /* ---------------- 02 右：月度产量（viewBox 600x330） ---------------- */
+  var YEAR = '2026';
+  function drawMonthly(){
+    var M = D.monthly, y25 = M.years['2025'], y26 = M.years['2026'];
+    var W=600, H=330, L=44, R=16;
+    var T1=28, H1=144, T2=236, H2=62;
+    var pw=W-L-R, n=12, step=pw/n;
+    var minV=340, maxV=420, maxY=6, minY=-2;
+    var yV=function(v){ return T1+H1-(v-minV)/(maxV-minV)*H1; };
+    var yY=function(v){ return T2+H2-(v-minY)/(maxY-minY)*H2; };
+    var cx=function(i){ return L+step*i+step/2; };
+    var s='';
+    var cmp = YEAR==='cmp';
+    var cur = M.years[cmp?'2026':YEAR];
+    var bw = cmp ? 14 : 26;
+
+    s += '<text x="'+L+'" y="'+(T1-10)+'" font-size="11" font-weight="600" fill="#6b7684">当月产量（万吨）</text>';
+    [340,360,380,400,420].forEach(function(v){
+      s += '<line x1="'+L+'" y1="'+yV(v)+'" x2="'+(W-R)+'" y2="'+yV(v)+'" stroke="#eef0f3" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(yV(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+v+'</text>';
+    });
+    s += '<text x="'+(W-R)+'" y="'+(T1-10)+'" text-anchor="end" font-size="10" fill="#9aa3af">纵轴 340—420</text>';
+
+    for(var i=0;i<n;i++){
+      var m=i+1;
+      if(cmp){
+        [['2025',y25,'#93b4f5'],['2026',y26,'#2563eb']].forEach(function(t,ti){
+          var row=t[1].rows.filter(function(r){return r.m===m;})[0];
+          if(row && row.v!=null){
+            var x = cx(i) + (ti===0 ? -bw-1 : 1);
+            var y=yV(row.v), h=T1+H1-y;
+            s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="2" fill="'+t[2]+'" opacity=".92">'+
+                 '<title>'+t[0]+' 年 '+m+' 月：'+row.v+' 万吨</title></rect>';
+          }
+        });
+        if(m===1){
+          s += '<text x="'+(cx(0)+step/2)+'" y="'+(T1+H1-8)+'" text-anchor="middle" font-size="9.5" fill="#8a5b12">1—2月仅发累计</text>';
+        }
+      }else{
+        var row=cur.rows.filter(function(r){return r.m===m;})[0];
+        var x=cx(i)-bw/2;
+        if(row && row.merged && row.v==null){
+          if(m===1){
+            var row2=cur.rows.filter(function(r){return r.m===2;})[0];
+            var bx0=cx(0)-step*0.44, bwM=step*2*0.88, bh=52, by=T1+H1-bh;
+            s += '<rect x="'+bx0+'" y="'+by+'" width="'+bwM+'" height="'+bh+'" rx="3" fill="url(#hatchM)" stroke="#93b4f5" stroke-dasharray="4 3">'+
+                 '<title>1—2 月合并累计 '+row2.cum+' 万吨（+'+(row2.cumYoy!=null?row2.cumYoy:'—')+'%），官方未单列 1、2 月当月值</title></rect>';
+            s += '<text x="'+(cx(0)+step/2)+'" y="'+(by+20)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#8a5b12">1—2 月合并累计</text>';
+            s += '<text x="'+(cx(0)+step/2)+'" y="'+(by+39)+'" text-anchor="middle" font-size="13" font-weight="700" fill="#8a5b12">'+row2.cum+'</text>';
+          }
+        }else if(row && row.v!=null){
+          var y=yV(row.v), h=T1+H1-y;
+          s += '<rect x="'+x+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3" fill="#2563eb" opacity=".92">'+
+               '<title>'+YEAR+' 年 '+m+' 月：'+row.v+' 万吨，同比 '+(row.yoy>0?'+':'')+row.yoy+'%</title></rect>';
+          s += '<text x="'+cx(i)+'" y="'+(y-6)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#1d2530">'+row.v+'</text>';
+        }else{
+          s += '<text x="'+cx(i)+'" y="'+(T1+H1-8)+'" text-anchor="middle" font-size="10" fill="#9aa3af">未发布</text>';
+        }
+      }
+      s += '<text x="'+cx(i)+'" y="'+(T1+H1+18)+'" text-anchor="middle" font-size="11" fill="#1d2530">'+m+'月</text>';
+    }
+    s += '<line x1="'+L+'" y1="'+(T1+H1)+'" x2="'+(W-R)+'" y2="'+(T1+H1)+'" stroke="#d6dae0" stroke-width="1"/>';
+
+    s += '<text x="'+L+'" y="'+(T2-8)+'" font-size="11" font-weight="600" fill="#6b7684">当月同比（%）</text>';
+    [-2,0,2,4,6].forEach(function(g){
+      s += '<line x1="'+L+'" y1="'+yY(g)+'" x2="'+(W-R)+'" y2="'+yY(g)+'" stroke="'+(g===0?'#d6dae0':'#eef0f3')+'" stroke-width="1"/>';
+      s += '<text x="'+(L-6)+'" y="'+(yY(g)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+g+'%</text>';
+    });
+    var series = cmp ? [['2025',y25,'#93b4f5'],['2026',y26,'#c0392b']] : [[YEAR,cur,'#c0392b']];
+    series.forEach(function(t){
+      var pts=[];
+      t[1].rows.forEach(function(r){ if(r.yoy!=null) pts.push({i:r.m-1,v:r.yoy,m:r.m}); });
+      if(pts.length>1){
+        s += '<path d="'+pts.map(function(p,k){return (k?'L':'M')+cx(p.i)+' '+yY(p.v);}).join(' ')+
+             '" fill="none" stroke="'+t[2]+'" stroke-width="2" stroke-linejoin="round"'+(cmp&&t[0]==='2025'?' stroke-dasharray="4 3"':'')+'/>';
+      }
+      pts.forEach(function(p){
+        s += '<circle cx="'+cx(p.i)+'" cy="'+yY(p.v)+'" r="3" fill="#fff" stroke="'+t[2]+'" stroke-width="1.8">'+
+             '<title>'+t[0]+' 年 '+p.m+' 月同比 '+(p.v>0?'+':'')+p.v+'%</title></circle>';
+        if(!cmp){
+          s += '<text x="'+cx(p.i)+'" y="'+(yY(p.v)+(p.v>=0?-8:13))+'" text-anchor="middle" font-size="10" font-weight="600" fill="'+
+               (p.v>=0?'#c0392b':'#1e8449')+'">'+(p.v>0?'+':'')+p.v+'%</text>';
+        }
+      });
+    });
+    s += '<line x1="'+L+'" y1="'+(T2+H2)+'" x2="'+(W-R)+'" y2="'+(T2+H2)+'" stroke="#d6dae0" stroke-width="1"/>';
+    $('chartMonthly').innerHTML = defsHatch('hatchM') + s;
+
+    var info;
+    if(cmp){
+      info = '<b>2025 vs 2026</b>　25全年 '+y25.total+'（+'+y25.totalYoy+'%） · 26年1—'+y26.upto+'月 '+y26.total+'（+'+y26.totalYoy+'%）';
+    }else{
+      info = '<b>'+YEAR+' 年</b>　'+(cur.complete?'全年 ':'1—'+cur.upto+' 月 ')+cur.total+' 万吨（'+(cur.totalYoy>0?'+':'')+cur.totalYoy+'%）'+(cur.complete?'':'，12 月未发');
+    }
+    $('yearInfo').innerHTML = info;
+  }
+
+  /* ---------------- 02 左：ALD 在产产能（viewBox 600x275） ---------------- */
+  function drawAld(){
+    var A=D.aldCapacity, pts=A.points, n=pts.length;
+    $('aldIntro').innerHTML = '<b>口径提示</b>　'+esc(A.caliber)+'。';
+    var W=600, H=275, L=44, R=16, T=28, BH=182;
+    var vals = pts.map(function(p){return p.v;});
+    var minRaw = Math.min.apply(null, vals), maxRaw = Math.max.apply(null, vals);
+    var minV = Math.floor((minRaw-20)/50)*50, maxV = Math.ceil((maxRaw+20)/50)*50;
+    var step=(W-L-R)/n;
+    var yV=function(v){ return T+BH-(v-minV)/(maxV-minV)*BH; };
+    var cx=function(i){ return L+step*i+step/2; };
+    var s='<text x="'+L+'" y="'+(T-10)+'" font-size="11" font-weight="600" fill="#6b7684">在产产能（万吨，纵轴 '+minV+'—'+maxV+'，非从零起）</text>';
+    for(var v=minV; v<=maxV; v+=50){
+      s += '<line x1="'+L+'" y1="'+yV(v)+'" x2="'+(W-R)+'" y2="'+yV(v)+'" stroke="#eef0f3" stroke-width="1"/>'+
+           '<text x="'+(L-6)+'" y="'+(yV(v)+3.5)+'" text-anchor="end" font-size="10" fill="#9aa3af">'+v+'</text>';
+    }
+    s += '<path d="'+pts.map(function(p,i){return (i?'L':'M')+cx(i)+' '+yV(p.v);}).join(' ')+
+         '" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linejoin="round"/>';
+    pts.forEach(function(p,i){
+      var isKey = (i===0 || i===n-1 || i%4===0 || p.v===maxRaw);
+      s += '<circle cx="'+cx(i)+'" cy="'+yV(p.v)+'" r="2.8" fill="#fff" stroke="#1d4ed8" stroke-width="1.6">'+
+           '<title>'+p.period+'：'+p.v+' 万吨</title></circle>';
+      if(isKey){
+        s += '<text x="'+(i===0?cx(i)+12:cx(i))+'" y="'+(yV(p.v)-8)+'" text-anchor="middle" font-size="10" font-weight="600" fill="#1d2530">'+p.v+'</text>';
+      }
+      if(i%4===0 || i===n-1){
+        s += '<text x="'+cx(i)+'" y="'+(T+BH+16)+'" text-anchor="middle" font-size="10" fill="#6b7684">'+p.period.slice(2)+'</text>';
+      }
+    });
+    s += '<line x1="'+L+'" y1="'+(T+BH)+'" x2="'+(W-R)+'" y2="'+(T+BH)+'" stroke="#d6dae0" stroke-width="1"/>';
+    $('chartAld').innerHTML = s;
+
+    var h='<thead><tr><th>月份</th><th>在产（万吨）</th><th>环比</th><th>月份</th><th>在产（万吨）</th><th>环比</th></tr></thead><tbody>';
+    var half=Math.ceil(n/2);
+    for(var r=0; r<half; r++){
+      var rowFn=function(p, idx){
+        if(!p) return '<td></td><td></td><td></td>';
+        var d = idx>0 ? (p.v - pts[idx-1].v) : null;
+        var cls = d==null?'dim':(d>0?'up':(d<0?'down':''));
+        return '<td>'+p.period+'</td><td><b>'+p.v+'</b></td><td class="'+cls+'">'+(d==null?'—':(d>0?'+':'')+d.toFixed(1))+'</td>';
+      };
+      h += '<tr>'+rowFn(pts[r], r)+rowFn(pts[r+half], r+half)+'</tr>';
+    }
+    $('tblAld').innerHTML = h+'</tbody>';
+    $('srcAld').innerHTML = '来源：'+esc(A.org)+'（'+esc(A.channel)+' '+esc(A.windCode)+'） · <a href="'+A.sourceUrl+'" target="_blank" rel="noopener">ALD 官网</a><br>'+esc(A.note);
+  }
+
+  function aldWebBlocks(){
+    var T = D.tracedCapacity, W = D.aldOfficialMonthly;
+    $('tracedCapBox').innerHTML = '<b>已追溯一手可用：2026-10 ALD 运行产能 '+T.running+' 万吨</b>'+
+      '建成产能 '+T.built+' 万吨。与华创 p10 的 4,552.1 完全一致，出处已核实为 ALD 官网本文免费预览（'+esc(T.source.pub)+'）'+
+      ' · <a href="'+T.source.url+'" target="_blank" rel="noopener">打开 ALD 原文</a>。'+
+      '<br><span style="font-size:11.5px">注意：同表 99.77% 利用率在 ALD 付费段未核到，仍禁用；本数为「运行产能」口径，不与上图「在产产能」混画。</span>';
+
+    $('aldWebNote').innerHTML = '<b>其他产能数据源提示（为什么主图仍以 Wind 为准）</b>'+
+      'ALD 官网每月发布《中国电解铝产能分析》，其<strong>公开免费预览</strong>直接给出当月「运行产能」和「建成产能」（如 2026-11 运行 4,547.0 / 建成 4,585.0 万吨），但开工率与分省明细需单篇 ¥19 或会员；且官网只能逐篇拼接、无免费历史序列批量导出，连续性不如 Wind。故月度产能主图统一采用 Wind 连续在产产能序列，ALD 官网值作旁证参考。';
+
+    var wm = {};
+    D.aldCapacity.points.forEach(function(p){ wm[p.period] = p.v; });
+    var h = '<thead><tr><th>月份</th><th>ALD 官网运行产能</th><th>ALD 官网建成产能</th><th>Wind 在产产能（对照）</th><th>运行−在产差</th><th style="text-align:left">ALD 原文</th></tr></thead><tbody>';
+    W.rows.slice().reverse().forEach(function(r){
+      var wv = wm[r.period];
+      var diff = wv!=null ? (r.running - wv) : null;
+      h += '<tr><td>'+r.period+'</td><td><b>'+r.running+'</b></td><td>'+r.built+'</td><td class="dim">'+(wv!=null?wv:'—')+'</td>'+
+           '<td>'+(diff==null?'—':(diff>0?'+':'')+diff.toFixed(1))+'</td>'+
+           '<td style="text-align:left;font-size:11.5px"><a href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.pub)+' 发布 · 免费预览</a></td></tr>';
+    });
+    $('tblAldWeb').innerHTML = h+'</tbody>';
+    $('aldWebListLink').innerHTML = esc(W.note)+' · <a href="'+W.listUrl+'" target="_blank" rel="noopener">ALD 电解铝资讯列表</a>';
+  }
+
+  /* ---------------- 表格与文本块 ---------------- */
+  function tables(){
+    var pts = D.output.points, h = '<thead><tr><th>年份</th><th>产量（万吨）</th><th>同比</th><th style="text-align:left">口径</th></tr></thead><tbody>';
+    pts.forEach(function(p){
+      var cls = p.yoy>0?'up':(p.yoy<0?'down':'');
+      h += '<tr><td>'+esc(p.period)+'</td><td>'+p.value+'</td><td class="'+cls+'">'+(p.yoy>0?'+':'')+p.yoy+'%</td>' +
+           '<td style="text-align:left;font-size:11.5px;color:#6b7684">'+(p.complete?'全年':esc(p.label)+'（未完整）')+'</td></tr>';
+    });
+    $('tblOutput').innerHTML = h+'</tbody>';
+
+    var so = D.output.source;
+    $('srcOutput').innerHTML = esc(so.org)+'《'+esc(so.title)+'》（'+esc(so.pub)+'） · <a href="'+so.url+'" target="_blank" rel="noopener">月报原文</a>';
+
+    var C = D.officialCapacity, ch='<thead><tr><th>年份</th><th>年末产能</th><th>同比增减</th><th style="text-align:left">出处</th></tr></thead><tbody>';
+    C.points.forEach(function(p,i){
+      var d = i? (p.v-C.points[i-1].v) : null;
+      ch += '<tr><td>'+p.year+'</td><td><b>'+p.v.toFixed(2)+'</b></td><td class="'+(d==null?'dim':(d>0?'up':'down'))+'">'+
+            (d==null?'—':(d>0?'+':'')+d.toFixed(2))+'</td><td style="text-align:left;font-size:11.5px;color:#6b7684">'+esc(p.book)+'</td></tr>';
+    });
+    $('tblOfficialCap').innerHTML = ch+'</tbody>';
+    $('srcOfficialCap').innerHTML = C.urls.map(function(u){ return '<a href="'+u.url+'" target="_blank" rel="noopener">'+esc(u.label)+'</a>'; }).join(' · ');
+
+    $('ybMini').innerHTML = '<b>4,501.55 已找到官方出处（与 4,501.6 / 4,502 并存不矛盾）</b>'+
+      '2025 年产量三个官方值：月报正文整数 <b>4,502</b>、月度库快报累计 <b>4,501.6</b>、2026 年鉴表 13-12 核实值 <b>4,501.55</b>（华创研报即取年鉴口径）。2023 年鉴 4,197.97 比月报累计 4,159.4 高 38.57 也是同一原因（年报核实 vs 快报初步），两套不可混算增速。'+
+      ' <a href="https://www.stats.gov.cn/sj/ndsj/2026/html/C13-12.jpg" target="_blank" rel="noopener">2026 年鉴原图</a>';
+
+    var Y=D.yearbookOutput;
+    $('yearbookNote').textContent = Y.note;
+    var yh='<thead><tr><th>年份</th><th>年鉴 13-12</th><th>月报/月度库</th><th>差额</th></tr></thead><tbody>';
+    Y.rows.forEach(function(r){
+      yh += '<tr><td>'+r.year+'</td><td>'+(r.yb==null?'—':r.yb)+'</td><td>'+(r.pub==null?'—':r.pub)+'</td><td class="'+(r.gap==null?'dim':(Math.abs(r.gap)>5?'up':''))+'">'+(r.gap==null?'—':(r.gap>0?'+':'')+r.gap)+'</td></tr>';
+    });
+    $('tblYearbook').innerHTML = yh+'</tbody>';
+    $('srcYearbook').innerHTML = Y.urls.map(function(u){ return '<a href="'+u.url+'" target="_blank" rel="noopener">'+esc(u.label)+'</a>'; }).join(' · ');
+
+    var w = D.caliberWarning;
+    $('caliberWarn').innerHTML = '<b>'+esc(w.title)+'</b>'+esc(w.text)+'<br><code>'+esc(w.demo)+'</code> · <a href="'+w.url+'" target="_blank" rel="noopener">附注原文</a>';
+
+    // 月度表与读法
+    var M=D.monthly, cur=M.years[YEAR==='cmp'?'2026':YEAR];
+    var mh='<thead><tr><th>月份</th><th>当月</th><th>同比</th><th>累计</th><th>累计同比</th><th style="text-align:left">备注</th></tr></thead><tbody>';
+    cur.rows.forEach(function(r){
+      var c1 = r.yoy==null?'dim':(r.yoy>0?'up':'down');
+      var note = r.merged ? (r.m===1 ? '1 月免报，官方当月值为空' : '1—2 月合并累计 '+r.cum+' 万吨（+'+r.cumYoy+'%），官方无单月值') : '';
+      mh += '<tr><td>'+r.m+' 月</td><td class="'+(r.v==null?'dim':'')+'">'+(r.v==null?'—':r.v)+'</td>' +
+            '<td class="'+c1+'">'+(r.yoy==null?'—':(r.yoy>0?'+':'')+r.yoy+'%')+'</td>' +
+            '<td class="'+(r.cum==null?'dim':'')+'">'+(r.cum==null?'—':r.cum)+'</td>' +
+            '<td class="'+(r.cumYoy==null?'dim':(r.cumYoy>0?'up':'down'))+'">'+(r.cumYoy==null?'—':(r.cumYoy>0?'+':'')+r.cumYoy+'%')+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px;color:#6b7684">'+note+'</td></tr>';
+    });
+    if(!cur.complete){
+      mh += '<tr><td class="dim">12 月</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td style="text-align:left;font-size:11.5px;color:#9aa3af">统计局尚未发布</td></tr>';
+    }
+    $('tblMonthly').innerHTML=mh+'</tbody>';
+
+    $('mergedWarn').innerHTML = '<b>1—2 月说明</b>'+esc(M.caliber);
+
+    var sh='<thead><tr><th style="text-align:left">来源</th><th style="text-align:left">说明</th></tr></thead><tbody>';
+    M.sources.forEach(function(s){
+      sh += '<tr><td style="text-align:left;white-space:normal"><a href="'+s.url+'" target="_blank" rel="noopener">'+esc(s.org)+'</a></td><td style="text-align:left;white-space:normal;font-size:12px">'+esc(s.note)+'</td></tr>';
+    });
+    $('srcMonthly').innerHTML = '<div class="tw" style="margin-top:8px"><table>'+sh+'</tbody></table></div>';
+
+    var rh='<thead><tr><th>年份</th><th>加总值</th><th>官方累计</th><th>差额</th><th style="text-align:left">说明</th></tr></thead><tbody>';
+    M.reconcile.forEach(function(x){
+      rh += '<tr><td>'+x.year+'</td><td>'+x.sum+'</td><td>'+x.official+'</td><td class="'+(Math.abs(x.gap)>5?'up':'')+'">'+(x.gap>0?'+':'')+x.gap+'</td><td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(x.note)+'</td></tr>';
+    });
+    $('tblReconcile').innerHTML = rh+'</tbody>';
+    $('monthlyReading').innerHTML = M.reading.map(function(t){return '<li>'+esc(t)+'</li>';}).join('');
+
+    // 四口径速览
+    $('caliberMap').innerHTML = '<thead><tr><th style="text-align:left">口径名称</th><th>代表数值</th><th style="text-align:left">频率/时点</th><th style="text-align:left">谁发布 / 能否直接用</th></tr></thead><tbody>'+
+      '<tr><td style="text-align:left;font-weight:600">年末生产能力（设备能力）</td><td>2025 年 4,776.24 万吨</td><td style="text-align:left">年度、年末</td><td style="text-align:left">统计局年鉴表 13-15（一手，滞后至次年年鉴）</td></tr>'+
+      '<tr><td style="text-align:left;font-weight:600">月度在产产能（ALD 口径）</td><td>2026-11 为 4,547.1 万吨</td><td style="text-align:left">月度、月末</td><td style="text-align:left">ALD 原始序列经 Wind EDB 提取（一手，与 SMM 运行产能不同名）</td></tr>'+
+      '<tr><td style="text-align:left;font-weight:600">合规产能指标（「天花板」）</td><td>约 4,500 万吨</td><td style="text-align:left">政策存量共识</td><td style="text-align:left">2017 清理整顿存量结果，非成文上限；不能与在产产能相减算超产</td></tr>'+
+      '<tr><td style="text-align:left;font-weight:600">运行产能 / 利用率（SMM 等）</td><td>如 4,552.1 / 99.77%（禁用）</td><td style="text-align:left">周 / 月度</td><td style="text-align:left">研报转引 SMM/ALD，未追溯原始序列 → 仅留痕不进结论</td></tr></tbody>';
+
+    var sv=D.whyThirdParty.survey;
+    $('whySurvey').innerHTML = '<b>'+esc(sv.name)+'（产品代码 '+esc(sv.code)+'）</b><ul class="plain" style="margin-top:4px">'+
+      sv.caveats.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>';
+    $('whyConclusion').textContent = D.whyThirdParty.conclusion;
+    $('whyCorrect').textContent = D.whyThirdParty.correction;
+  }
+
+  function ceilingPolicy(){
+    var c = D.ceiling;
+    $('ceilingVerdict').innerHTML = '<b>'+c.number+' 万吨「天花板」</b>'+esc(c.verdict)+'，成文文件只有等量/减量置换机制。';
+    $('ceilingChain').innerHTML = c.chain.map(function(t,i){ return '<li'+(i===2?' class="hit"':'')+'>'+esc(t)+'</li>'; }).join('');
+    $('ceilingWrite').innerHTML = esc(c.writing);
+    var th='<thead><tr><th style="text-align:left">出处</th><th>性质</th><th style="text-align:left">原文</th></tr></thead><tbody>';
+    c.origins.forEach(function(o){
+      th += '<tr><td style="text-align:left;white-space:normal">'+esc(o.org)+'<br><span style="font-size:11px;color:#9aa3af">'+esc(o.date)+'</span></td>'+
+            '<td><span class="tag '+(o.tier==='primary'?'pri':'sec')+'">'+(o.tier==='primary'?'一手':'二手')+'</span></td>'+
+            '<td style="text-align:left;white-space:normal;max-width:300px;font-size:12px">「'+esc(o.quote)+'」'+(o.url?' <a href="'+o.url+'" target="_blank" rel="noopener">链接</a>':'')+'</td></tr>';
+    });
+    $('tblCeiling').innerHTML = th+'</tbody>';
+    $('ceilingDont').innerHTML = '<b>不要写</b>'+esc(c.dontWrite)+'<br><b>坑</b>'+esc(c.trap);
+
+    $('policyList').innerHTML = D.policy.map(function(p){
+      return '<tr><td style="text-align:left;white-space:normal;width:38%;font-weight:600">'+esc(p.name)+
+             '<div style="font-weight:400;font-size:11px;color:#6b7684">'+esc(p.doc)+' · '+esc(p.date)+'</div></td>' +
+             '<td style="text-align:left;white-space:normal;font-size:12px">「'+esc(p.quote)+'」<br><span style="font-size:11.5px;color:#6b7684">'+esc(p.key)+'</span> · <a href="'+p.url+'" target="_blank" rel="noopener">原文</a></td></tr>';
+    }).join('');
+  }
+
+  function bottomBlocks(){
+    var c = D.capacity;
+    $('capBlock').innerHTML = '<b>二手数据不可引用</b>'+esc(c.blockReason);
+    var h = '<thead><tr><th>时点</th><th>建成</th><th>运行</th><th>开工率</th><th>可用状态</th><th style="text-align:left">转引方</th><th style="text-align:left">声称上游</th></tr></thead><tbody>';
+    c.rows.forEach(function(r){
+      h += '<tr><td>'+esc(r.period)+'</td><td class="dim">'+(r.built==null?'—':r.built)+'</td><td class="dim">'+(r.running==null?'—':r.running)+'</td>' +
+           '<td class="dim">'+(r.rate==null?'—':r.rate+'%')+'</td>' +
+           '<td style="text-align:left;white-space:normal;font-size:11.5px">'+(r.tracedRunning?'<span class="tag pri">4,552.1 已可用</span><br><span style="color:#b42318">99.77% 仍禁用</span>':'<span class="tag sec">整行禁用</span>')+'</td>' +
+           '<td style="text-align:left">'+(r.url?'<a href="'+r.url+'" target="_blank" rel="noopener">'+esc(r.org)+'</a>':esc(r.org))+'</td>' +
+           '<td style="text-align:left"><span class="tag sec">'+esc(r.upstream)+'</span></td></tr>';
+    });
+    $('tblCapacity').innerHTML = h+'</tbody>';
+    $('capTrace').textContent = '追溯路径：'+c.traceHow;
+    $('capClash').textContent = '同点冲突：'+c.caliberClash;
+    $('capAlt').textContent = '一手替代：'+c.officialAlt;
+
+    var gh = '<thead><tr><th style="text-align:left">缺什么</th><th style="text-align:left">为什么需要</th><th style="text-align:left">怎么补</th></tr></thead><tbody>';
+    D.gaps.forEach(function(g){
+      gh += '<tr><td style="text-align:left;white-space:normal;font-weight:600">'+esc(g.what)+'</td><td style="text-align:left;white-space:normal;font-size:12px">'+esc(g.why)+'</td><td style="text-align:left;white-space:normal;font-size:12px;color:#6b7684">'+esc(g.how)+'</td></tr>';
+    });
+    $('tblGaps').innerHTML = gh+'</tbody>';
+
+    var B=D.blockedLinks;
+    $('blockedNote').innerHTML = esc(B.note);
+    var render=function(arr){
+      var hh='<thead><tr><th style="text-align:left">链接</th><th>状态</th><th style="text-align:left">说明</th></tr></thead><tbody>';
+      arr.forEach(function(it){
+        var ok = String(it.code)==='200';
+        hh += '<tr><td style="text-align:left;white-space:normal"><a href="'+it.url+'" target="_blank" rel="noopener">'+esc(it.label)+'</a></td>'+
+              '<td '+(ok?'style="color:#1e8449"':'class="up"')+'><b>'+esc(it.code)+'</b></td>'+
+              '<td style="text-align:left;white-space:normal;font-size:12px">'+esc(it.use)+'</td></tr>';
+      });
+      return hh+'</tbody>';
+    };
+    $('tblBlocked').innerHTML = render(B.items);
+    $('tblNewLinks').innerHTML = render(B.newLinks);
+    $('blockedAlt').textContent = B.okAlt;
+  }
+
+  /* ---------------- 05 折叠区：雪球成本拆分逐项核查（全部二手禁用） ---------------- */
+  function costAuditBlocks(){
+    var A = window.COST_AUDIT;
+    if(!A) return;
+    var srcByKey = {};
+    A.sources.secondary.concat(A.sources.primary).forEach(function(s){ srcByKey[s.key] = s; });
+    var link = function(s){
+      return s ? '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.org)+'</a>' : '';
+    };
+    var p = A.post;
+    $('xqConclusion').innerHTML =
+      '<b>核查结论：原帖与 5 张配图均无出处、无参数时点，全部 usable=0 禁用</b>' +
+      '原帖《'+esc(p.title)+'》（'+esc(p.author)+'，'+esc(p.pub_date)+'，' +
+      '<a href="'+esc(p.url)+'" target="_blank" rel="noopener">雪球原文</a>）；5 张图统一水印 ' + esc(p.watermark) + '。' +
+      esc(p.conclusion) + '<br>' +
+      '落库结果：二手拆分数据点 58 条（全部 usable=0，进 v_untraced 待追溯清单）；' +
+      '一手技术系数 13 条、2022 年报法定披露锚点 17 条（usable=1）；本库亲手计算单吨营业成本 4 条（estimate 表）。' +
+      '下方所有雪球数值只作留痕与算术验算，<b>不进可用图表、不进结论、不作估算输入</b>。';
+
+    var ah = '<thead><tr><th style="text-align:left">公司 / 基地</th><th>分项小计之和</th><th>图列完全成本</th><th>差额</th>' +
+             '<th>平均运费</th><th>图列总成本</th><th>验算结果</th><th style="text-align:left">算术核对说明</th></tr></thead><tbody>';
+    A.tables.forEach(function(t){
+      t.audit.forEach(function(a){
+        if(a.compositeCost != null){
+          ah += '<tr><td style="text-align:left;font-weight:600">'+esc(t.company)+' · 综合成本</td>' +
+                '<td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td>' +
+                '<td class="up">'+esc(a.compositeCost)+'</td>' +
+                '<td><span class="tag sec">不可复现</span></td>' +
+                '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(a.note)+'</td></tr>';
+        } else {
+          var dt = a.diffTotal == null ? '—' : (a.diffTotal === 0 ? '一致' : '差 '+a.diffTotal);
+          var mul = a.mulErrors.length ? '乘法误差：'+esc(a.mulErrors.join('、')) : '单价×消耗全部吻合';
+          ah += '<tr><td style="text-align:left;font-weight:600">'+(t.sides ? esc(t.company)+' · '+esc(a.side) : esc(t.company))+'</td>' +
+                '<td>'+esc(a.rowSum)+'</td><td>'+esc(a.statedFull)+'</td>' +
+                '<td class="'+(a.diffFull===0?'':'up')+'">'+(a.diffFull>0?'+':'')+esc(a.diffFull)+'</td>' +
+                '<td class="dim">'+(a.avgFreight==null?'—':esc(a.avgFreight))+'</td>' +
+                '<td>'+esc(a.statedTotal)+'</td>' +
+                '<td>'+(a.diffTotal==null?'<span class="tag sec">未列运费</span>':(a.diffTotal===0?'<span class="tag pri">'+esc(dt)+'</span>':'<span class="tag sec">'+esc(dt)+'</span>'))+'</td>' +
+                '<td style="text-align:left;white-space:normal;font-size:11.5px">'+mul+'</td></tr>';
+        }
+      });
+    });
+    $('tblXqAudit').innerHTML = ah + '</tbody>';
+
+    $('xqDetailNote').textContent =
+      '算术核对要点：中国铝业分项小计之和 15632 与图列完全成本 15852 差 +220（为 5 张图中唯一显著不自洽项，且未列平均运输成本）；' +
+      '中国宏桥 15755 vs 15754、神火云南 15302 vs 15301、神火新疆 13060 vs 13059、天山 13846 vs 13845 均为 ±1 四舍五入误差；' +
+      '云铝、神火两基地、天山的「完全成本 + 平均运输成本 = 总成本」全部闭合；神火综合成本 14126 需云南权重约 25.35%，与 2022 年云南 90 万吨/新疆 80 万吨产能结构不符。';
+
+    var rh = '<thead><tr><th style="text-align:left">公司</th><th style="text-align:left">口径</th><th style="text-align:left">成本项</th>' +
+             '<th>不含税单价</th><th>吨铝消耗</th><th>图列小计(元/吨)</th><th>单价×消耗</th><th>状态</th></tr></thead><tbody>';
+    A.tables.forEach(function(t){
+      var sides = t.sides ? t.sides : [t.company];
+      sides.forEach(function(sname, si){
+        t.rows.forEach(function(r){
+          var pr = Array.isArray(r.price) ? r.price[si] : r.price;
+          var co = Array.isArray(r.cons) ? r.cons[si] : r.cons;
+          var su = Array.isArray(r.sub) ? r.sub[si] : r.sub;
+          var calc = (typeof pr==='number' && typeof co==='number') ? (pr*co).toFixed(1) : '—';
+          rh += '<tr><td style="text-align:left">'+esc(t.company)+'</td><td style="text-align:left">'+(t.sides ? esc(sname) : '单口径')+'</td>' +
+                '<td style="text-align:left">'+esc(r.item)+'</td><td class="dim">'+(pr==null?'—':esc(pr))+'</td>' +
+                '<td class="dim">'+(co==null?'—':esc(co))+'</td><td class="dim">'+esc(su)+'</td>' +
+                '<td class="dim">'+calc+'</td><td><span class="tag sec">二手禁用</span></td></tr>';
+        });
+      });
+    });
+    $('tblXqRows').innerHTML = rh + '</tbody>';
+
+    var ch = '<thead><tr><th style="text-align:left">主体 / 标准</th><th>期间</th><th style="text-align:left">指标</th><th>数值</th>' +
+             '<th style="text-align:left">单位</th><th style="text-align:left">口径说明</th><th style="text-align:left">一手来源</th></tr></thead><tbody>';
+    A.coefs.forEach(function(c){
+      ch += '<tr><td style="text-align:left">'+esc(c.company)+'</td><td>'+esc(c.period)+'</td>' +
+            '<td style="text-align:left">'+esc(c.name)+'</td><td><b>'+esc(c.value)+'</b></td>' +
+            '<td style="text-align:left">'+esc(c.unit)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(c.caliber)+'</td>' +
+            '<td style="text-align:left">'+link(srcByKey[c.sourceKey])+'</td></tr>';
+    });
+    $('tblXqCoefs').innerHTML = ch + '</tbody>';
+
+    var oh = '<thead><tr><th style="text-align:left">公司</th><th>期间</th><th style="text-align:left">法定披露项目</th><th>数值</th>' +
+             '<th style="text-align:left">单位</th><th style="text-align:left">口径说明</th><th style="text-align:left">一手来源</th></tr></thead><tbody>';
+    A.official.forEach(function(o){
+      oh += '<tr><td style="text-align:left">'+esc(o.company)+'</td><td>'+esc(o.period)+'</td>' +
+            '<td style="text-align:left">'+esc(o.item)+'</td><td><b>'+esc(o.value)+'</b></td>' +
+            '<td style="text-align:left">'+esc(o.unit)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(o.caliber)+'</td>' +
+            '<td style="text-align:left">'+link(srcByKey[o.sourceKey])+'</td></tr>';
+    });
+    $('tblXqOfficial').innerHTML = oh + '</tbody>';
+
+    var eh = '<thead><tr><th style="text-align:left">公司</th><th>期间</th><th>自算单吨营业成本(元/吨)</th>' +
+             '<th style="text-align:left">算式</th><th style="text-align:left">假设与口径</th></tr></thead><tbody>';
+    A.estimates.forEach(function(e){
+      eh += '<tr><td style="text-align:left;font-weight:600">'+esc(e.company)+'</td><td>'+esc(e.period)+'</td>' +
+            '<td><b>'+esc(e.value)+'</b></td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(e.formula)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(e.assumptions)+'</td></tr>';
+    });
+    $('tblXqEst').innerHTML = eh + '</tbody>';
+
+    var sh = '<thead><tr><th>层级</th><th style="text-align:left">机构</th><th style="text-align:left">标题</th>' +
+             '<th>发布日期</th><th style="text-align:left">上游 / 备注</th><th style="text-align:left">链接</th></tr></thead><tbody>';
+    A.sources.secondary.forEach(function(s){
+      sh += '<tr><td><span class="tag sec">二手禁用</span></td><td style="text-align:left">'+esc(s.org)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(s.title)+'</td><td>'+esc(s.pub_date)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(s.upstream||s.note)+'</td>' +
+            '<td style="text-align:left"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">原文</a></td></tr>';
+    });
+    A.sources.primary.forEach(function(s){
+      sh += '<tr><td><span class="tag pri">一手可用</span></td><td style="text-align:left">'+esc(s.org)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(s.title)+'</td><td>'+esc(s.pub_date)+'</td>' +
+            '<td style="text-align:left;white-space:normal;font-size:11.5px">'+esc(s.note)+'</td>' +
+            '<td style="text-align:left"><a href="'+esc(s.url)+'" target="_blank" rel="noopener">原文</a></td></tr>';
+    });
+    $('tblXqSources').innerHTML = sh + '</tbody>';
+  }
+
+  drawOutput(); drawOfficialCap(); drawAld(); drawMonthly();
+  tables(); aldWebBlocks(); ceilingPolicy(); bottomBlocks(); costAuditBlocks();
+
+  var seg=$('yearSeg');
+  seg.addEventListener('click', function(e){
+    var b=e.target.closest('button'); if(!b) return;
+    YEAR = b.dataset.y;
+    [].forEach.call(seg.querySelectorAll('button'), function(x){ x.classList.toggle('on', x===b); });
+    drawMonthly(); tables();
+  });
+})();
+</script>
+</body>
+</html>

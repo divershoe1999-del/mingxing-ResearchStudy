@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>电解铝行业研究架构树 · 骨架预览</title>
+<style>
+:root{
+  --bg:#f5f6f8; --panel:#ffffff; --line:#e2e5ea; --line2:#eef0f3;
+  --text:#1d2530; --muted:#6b7684; --faint:#9aa3af;
+  --cn:#2563eb; --os:#0d9488; --gl:#7c3aed;
+  --supply:#b45309; --demand:#be185d; --summary:#475569;
+  --warn:#b7791f; --warnbg:#fdf6e7;
+  --r:8px;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+  color:var(--text);background:var(--bg);overflow:hidden;
+  display:flex;flex-direction:column;
+}
+header{flex:none}
+main{flex:1;min-height:0}
+button,input{font:inherit;color:inherit}
+
+/* ---------- 顶栏 ---------- */
+header{
+  background:var(--panel);border-bottom:1px solid var(--line);
+  padding:10px 18px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+}
+header .hd{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;width:100%}
+header nav{display:flex;gap:2px;width:100%;margin-top:2px}
+header nav a{
+  padding:6px 13px;font-size:13px;color:var(--muted);text-decoration:none;
+  border:1px solid transparent;border-bottom:0;border-radius:var(--r) var(--r) 0 0;
+}
+header nav a:hover{color:var(--text);background:#f3f5f7}
+header nav a.on{color:var(--text);background:var(--bg);border-color:var(--line);font-weight:600;margin-bottom:-1px}
+header nav a .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:1px}
+h1{font-size:16px;margin:0;font-weight:650;letter-spacing:.2px}
+.sub{color:var(--muted);font-size:12.5px}
+.spacer{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:#fafbfc}
+.seg button{border:0;background:transparent;padding:5px 12px;cursor:pointer;font-size:13px;color:var(--muted)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--text);color:#fff}
+.btn{border:1px solid var(--line);background:#fff;border-radius:var(--r);padding:5px 11px;cursor:pointer;font-size:13px}
+.btn:hover{background:#f3f5f7}
+.search{position:relative}
+.search input{border:1px solid var(--line);border-radius:var(--r);padding:5px 10px 5px 28px;width:210px;font-size:13px;background:#fff}
+.search input:focus{outline:2px solid #c7d7f7;outline-offset:-1px}
+.search svg{position:absolute;left:8px;top:50%;transform:translateY(-50%);opacity:.45}
+
+.stats{display:flex;gap:16px;font-size:12.5px;color:var(--muted);align-items:center}
+.stats b{color:var(--text);font-weight:650}
+.pill{background:var(--warnbg);color:var(--warn);border:1px solid #f0e0bd;border-radius:99px;padding:1px 9px;font-size:12px}
+
+/* ---------- 主体 ---------- */
+main{display:flex}
+#canvas{flex:1;position:relative;overflow:auto;cursor:grab}
+#canvas.drag{cursor:grabbing}
+#inner{position:relative;transform-origin:0 0}
+#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.nd{
+  position:absolute;height:32px;display:flex;align-items:center;gap:6px;
+  background:var(--panel);border:1px solid var(--line);border-radius:7px;
+  padding:0 9px 0 0;font-size:13px;white-space:nowrap;cursor:pointer;
+  box-shadow:0 1px 2px rgba(16,24,40,.04);user-select:none;
+}
+.nd:hover{border-color:#c2c9d2}
+.nd .bar{width:4px;align-self:stretch;border-radius:6px 0 0 6px;background:var(--c,#94a3b8)}
+.nd .nm{overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.nd .tag{font-size:11px;color:var(--muted);background:#f2f4f7;border-radius:4px;padding:0 5px;line-height:17px}
+.nd .cnt{font-size:11px;color:var(--faint);margin-left:auto;padding-left:4px}
+.nd.sel{border-color:var(--c,#475569);box-shadow:0 0 0 2px color-mix(in srgb,var(--c,#475569) 22%,transparent)}
+.nd.leaf{cursor:default}
+.nd.metric{background:#fcfcfd;border-style:dashed;font-size:12.5px;color:#414c5a}
+.nd.metric .nm{max-width:132px}
+.nd .tog{
+  width:14px;height:14px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:10px;line-height:1;color:var(--muted);
+  background:#fff;flex:none;margin-left:4px;
+}
+.nd .tog:hover{border-color:var(--muted)}
+.nd.gap{border-style:dashed;background:var(--warnbg)}
+.nd.gap .nm{color:var(--warn)}
+
+/* ---------- 右侧详情 ---------- */
+aside{
+  width:420px;flex:none;background:var(--panel);border-left:1px solid var(--line);
+  overflow:auto;padding:16px 18px 40px;
+}
+.crumb{font-size:12px;color:var(--faint);margin-bottom:6px}
+aside h2{font-size:16px;margin:0 0 8px;font-weight:650;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:11px;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--muted);font-weight:400}
+.note{background:#f7f9fb;border:1px solid var(--line2);border-radius:var(--r);padding:9px 11px;font-size:13px;color:#3a4553;margin:10px 0}
+.ref{font-size:12px;color:var(--muted)}
+.gapbox{background:var(--warnbg);border:1px solid #f0e0bd;color:#8a5b12;border-radius:var(--r);padding:9px 11px;font-size:12.5px;margin:10px 0}
+h3{font-size:12px;letter-spacing:.6px;color:var(--muted);margin:20px 0 8px;font-weight:650;text-transform:uppercase}
+.mcard{border:1px solid var(--line);border-radius:var(--r);padding:10px 12px;margin-bottom:8px}
+.mcard .mh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
+.mcard .mn{font-weight:600;font-size:13.5px}
+.mcard .mu{font-size:11.5px;color:var(--faint)}
+.mcard .mf{font-size:11.5px;color:var(--muted);margin-left:auto}
+.kv{display:grid;grid-template-columns:62px 1fr;gap:3px 8px;font-size:12.5px}
+.kv dt{color:var(--faint)}
+.kv dd{margin:0;color:#3a4553}
+.kv dd.risk{color:#8a5b12}
+.empty{border:1px dashed var(--line);border-radius:var(--r);padding:12px;color:var(--muted);font-size:12.5px;background:#fbfcfd}
+.empty b{color:var(--text);font-weight:600}
+.kids{list-style:none;margin:0;padding:0}
+.kids li{padding:5px 0;border-bottom:1px solid var(--line2);font-size:13px;display:flex;gap:8px;cursor:pointer}
+.kids li:hover{color:var(--cn)}
+.kids li span{color:var(--faint);font-size:12px;margin-left:auto}
+footer{margin-top:22px;padding-top:12px;border-top:1px solid var(--line2);font-size:11.5px;color:var(--faint);line-height:1.7}
+#res{position:absolute;z-index:9;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:0 8px 24px rgba(16,24,40,.12);max-height:340px;overflow:auto;width:320px;display:none}
+#res div{padding:7px 11px;font-size:12.5px;cursor:pointer;border-bottom:1px solid var(--line2)}
+#res div:hover{background:#f3f6fb}
+#res .p{color:var(--faint);font-size:11.5px}
+#res mark{background:#fde9b8;padding:0 1px}
+
+.linkbtn{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid #bfdbfe;background:#eff6ff;color:#1d4ed8;border-radius:6px;font-size:12.5px;font-weight:600;text-decoration:none}
+.linkbtn:hover{background:#dbeafe}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>电解铝行业研究架构树</h1>
+    <div class="sub">指标字典骨架 · 新增产业链优先视图，可切换区域 / 供需视图</div>
+  </div>
+  <nav>
+    <a href="index.html" class="on"><span class="dot" style="background:#7c3aed"></span>架构树</a>
+    <a href="cn.html"><span class="dot" style="background:#2563eb"></span>电解铝</a>
+    <a href="upstream.html"><span class="dot" style="background:#d97706"></span>上游</a>
+    <a href="company.html"><span class="dot" style="background:#059669"></span>行业和公司</a>
+  </nav>
+  <div class="spacer"></div>
+  <div class="stats">
+    <span>主题 <b id="sTopic">0</b></span>
+    <span>指标 <b id="sMetric">0</b></span>
+    <span>数据点 <b id="sDp">—</b></span>
+    <span>我的估算 <b>0</b></span>
+    <span class="pill">字典骨架 + al.db 计数</span>
+  </div>
+  <div class="seg" id="modeSeg">
+    <button data-mode="chain" class="on" title="铝土矿 → 氧化铝 → 电解铝 → 价格 / 行业与公司">产业链优先</button>
+    <button data-mode="region" title="全球 → 区域 → 供需 → 主题">区域优先</button>
+    <button data-mode="side" title="全球 → 供需 → 区域 → 主题">供需优先</button>
+  </div>
+  <button class="btn" id="btnMetric">显示指标层</button>
+  <button class="btn" id="btnExpand">全部展开</button>
+  <button class="btn" id="btnFit">适应宽度</button>
+  <div class="search">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+    <input id="q" placeholder="搜指标 / 口径 / 来源" autocomplete="off">
+    <div id="res"></div>
+  </div>
+</header>
+
+<main>
+  <div id="canvas">
+    <div id="inner">
+      <svg id="links"></svg>
+      <div id="nodes"></div>
+    </div>
+  </div>
+  <aside id="panel"></aside>
+</main>
+
+<script src="data/metric_stats.js"></script>
+<script>
+/* =====================================================================
+   架构数据（骨架，不含任何数字）
+   字段对应 schema.sql：
+     topic  → node 表（level 3）
+     metric → metric 表（指标字典：是什么/为什么看/口径分歧/常见来源/频率）
+   region / side 是节点自带的两个正交标签，因此可按两种顺序重组同一份数据
+   ===================================================================== */
+const REGION = {
+  cn:{name:'国内', color:'var(--cn)'},
+  os:{name:'海外', color:'var(--os)'},
+  gl:{name:'全球汇总层', color:'var(--gl)'}
+};
+const CHAIN = {
+  bauxite:{name:'铝土矿（上游）', color:'#b45309', page:'upstream.html', pageLabel:'上游 · 铝土矿与氧化铝'},
+  alumina:{name:'氧化铝（上游）', color:'#d97706', page:'upstream.html', pageLabel:'上游 · 铝土矿与氧化铝'},
+  aluminum:{name:'电解铝（核心环节）', color:'#2563eb', page:'cn.html', pageLabel:'电解铝 · 国内供给'},
+  price:{name:'价格与价差', color:'#7c3aed', page:'price.html', pageLabel:'电解铝 · 价格与价差'},
+  company:{name:'行业与公司', color:'#059669', page:'company.html', pageLabel:'行业和公司'}
+};
+const CHAIN_ORDER = ['bauxite','alumina','aluminum','price','company'];
+const CHAINNOTE = {
+  bauxite:'上游矿端。详略定位：轻量支撑层，重点看进口依存、几内亚来源集中度与矿价，平时速览、扰动时展开。',
+  alumina:'上游冶炼原料。详略定位：轻量支撑层，重点看运行产能/产量（氧化铝供应）与现货价（电解铝第一大成本）。氧化铝现货价指标沿用「成本结构」里的 cn.supply.cost.alumina，不重复建指标。',
+  aluminum:'核心研究对象：产能天花板、产量、需求、库存与成本利润。细分国内/海外页面沿用原有版式。',
+  price:'不按地区拆成两页：期货（沪铝/LME）、现货与升贴水、内外比价放在一起对照。价格与价差页承载图位，指标字典沿用 gl.price。',
+  company:'行业格局是各家公司产能的加总视角；单家公司的完整档案（分基地、配套、成本、财务、项目）放在「行业和公司」页，不拆成树的叶子。'
+};
+function chainOf(t){
+  if(t.chain) return t.chain;
+  if(t.id==='gl.price') return 'price';
+  return 'aluminum';
+}
+const SIDE = {
+  supply:{name:'供给端', color:'var(--supply)'},
+  demand:{name:'需求端', color:'var(--demand)'},
+  summary:{name:'跨区域汇总', color:'var(--summary)'}
+};
+const L1NOTE = {
+  cn:'华创铝章节的主战场。核心命题：产能天花板锁定供给、需求新旧动能切换、极低库存支撑沪铝。',
+  os:'全球增量的来源，也是分歧最大的部分。核心命题：2027 年供给最大变量来自海外集中投产，但兑现风险显著。',
+  gl:'不属于国内或海外任一侧、而是两者合成或对比后才能得出的量：平衡表、库存、价差与结论。这一支是我加的，不是你要求的层级 —— 用来接住研报里跨区域的论证。'
+};
+const L2NOTE = {
+  'cn.supply':'供给端要回答的是：产量还能不能增、增量从哪来、成本谁决定。华创的答案是「政策给定上限、增量只来自爬产、成本由氧化铝和电价决定」。',
+  'cn.demand':'需求端要回答的是：靠什么撑住增速。华创的答案是「传统需求降幅可控、新兴需求结构性补位、出口韧性超预期」。',
+  'os.supply':'海外供给要回答的是：增量到底有多少、什么时候来。华创的答案是「规划充足但兑现风险显著，卡点在电力配套与 ODI 备案」。',
+  'os.demand':'海外需求要回答的是：支撑来自哪里。华创的答案是「能源转型主导的结构性支撑 + 产能转移承接」。',
+  'gl.summary':'合成层：把国内与海外的供给、需求并表，得到平衡表、库存与价格判断。'
+};
+/* 「供需优先」视图下，第一层是供需维度本身（跨区域），需要一条跨区域的说明 */
+const SIDENOTE = {
+  supply:'跨区域看供给：国内被政策锁死、海外在放量但兑现存疑。这两条线的方向相反，是全球供给判断的全部张力所在。',
+  demand:'跨区域看需求：国内是新旧动能切换、海外是能源转型支撑。两条线的增速接近但驱动完全不同。',
+  summary:'跨区域合成：平衡表、库存、价差与结论。它们不是第三个区域，而是前两条线并表之后才存在的东西。'
+};
+
+const TOPICS = [
+/* ---------------- 国内 · 供给端 ---------------- */
+{ id:'cn.supply.ceiling', region:'cn', side:'supply', name:'产能天花板与合规产能', ref:'华创 p10',
+  note:'华创论证的起点：国内供给的约束不是市场化的，是政策给定的上限。「2027 年国内产能净增基本为零」这个判断就建立在这一支上。',
+  metrics:[
+    {id:'cn.supply.ceiling.cap', name:'合规产能上限', unit:'万吨', freq:'不定期',
+     def:'产能置换政策框架下的合规电解铝产能总量。',
+     why:'决定国内供给的长期天花板，是「净增为零」判断的锚。',
+     risk:'政策口径 / 建成产能 / 运行产能三者常被混用；常见的「约 4543 万吨」多为机构引述，非官方发布。',
+     src:'工信部文件、券商测算'},
+    {id:'cn.supply.ceiling.officialCap', name:'官方年末生产能力', unit:'万吨', freq:'年',
+     def:'统计局主要产品生产能力调查中的「原铝（电解铝）年末生产能力」，设备在原料电力齐备下可持续的产出上限（代码 3130710）。',
+     why:'官方唯一发布的电解铝产能绝对量序列（年鉴表 13-15），可作第三方建成/运行产能的年度锚点。',
+     risk:'① 年末时点、年度频率，非月度运行产能；② 与「4,500 合规指标」口径不同（2025 年为 4,776.24 万吨）；③ 与 SMM「建成/运行产能」不可直接相减。',
+     src:'中国统计年鉴表 13-15（国家统计局官网 JPG 原图）'},
+    {id:'cn.supply.ceiling.policy', name:'产能置换政策表述', unit:'文本', freq:'不定期',
+     def:'置换项目是否会造成存量产能指标净增加的政策表述。',
+     why:'判断天花板会不会被「置换」绕开 —— 这是天花板刚性的关键。',
+     risk:'政策原文 vs 机构转述；「不会造成存量增加」是原文还是解读，入库前必须核。',
+     src:'工信部、发改委公告'}
+  ]},
+{ id:'cn.supply.operating', region:'cn', side:'supply', name:'运行产能与利用率', ref:'华创 p10 图表 12',
+  note:'把天花板和实际在产对照，看还剩多少空间。利用率接近满负荷时，产量增量只能来自新产能或爬产，不能来自开工率。',
+  metrics:[
+    {id:'cn.supply.operating.cap', name:'运行产能', unit:'万吨', freq:'月',
+     def:'当期实际在产的电解铝产能。',
+     why:'与合规上限对照，量化剩余空间。',
+     risk:'是否含检修/停产产能各家口径不同；SMM 与 ALD 数值常有差异。',
+     src:'SMM、ALD、安泰科'},
+    {id:'cn.supply.operating.built', name:'建成产能', unit:'万吨', freq:'月',
+     def:'已建成投运、具备生产条件的电解铝产能（ALD 口径）。',
+     why:'与运行产能对照可观察已建未开、检修和停产裕量。',
+     risk:'建成产能（物理已建）与运行产能（当期在产）不同；ALD 官网文章建成值与 Wind 序列口径可能存在差异。',
+     src:'ALD 官网月度产能分析文章、SMM、ALD 终端'},
+    {id:'cn.supply.operating.util', name:'产能利用率', unit:'%', freq:'月',
+     def:'运行产能 ÷ 分母产能。',
+     why:'利用率接近上限时，供给弹性来自新产能而非开工。',
+     risk:'分母用建成产能还是合规上限，结果差异很大 —— 必须写明分母。',
+     src:'SMM、ALD'}
+  ]},
+{ id:'cn.supply.output', region:'cn', side:'supply', name:'产量与增速', ref:'华创 p10 图表 13、p13 图表 20',
+  note:'供给端最终落到实物量。平衡表的供给行从这里取数。',
+  metrics:[
+    {id:'cn.supply.output.y', name:'电解铝产量', unit:'万吨', freq:'月 / 年',
+     def:'一定时期内产出的原铝量。',
+     why:'供给端的实物口径，平衡表供给行的直接输入。',
+     risk:'统计局自身就有三套官方数值：月报正文整数 4,502 / 月度库一位小数累计 4,501.6 / 2026 年鉴核实值 4,501.55（2026-12-23 已核实）；另有统计局与 SMM/ALD 调研口径差异（研报图表 20 为 4,449），以及可比口径同比与绝对值相除的差异。',
+     src:'国家统计局、SMM、ALD、安泰科'},
+    {id:'cn.supply.output.yoy', name:'产量同比', unit:'%', freq:'月 / 年',
+     def:'产量相对上年同期的变化率。',
+     why:'判断供给方向。',
+     risk:'基数口径不一致时同比会失真，必须与基数同年同源。',
+     src:'同上'}
+  ]},
+{ id:'cn.supply.region', region:'cn', side:'supply', name:'区域产能分布与转移', ref:'华创 p10',
+  note:'产能从山东、河南向新疆、内蒙古、云南、青海转移 —— 这不只是地理变化，它直接改写行业的电力成本结构。',
+  metrics:[
+    {id:'cn.supply.region.prov', name:'分省运行产能', unit:'万吨', freq:'不定期',
+     def:'按省份划分的在产电解铝产能。',
+     why:'跟踪产能转移进度与成本结构变化。',
+     risk:'集团口径 vs 厂区口径；跨省搬迁项目在两地统计中可能重复计算。',
+     src:'SMM、ALD、各省工信厅'}
+  ]},
+{ id:'cn.supply.cost', region:'cn', side:'supply', name:'成本结构', ref:'华创 p15',
+  note:'华创把成本拆成氧化铝 / 电力 / 阳极三大块，并指出三者 2027 年走势分化：氧化铝常态化过剩、电价涨幅有限、阳极高位震荡。',
+  metrics:[
+    {id:'cn.supply.cost.alumina', name:'氧化铝价格', unit:'元/吨', freq:'日 / 周',
+     def:'冶炼用氧化铝市场价格。',
+     why:'成本第一大项，也是 2026 年利润改善的主因。',
+     risk:'现货价 vs 长协价；地区价差；进口矿与国产矿的成本传导路径不同。',
+     src:'SMM、ALD、钢联'},
+    {id:'cn.supply.cost.power', name:'电价', unit:'元/千瓦时', freq:'月 / 不定期',
+     def:'电解铝用电到厂成本。',
+     why:'成本第二大项，且企业间差异最大 —— 是企业分化与成本曲线形状的根源。',
+     risk:'自备电 / 网电 / 水电 / 绿电溢价口径不同；是否含政府性基金与附加。',
+     src:'SMM、钢联、电网'},
+    {id:'cn.supply.cost.anode', name:'阳极价格', unit:'元/吨', freq:'周 / 月',
+     def:'预焙阳极市场价格。',
+     why:'成本第三大项，受石油焦、煤沥青与取暖季限产影响。',
+     risk:'地区价差；自备阳极与外购阳极成本不可直接比较。',
+     src:'SMM、钢联'},
+    {id:'cn.supply.cost.full', name:'加权平均完全成本', unit:'元/吨', freq:'月',
+     def:'行业加权口径下的吨铝完全成本。',
+     why:'成本曲线分化的度量基础，也是吨铝利润的减数。',
+     risk:'加权方式（产量加权 / 产能加权）、是否含折旧与财务费用，各家不同。',
+     src:'SMM'},
+    {id:'cn.supply.cost.mix', name:'成本结构占比', unit:'%', freq:'月',
+     def:'氧化铝 / 电力 / 阳极各占完全成本的比重。',
+     why:'判断成本弹性来自哪一项。',
+     risk:'分项归集口径不同，占比不可跨机构直接比较。',
+     src:'SMM'},
+    {id:'cn.supply.cost.companyBreakdown', name:'雪球公司成本拆分（二手禁用留痕）', unit:'元/吨', freq:'不定期',
+     def:'雪球个人笔记 5 张成本结构图的分项小计转录（单价 × 单耗 = 小计），含 JM1184632 水印疑似研报截图。',
+     why:'保留逐项核对与算术验算痕迹，用于判断第三方成本模型是否可追溯、可复现。',
+     risk:'原帖与配图均未标注数据来源、参数时点或计算公式；未定位到原始研报，按来源纪律全部 usable=0，不进图表、结论与估算输入。',
+     src:'雪球个人笔记（secondary，禁用）'},
+    {id:'cn.supply.cost.companyTotal', name:'雪球公司完全/总成本（二手禁用留痕）', unit:'元/吨', freq:'不定期',
+     def:'雪球 5 张图列示的完全生产成本、吨铝平均运输成本、总成本与神火综合成本。',
+     why:'与分项小计之和、2022 年报一手单吨营业成本对照，检验模型内部一致性与口径归属。',
+     risk:'中国铝业小计之和与图列完全成本差 +220；神火综合成本 14126 无法按云南/新疆 90/80 万吨产能加权复现。全部 usable=0。',
+     src:'雪球个人笔记（secondary，禁用）'},
+    {id:'cn.supply.cost.unitCoef', name:'官方技术系数（单耗/电耗）', unit:'吨/吨铝、kWh/吨铝', freq:'年 / 不定期',
+     def:'官方环评实测与设计值、工信部规范条件、地方政府文件中载明的氧化铝/阳极/氟化盐单耗与铝液电耗。',
+     why:'为拆解与验算第三方成本模型提供可核验的技术系数锚点，区分毛耗与净耗、直流与交流口径。',
+     risk:'环评实测为特定企业特定年份；规范条件为上限/标杆而非企业实际值；氟化盐≠纯氟化铝、阳极毛耗≠净耗。',
+     src:'生态环境厅环评报告书、工信部、地方政府管委会'},
+    {id:'cn.supply.cost.companyOfficial', name:'公司年报成本与销量锚点', unit:'元、万吨、元/吨、%', freq:'年',
+     def:'上市公司年报/财务决算报告法定披露的分产品营业收入、营业成本、毛利、销量与成本构成占比。',
+     why:'用于亲手计算单吨营业成本（estimate 表），并与第三方成本拆分对照口径差异。',
+     risk:'分产品营业成本不含期间费用与税金；宏桥销量带「约」字；云铝年报未单列电解铝分产品销量，不得用全公司铝产品销量倒推。',
+     src:'上交所/深交所法定披露、公司年报与财务决算'}
+  ]},
+{ id:'cn.supply.profit', region:'cn', side:'supply', name:'吨铝利润', ref:'华创 p15',
+  note:'华创的落脚点：即便 2027 年吨铝利润自极值向下收敛，低成本一体化与绿电铝的盈利韧性仍在，这是红利价值逻辑的分子。',
+  metrics:[
+    {id:'cn.supply.profit.t', name:'吨铝利润', unit:'元/吨', freq:'月',
+     def:'铝价 − 吨铝完全成本。',
+     why:'红利价值逻辑的分子，也是判断周期位置的核心。',
+     risk:'成本口径不同则利润不可跨机构比较；「行业平均」会掩盖低成本一体化与高成本企业的巨大分化。',
+     src:'SMM、券商测算'},
+    {id:'cn.supply.profit.curve', name:'成本曲线分位成本', unit:'元/吨', freq:'不定期',
+     def:'成本曲线上的低分位 / 高分位成本。',
+     why:'决定铝价的底部在哪 —— 铝价跌破高成本产能现金成本才是真正的底部信号。',
+     risk:'分位样本与权重各家不同；「现金成本」与「完全成本」又是两套口径。',
+     src:'SMM、券商测算'}
+  ]},
+
+/* ---------------- 国内 · 需求端 ---------------- */
+{ id:'cn.demand.traditional', region:'cn', side:'demand', name:'传统需求：建筑与家电', ref:'华创 p12',
+  note:'华创的判断是「预期偏弱、但降幅可控」：地产竣工下行压力，由保障房、城中村改造、平急两用基建和建筑标准升级部分对冲；家电靠以旧换新托底。',
+  metrics:[
+    {id:'cn.demand.traditional.completion', name:'房屋竣工面积', unit:'亿平方米', freq:'月累计',
+     def:'建筑业房屋竣工面积。',
+     why:'建筑用铝的前瞻指标 —— 竣工即对应门窗幕墙型材交付。',
+     risk:'竣工 / 新开工 / 施工面积三者不可混用；统计口径是否含农村自建房。',
+     src:'国家统计局'},
+    {id:'cn.demand.traditional.appliance', name:'家电产量（洗衣机+电冰箱）', unit:'亿台', freq:'月累计',
+     def:'家用洗衣机与电冰箱产量合计。',
+     why:'耐用消费品用铝的代理变量，受以旧换新政策直接影响。',
+     risk:'是否含出口部分；两家合计的口径各家不同。',
+     src:'国家统计局、产业在线'},
+    {id:'cn.demand.traditional.intensity', name:'建筑单位用铝强度', unit:'kg/㎡', freq:'不定期',
+     def:'单位竣工面积对应的用铝量。',
+     why:'把竣工面积换算成用铝量的桥梁；标准升级会抬高它，这是「降幅可控」论断的关键假设。',
+     risk:'无官方发布，全部是机构假设 —— 建模时必须显式声明取值与依据。',
+     src:'券商测算、行业经验值'}
+  ]},
+{ id:'cn.demand.emerging', region:'cn', side:'demand', name:'新兴需求：车、光伏、电网、机器人', ref:'华创 p12–p13',
+  note:'华创的判断是「主线分化」：新能源车逻辑延续、汽车出口高增、电网投资亮眼、机器人增速高但基数小；光伏 2026 年承压，2027 年有望由负转正。',
+  metrics:[
+    {id:'cn.demand.emerging.auto', name:'汽车产量', unit:'万辆', freq:'月',
+     def:'含新能源与传统燃油车的整车产量。',
+     why:'交运已是国内第一大用铝领域。',
+     risk:'中汽协 vs 乘联会口径不同；批发口径 vs 零售口径。',
+     src:'中汽协、乘联会'},
+    {id:'cn.demand.emerging.nev', name:'新能源汽车产量', unit:'万辆', freq:'月',
+     def:'新能源整车产量。',
+     why:'单车用铝量高于传统车，是结构性增量。',
+     risk:'是否含出口；插混与纯电分项各家切法不同。',
+     src:'中汽协'},
+    {id:'cn.demand.emerging.autoexp', name:'汽车出口', unit:'万辆', freq:'月',
+     def:'整车出口量。',
+     why:'当前需求韧性的主要来源之一。',
+     risk:'海关总署 vs 中汽协口径差异（含不含二手车、是否含底盘）。',
+     src:'海关总署、中汽协'},
+    {id:'cn.demand.emerging.pv', name:'光伏新增装机', unit:'GW', freq:'月 / 年',
+     def:'国内新增光伏装机容量。',
+     why:'光伏用铝（边框、支架）的直接驱动。',
+     risk:'交流侧 vs 直流侧；分布式与集中式是否分列。',
+     src:'国家能源局、钢联'},
+    {id:'cn.demand.emerging.grid', name:'电网基本建设投资完成额', unit:'亿元', freq:'月累计',
+     def:'电网固定资产投资完成额。',
+     why:'电网用铝的先行指标，也是华创认为最确定的增量。',
+     risk:'完成额 vs 计划额；是否含农网与地方电网。',
+     src:'国家统计局、国家能源局、中电联'},
+    {id:'cn.demand.emerging.line', name:'新增 220kV 及以上线路长度', unit:'km', freq:'月 / 年',
+     def:'高压输电线路新增里程。',
+     why:'特高压用铝强度的代理变量。',
+     risk:'电压等级起点各家不同（220kV 起 vs 330kV 起）。',
+     src:'国家能源局、中电联'},
+    {id:'cn.demand.emerging.cable', name:'电线电缆用铝量', unit:'万吨', freq:'月',
+     def:'电线电缆行业消耗的铝量。',
+     why:'电网投资落到实物用铝量的验证。',
+     risk:'样本企业口径 vs 行业推算；是否含铝杆重复计算。',
+     src:'ALD、钢联'},
+    {id:'cn.demand.emerging.robot', name:'机器人板块用铝增速', unit:'%', freq:'月累计',
+     def:'机器人相关用铝量同比。',
+     why:'新领域增量虽小但增速高，是需求叙事的「蓝海」部分。',
+     risk:'板块定义各家不同；基数极小导致增速波动极大，不宜外推。',
+     src:'ALD'}
+  ]},
+{ id:'cn.demand.export', region:'cn', side:'demand', name:'出口', ref:'华创 p13',
+  note:'华创称之为「韧性持续超预期」：海外供需偏紧 + 沪伦比低位 → 出口窗口打开。但 2027 年随海外投产落地、内外比价修复，出口或回落 —— 这是需求端最大的不确定性。',
+  metrics:[
+    {id:'cn.demand.export.ingot', name:'未锻轧铝及铝材净出口', unit:'万吨', freq:'月',
+     def:'该 HS 编码范围内出口 − 进口。',
+     why:'国内过剩产能的对外泄压口，也是内外价差的调节器。',
+     risk:'HS 编码范围各家不同；「未锻轧铝及铝材」含不含铝制品差别巨大 —— 必须写明编码。',
+     src:'海关总署、钢联'},
+    {id:'cn.demand.export.product', name:'铝制品净出口', unit:'万吨', freq:'月',
+     def:'铝制品出口 − 进口。',
+     why:'与上一项合计才是完整的铝材出口口径，单看一项会低估。',
+     risk:'同上，且与上一项存在边界重叠。',
+     src:'海关总署'},
+    {id:'cn.demand.export.ratio', name:'沪伦比', unit:'比值', freq:'日',
+     def:'沪铝价格 ÷（伦铝价格 × 汇率）。',
+     why:'决定出口窗口开合的核心机制变量 —— 比值低位即出口有利。',
+     risk:'汇率取值时点、是否含关税与运费、铝材折算系数各家不同。',
+     src:'交易所行情、钢联'}
+  ]},
+{ id:'cn.demand.structure', region:'cn', side:'demand', name:'需求结构占比', ref:'华创 p13 图表 19',
+  note:'「新旧动能切换」这个论断是否成立，取决于结构占比的时间序列，而不是某一年的截面。',
+  metrics:[
+    {id:'cn.demand.structure.share', name:'分领域用铝占比', unit:'%', freq:'年',
+     def:'建筑 / 交运 / 电力电子 / 包装 / 机械 / 耐用消费品 / 其他 七分法占比。',
+     why:'验证地产链占比趋势性下降、新动能占比上升的论断。',
+     risk:'分类边界各家自定义（如光伏归入电力电子还是单列），跨机构占比不可直接比较。',
+     src:'SMM、ALD、钢联、券商测算'}
+  ]},
+{ id:'cn.demand.consumption', region:'cn', side:'demand', name:'消费量与增速', ref:'华创 p13 图表 20',
+  note:'需求端最终落到实物量。平衡表的需求行从这里取数。',
+  metrics:[
+    {id:'cn.demand.consumption.c', name:'国内电解铝消费量', unit:'万吨', freq:'年',
+     def:'一定时期国内消耗的原铝量。',
+     why:'平衡表需求行的直接输入。',
+     risk:'表观消费（产量+净进口−库存变化）vs 实际消费（下游调研加总）是最大分歧；是否含再生铝、是否扣铝材出口也各不同。',
+     src:'SMM、ALD、安泰科'},
+    {id:'cn.demand.consumption.yoy', name:'消费同比', unit:'%', freq:'年',
+     def:'消费量相对上年的变化率。',
+     why:'判断需求方向与弹性。',
+     risk:'基数口径不一致时同比失真。',
+     src:'同上'},
+    {id:'cn.demand.consumption.netimp', name:'原铝净进口', unit:'万吨', freq:'年',
+     def:'原铝进口 − 出口。',
+     why:'连接国内与全球平衡表的桥 —— 国内产量不够时靠它补。',
+     risk:'是否含合金、是否含保税区库存。',
+     src:'海关总署、SMM'}
+  ]},
+
+/* ---------------- 海外 · 供给端 ---------------- */
+{ id:'os.supply.curtailment', region:'os', side:'supply', name:'减产与复产', ref:'华创 p10',
+  note:'2026 年海外供给小幅收缩的原因：中东地缘冲突导致阶段性减产、非洲因电价谈判破裂停产，同时中东、欧洲部分项目复产，两者轧差后净减。',
+  metrics:[
+    {id:'os.supply.curtailment.cut', name:'减产产能', unit:'万吨', freq:'不定期',
+     def:'因地缘、电价、事故等原因阶段性停产的产能。',
+     why:'2026 年海外供给收缩的主因，也是 2027 年「复产增量」的基数。',
+     risk:'停产原因与恢复时点多来自公司披露或媒体转述，需注明信息层级。',
+     src:'公司公告、SMM、彭博'},
+    {id:'os.supply.curtailment.resume', name:'复产进度', unit:'%', freq:'不定期',
+     def:'已恢复产能占原产能的比例。',
+     why:'决定「复产增量」这一块在 2027 年贡献多少。',
+     risk:'恢复比例的基准（设计产能 vs 停产前实际产量）各家不同，直接影响增量测算。',
+     src:'公司公告、SMM'},
+    {id:'os.supply.curtailment.net', name:'减产与复产轧差净影响', unit:'万吨', freq:'年',
+     def:'减产损失与复产贡献相抵后的净产量影响。',
+     why:'华创用「减产与复产合计造成产量损失、抵消后净减」这类口径给出海外供给的净变化。',
+     risk:'减产与复产是否分开披露、轧差口径如何定义 —— 这是海外供给最容易被误读的地方。',
+     src:'券商测算、SMM'}
+  ]},
+{ id:'os.supply.projects', region:'os', side:'supply', name:'新增产能项目', ref:'华创 p11 图表 14',
+  note:'华创逐项目列了国别 / 铝厂 / 所属集团 / 规划新增产能 / 各年净增产能，并指出印尼是 2027 年最大单一增量来源。',
+  metrics:[
+    {id:'os.supply.projects.plan', name:'规划新增产能', unit:'万吨', freq:'不定期',
+     def:'已公告或在建的海外新增电解铝产能。',
+     why:'未来全球增量的来源清单。',
+     risk:'公告产能 vs 实际可投产产能；同一项目在 SMM 与 ALD 的规划值常不一致。',
+     src:'SMM、ALD、公司公告'},
+    {id:'os.supply.projects.net', name:'分年度净增产能', unit:'万吨', freq:'年',
+     def:'各年实际新增的产能（按投产节奏折算）。',
+     why:'平衡表海外供给行的直接输入。',
+     risk:'规划产能 ≠ 当年净增产能 ≠ 当年产量贡献，三者常被混用；爬产曲线假设是各家分歧的主要来源。',
+     src:'SMM、ALD、券商测算'},
+    {id:'os.supply.projects.id', name:'印尼原铝产量', unit:'万吨', freq:'年',
+     def:'印尼国内电解铝产量。',
+     why:'印尼是 2027 年最大单一增量来源，需要单独跟踪。',
+     risk:'印尼本地口径 vs 第三方调研；园区内自用与外销的切分。',
+     src:'SMM、印尼能矿部'}
+  ]},
+{ id:'os.supply.uncertainty', region:'os', side:'supply', name:'投产节奏不确定性', ref:'华创 p12',
+  note:'华创在这一支上给出的是「兑现风险显著」的定性判断，列出四类卡点。这是全篇分歧最大、也最难量化的一支 —— 也是自主估算时最值得下功夫的地方。',
+  metrics:[
+    {id:'os.supply.uncertainty.power', name:'电力配套进度', unit:'定性', freq:'不定期',
+     def:'配套电源建设相对冶炼主体工程的进度。',
+     why:'华创列为核心卡点：部分项目配套电源建设明显滞后于冶炼主体工程。',
+     risk:'无量化指标，只有定性描述与项目级跟踪；不同项目差异极大，不宜整体外推。',
+     src:'公司公告、当地媒体、SMM'},
+    {id:'os.supply.uncertainty.odi', name:'ODI 备案与出海资金审批', unit:'定性', freq:'不定期',
+     def:'国内企业海外投资的备案与资金出境审批。',
+     why:'2026 年起趋严，直接约束中资出海项目的推进节奏。',
+     risk:'「趋严」是趋势判断而非量化指标；政策表述与实际审批案例需要分开记录。',
+     src:'发改委、商务部、券商跟踪'},
+    {id:'os.supply.uncertainty.carbon', name:'碳排放标准与政策审批', unit:'定性', freq:'不定期',
+     def:'当地碳排放要求、产能审批、退出渠道等限制。',
+     why:'决定项目能否落地、能否持续满产。',
+     risk:'各国规则差异大，缺统一跟踪口径；同一项目在不同阶段适用规则可能变化。',
+     src:'当地监管机构、券商'}
+  ]},
+{ id:'os.supply.output', region:'os', side:'supply', name:'海外产量与增速', ref:'华创 p11 图表 15',
+  note:'海外供给端最终落到实物量。平衡表海外供给行从这里取数。',
+  metrics:[
+    {id:'os.supply.output.y', name:'海外电解铝产量', unit:'万吨', freq:'月 / 年',
+     def:'中国以外地区的原铝产量。本库 IAI 口径 = IAI 非中国各区域列之和 + Estimated Unreported 列（kt÷10 换算万吨）。',
+     why:'平衡表海外供给行的直接输入。IAI 官方月度原序列已落库（更新至 2026-11）。',
+     risk:'IAI 海外自洽口径要求中国项只能减 IAI 自己的中国估计值（2025 年 4,421.9 万吨），不可直接减统计局产量（4,501.6 万吨）；也不含再生铝。',
+     src:'IAI 官方月度统计（已落库一手）、SMM、ALD'},
+    {id:'os.supply.output.yoy', name:'海外产量同比', unit:'%', freq:'月 / 年',
+     def:'海外产量相对上年的变化率。',
+     why:'判断海外供给方向。',
+     risk:'本库按 IAI 月度加总计算的绝对值同比，非 IAI 单列公布同比；跨年需保持区域拼接口径一致（欧洲 2025 合并）。',
+     src:'本库按 IAI 官方月值计算'},
+    {id:'os.supply.output.gcc', name:'GCC 海湾六国原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI Gulf Cooperation Council 列：巴林、阿曼、卡塔尔、沙特、阿联酋的原铝产量；年度值由本库按各月官方列加总。',
+     why:'海外供给弹性最大的区域之一；2026 年 3—4 月中东冲击的直接观察窗口。',
+     risk:'2026 年 1 月 49.9 万吨 → 4 月 27.4 万吨 → 11 月 36.8 万吨；IAI 月度列会随成员补报修订。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.africa', name:'非洲原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI Africa 列区域报告产量加总（不含 Estimated Unreported 单列估计）；年度值由本库按各月官方列加总。',
+     why:'跟踪 Mozal 停产后非洲产量的台阶式下移。',
+     risk:'2026-03-15 Mozal 进入维护停产（South32 公告），该区域月度值由约 13 万吨降至 8.6—9.3 万吨；不含未报告估计列。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.asiaExCn', name:'亚洲（除中国/GCC）原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI Asia (ex China) 列区域报告产量加总；年度值由本库按各月官方列加总。',
+     why:'亚洲除中国与海湾以外的增长极（印度、印尼、马来西亚等）。',
+     risk:'IAI 自 2010 年起将巴林、阿曼、卡塔尔、沙特、阿联酋移入 GCC 单列，故本列不含海湾国家；与其他区域相加时不重复。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.northAmerica', name:'北美洲原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI North America 列区域报告产量加总；年度值由本库按各月官方列加总。',
+     why:'海外成熟产区基准盘，世界分地区年度产量图的组成列之一。',
+     risk:'不含 Estimated Unreported 单列估计；IAI 月度列会随成员补报修订。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.southAmerica', name:'南美洲原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI South America 列区域报告产量加总；年度值由本库按各月官方列加总。',
+     why:'海外分地区产量图的组成列之一，用于观察巴西等产区年度变化。',
+     risk:'不含 Estimated Unreported 单列估计；体量较小，月度整数 kt 舍入对年度值影响 ≤0.1 万吨。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.oceania', name:'大洋洲原铝产量', unit:'万吨', freq:'月 / 年',
+     def:'IAI Oceania 列区域报告产量加总；年度值由本库按各月官方列加总。',
+     why:'海外分地区产量图的组成列之一，观察澳大利亚等产区年度变化。',
+     risk:'不含 Estimated Unreported 单列估计；IAI 月度列会随成员补报修订。',
+     src:'IAI 官方月度统计（已落库一手）'},
+    {id:'os.supply.output.unrep', name:'IAI 未报告产量估计（单列）', unit:'万吨', freq:'月 / 年',
+     def:'IAI Estimated Unreported to IAI 列：未向 IAI 报告国家的产量估计；年度值由本库按各月官方列加总。',
+     why:'与七个地理区域列相加后才等于 IAI 海外全口径；不是地理区域，不进世界示意区块图。',
+     risk:'属 IAI 估计列（非实测报告值），波动较大（2019 年 176.0 → 2025 年 275.4 万吨）；不可当成某个具体国家或地区的产量。',
+     src:'IAI 官方月度统计（Estimated Unreported 列，已落库一手）'},
+    {id:'os.supply.output.europe', name:'欧洲（含俄罗斯）可比产量', unit:'万吨', freq:'月 / 年',
+     def:'2025-01 起取 IAI Europe (inc Russia) 合并列；此前月份取 Western & Central Europe + Russia & Eastern Europe 两列之和。',
+     why:'在 IAI 2025 年区域口径调整下构造可跨年比较的欧洲序列。',
+     risk:'属本库可比拼接序列（两列合并 vs 单列合并），非 IAI 单列原始字段名；拼接口径已明确写入 caliber。',
+     src:'IAI 官方月度统计（已落库一手，本库可比拼接）'},
+    {id:'os.supply.output.cnEst', name:'中国原铝产量（IAI 估计口径）', unit:'万吨', freq:'月',
+     def:'IAI China (Estimated) 列：IAI 对中国原铝产量的估计值。',
+     why:'仅用于 IAI 内部「全球 − 中国 = 海外」自洽校验，以及和统计局口径做差异对照。',
+     risk:'IAI 中国值参考 ALD、安泰科、CNIA、CRU 等估计；2025 年月加总 4,421.9 万吨，比统计局月度库 4,501.6 低 79.7 万吨，不可当作国内官方产量。',
+     src:'IAI 官方月度统计（中国列标注 Estimated）'}
+  ]},
+
+/* ---------------- 海外 · 需求端 ---------------- */
+{ id:'os.demand.energy', region:'os', side:'demand', name:'能源转型主线', ref:'华创 p13',
+  note:'华创把海外需求的支撑归为「能源转型主导的结构性支撑」，美国 IRA 驱动电网升级与新能源转型是主要抓手。',
+  metrics:[
+    {id:'os.demand.energy.ira', name:'IRA 相关用铝需求', unit:'定性 / 万吨', freq:'年',
+     def:'美国 IRA 驱动的电网升级与新能源转型带来的用铝需求。',
+     why:'海外需求叙事的核心支点。',
+     risk:'无官方量化披露，机构测算的假设链很长；政策本身在变动，测算随时失效。',
+     src:'券商测算、美国能源部'}
+  ]},
+{ id:'os.demand.relocation', region:'os', side:'demand', name:'产能转移承接', ref:'华创 p13',
+  note:'印度、东南亚承接全球光伏与汽车产能转移，带动本土工业化用铝上行。',
+  metrics:[
+    {id:'os.demand.relocation.pv', name:'印度、东南亚光伏产能', unit:'GW', freq:'年',
+     def:'承接转移的光伏制造产能。',
+     why:'产能转移带来当地配套用铝（边框、支架）需求。',
+     risk:'规划 vs 实际投产差异大；各国统计口径不一。',
+     src:'各国能源部门、券商'},
+    {id:'os.demand.relocation.auto', name:'海外汽车产能转移', unit:'万辆', freq:'年',
+     def:'转移到印度、东南亚等地的汽车产能。',
+     why:'带动当地工业化用铝。',
+     risk:'产能转移的统计口径模糊，缺少统一发布方。',
+     src:'各国工业部门、券商'}
+  ]},
+{ id:'os.demand.consumption', region:'os', side:'demand', name:'海外消费量与增速', ref:'华创 p13 图表 20',
+  note:'海外需求端最终落到实物量。平衡表海外需求行从这里取数。',
+  metrics:[
+    {id:'os.demand.consumption.c', name:'海外电解铝消费量', unit:'万吨', freq:'年',
+     def:'中国以外地区的原铝消费量。',
+     why:'平衡表海外需求行的直接输入。',
+     risk:'表观 vs 实际；是否含再生铝；覆盖国家范围各家不同。',
+     src:'IAI、SMM、ALD'},
+    {id:'os.demand.consumption.yoy', name:'海外消费同比', unit:'%', freq:'年',
+     def:'海外消费相对上年的变化率。',
+     why:'判断海外需求方向。',
+     risk:'基数口径。',
+     src:'同上'},
+    {id:'os.demand.consumption.bld', name:'海外建筑用铝占比', unit:'%', freq:'年',
+     def:'建筑在海外用铝中的比重。',
+     why:'海外需求结构与国内差异的直接体现 —— 两者的周期驱动不同。',
+     risk:'分类边界各家不同，与国内七分法不可直接对比。',
+     src:'ALD、券商'}
+  ]},
+
+/* ---------------- 全球汇总层 ---------------- */
+{ id:'gl.balance', region:'gl', side:'summary', name:'全球供需平衡表', ref:'华创 p13–p14 图表 20',
+  note:'研报的核心结论都从这里出：全球产量 − 全球消费 = 过剩/短缺。这一支的所有数字都是合成项，因此分项口径不一致会直接放大成结论差异。',
+  metrics:[
+    {id:'gl.balance.prod', name:'全球电解铝产量', unit:'万吨', freq:'年',
+     def:'中国产量 + 海外产量。',
+     why:'平衡表供给行。',
+     risk:'合成项，分项口径不一致时加总会失真（本项目已发现：某机构分项加总与表内全球值存在差异）。',
+     src:'券商测算、SMM、ALD、安泰科'},
+    {id:'gl.balance.cons', name:'全球电解铝消费量', unit:'万吨', freq:'年',
+     def:'中国消费 + 海外消费。',
+     why:'平衡表需求行。',
+     risk:'同上；消费口径（表观/实际、含不含再生铝）差异会直接传导到过剩量。',
+     src:'同上'},
+    {id:'gl.balance.gap', name:'全球供给 − 需求', unit:'万吨', freq:'年',
+     def:'全球产量 − 全球消费。',
+     why:'过剩/短缺的最终判断，也是各家打架最凶的一个数。',
+     risk:'同一年不同机构结论可以相反（本项目已记录：某机构一个月内把 2027 年从短缺改成过剩）；过剩量对分项假设极其敏感。',
+     src:'券商测算'},
+    {id:'gl.balance.cngap', name:'中国供给 − 需求', unit:'万吨', freq:'年',
+     def:'中国产量 + 净进口 − 中国消费。',
+     why:'国内自身的松紧 —— 全球过剩与国内紧缺可以同时成立，这是沪铝韧性的来源。',
+     risk:'净进口是否计入、库存变化是否计入。',
+     src:'券商测算'},
+    {id:'gl.balance.osgap', name:'海外供给 − 需求', unit:'万吨', freq:'年',
+     def:'海外产量 − 海外消费。',
+     why:'海外松紧，是全球过剩的主要来源。',
+     risk:'同上。',
+     src:'券商测算'}
+  ]},
+{ id:'gl.inventory', region:'gl', side:'summary', name:'库存', ref:'华创 p14 图表 21、22',
+  note:'华创论证沪铝支撑的核心：全球显性库存连续创历史最低、库存冗余有限。但要注意「位置低」和「方向在变差」是两件事。',
+  metrics:[
+    {id:'gl.inventory.cn', name:'国内铝锭+铝棒社会库存', unit:'万吨', freq:'周',
+     def:'国内主要仓库铝锭与铝棒现货库存合计。',
+     why:'国内显性库存，最直接的价格支撑。',
+     risk:'样本仓库覆盖范围各家不同；铝棒是否计入是最大分歧点。',
+     src:'钢联、SMM、ALD'},
+    {id:'gl.inventory.lme', name:'LME 铝库存', unit:'万吨', freq:'日',
+     def:'伦敦金属交易所注册仓单库存。',
+     why:'海外显性库存。',
+     risk:'注册仓单 vs 注销仓单；库存中特定来源铝的占比会扭曲「全球可用库存」的含义。',
+     src:'LME'},
+    {id:'gl.inventory.global', name:'全球社会显性库存', unit:'万吨', freq:'周 / 月',
+     def:'全球可统计的显性库存合计。',
+     why:'判断库存冗余度的总量。',
+     risk:'覆盖范围（是否含保税区、是否含海外其他仓库）各家差异大，跨机构不可直接比较。',
+     src:'钢联、SMM'},
+    {id:'gl.inventory.days', name:'库存可用天数', unit:'天', freq:'不定期',
+     def:'显性库存 ÷ 日均消费量。',
+     why:'比绝对量更能说明「冗余有限」。',
+     risk:'消费基数取哪一年、是否扣再生铝、库存覆盖范围 —— 三个假设都影响结果。',
+     src:'券商测算'},
+    {id:'gl.inventory.water', name:'铝水转化率', unit:'%', freq:'月',
+     def:'铝水占电解铝总产量的比例。',
+     why:'铝水不进社会库存，转化率抬升会直接压缩显性库存 —— 这是「产量在增但库存不增」的关键机制。',
+     risk:'铝水定义（是否含合金液）、统计样本范围各家不同。',
+     src:'钢联、SMM'}
+  ]},
+{ id:'gl.price', region:'gl', side:'summary', name:'价格与价差', ref:'华创 p14–p15 图表 23、24', page:'price.html',
+  note:'华创的结论落在这里：内外价差分化 + 铝水转化率抬升 → 沪铝相比外盘具备更强价格韧性，后续国内或由贴水逐步转向升水。',
+  metrics:[
+    {id:'gl.price.sh', name:'沪铝价格', unit:'元/吨', freq:'日',
+     def:'上期所铝期货主力合约 / 现货价。',
+     why:'国内定价基准。',
+     risk:'期货 vs 现货；主力合约切换导致的跳变。',
+     src:'上期所、SMM'},
+    {id:'gl.price.lme', name:'伦铝价格', unit:'美元/吨', freq:'日',
+     def:'LME 铝现货 / 三个月期价。',
+     why:'全球定价基准。',
+     risk:'现货 vs 三个月；结算价 vs 收盘价。',
+     src:'LME'},
+    {id:'gl.price.imp', name:'进口盈亏', unit:'元/吨', freq:'日',
+     def:'进口铝锭到岸成本与国内价之差。',
+     why:'内外价差的量化，决定进口窗口开合。',
+     risk:'是否含关税、运费、增值税；汇率时点取值。',
+     src:'iFinD、钢联'},
+    {id:'gl.price.premium', name:'海外现货升水', unit:'美元/吨', freq:'日',
+     def:'日本、欧洲、美国现货升水。',
+     why:'反映海外现货紧平衡程度，是「内外分化」的直接证据。',
+     risk:'报价基准（到岸 / 离岸）、地区差异；各家采集源不同。',
+     src:'彭博、SMM'}
+  ]},
+{ id:'gl.valuation', region:'gl', side:'summary', name:'投资结论与红利价值', ref:'华创 p16',
+  gap:'报告 p16（投资建议：板块呈高股息特征，红利配置价值或对估值形成支撑）不在公开预览的 15 页内，本轮未获取。该节点仅占位，指标待补 —— 这也是精读时需要补齐的第一优先材料。',
+  note:'华创的最终落脚点：投资逻辑从「价格弹性」转向「红利价值」，行业盈利韧性与分红能力构成估值核心支撑。',
+  metrics:[]},
+/* ---------------- 上游原料与行业格局（自建骨架，2026-12-28） ---------------- */
+{ id:'cn.bauxite.supply', chain:'bauxite', region:'cn', side:'supply', name:'铝土矿供给与进口', ref:'自建骨架（上游原料层）', page:'upstream.html',
+  note:'矿端是氧化铝的上游。国内氧化铝产能庞大但优质国产矿有限，边际增量高度依赖几内亚与澳洲进口矿。',
+  metrics:[
+    {id:'cn.bauxite.output', name:'国内铝土矿产量', unit:'万吨', freq:'月 / 年',
+     def:'国家统计局或行业机构统计的国内铝土矿原矿产量。',
+     why:'国产矿供给基数，决定内陆氧化铝厂开工稳定性与配矿比例。',
+     risk:'矿产品统计口径与氧化铝用矿口径不同（含非冶金级或外售矿）；部分省份环保/安全整顿导致月度跳变。',
+     src:'国家统计局、自然资源部矿产资源报告、Wind EDB'},
+    {id:'cn.bauxite.imp', name:'铝土矿进口量', unit:'万吨', freq:'月',
+     def:'海关税号 26060000（铝矿砂及其精矿）进口数量。',
+     why:'国内氧化铝原料对外依赖的直接度量，也是几内亚供给冲击传导的起点。',
+     risk:'按重量吨计，未折算品位（Al₂O₃ 含量）差异；金额除以数量的均价混有品位与海运结构变化。',
+     src:'海关总署统计查询平台、Wind EDB 海关序列'},
+    {id:'cn.bauxite.dep', name:'铝土矿进口依存度', unit:'%', freq:'月 / 年',
+     def:'进口矿石量占国内表观矿石消费量的比重。',
+     why:'量化国内氧化铝生产受海外矿端政策与航运扰动的敞口。',
+     risk:'分子是进口矿重量吨，分母若含国产矿需统一湿吨/干吨与品位折算系数；自算值属推算口径，须写明系数。',
+     src:'海关总署进口量 + 国内产量折算（口径需注明）'},
+    {id:'cn.bauxite.gnShare', name:'几内亚矿进口占比', unit:'%', freq:'月',
+     def:'自几内亚进口铝土矿数量占全部进口量的比重。',
+     why:'几内亚单一国家占比决定矿端集中度风险（雨季、矿权、出口配额政策）。',
+     risk:'重量吨占比不等于有效 Al₂O₃ 供给占比；分国别统计为起运国/原产国口径需注意。',
+     src:'海关总署分国别数据（HS 26060000）'},
+    {id:'cn.bauxite.cif', name:'进口铝土矿 CIF 均价', unit:'美元/吨', freq:'月',
+     def:'进口铝土矿到岸均价（海关金额/数量均价，或主流品位市场 CIF 报价）。',
+     why:'矿石成本上涨直接抬升用进口矿氧化铝厂的现金成本。',
+     risk:'海关均价随高低品位来源比例被动波动；市场报价需注明品位基准（如 Al₂O₃ 45% 等）与 CIF 港口。',
+     src:'海关总署金额/数量、ALD / SMM 原始报价序列'}
+  ]},
+{ id:'os.bauxite.supply', chain:'bauxite', region:'os', side:'supply', name:'海外铝土矿资源与产量', ref:'USGS Mineral Commodity Summaries', page:'upstream.html',
+  note:'海外矿端属于轻量背景层：平时只看年度资源格局，出现出口禁令、矿权收回等政策事件时才展开专题。',
+  metrics:[
+    {id:'os.bauxite.usgs', name:'全球主要国铝土矿产量（USGS）', unit:'万吨', freq:'年',
+     def:'USGS《Mineral Commodity Summaries》发布的各国铝土矿年产量估计（千吨换算为万吨）。',
+     why:'官方机构公开的全球矿山产量分布锚点，可交叉核对几内亚、澳洲、中国份额。',
+     risk:'USGS 为估算值且次年大幅修订；部分国家产量与海关出口量差异大（国内消化 vs 直接出口矿）。',
+     src:'USGS 官网公开出版物'},
+    {id:'os.bauxite.gnOut', name:'几内亚铝土矿出口量', unit:'万吨', freq:'季 / 年',
+     def:'几内亚官方部门公布的铝土矿出口量（区别于第三方的港口船运跟踪值）。',
+     why:'中国进口矿的最大单一来源国边际供给。',
+     risk:'官方统计发布滞后且偶有修订；船运机构跟踪值属二手推算，不能与官方值混用。',
+     src:'几内亚矿业与地质部、官方统计公报'}
+  ]},
+{ id:'cn.alumina.supply', chain:'alumina', region:'cn', side:'supply', name:'氧化铝产能与产量', ref:'自建骨架（上游原料层）', page:'upstream.html',
+  note:'氧化铝是电解铝第一大原料。看这一层主要回答两个问题：氧化铝自身供应是松是紧（运行产能与产量），以及它的价格会怎样传导到电解铝成本。氧化铝现货价格指标沿用 cn.supply.cost.alumina。',
+  metrics:[
+    {id:'cn.alumina.built', name:'氧化铝建成产能', unit:'万吨', freq:'月',
+     def:'国内氧化铝厂已建成的设计产能（ALD / SMM 等口径）。',
+     why:'衡量氧化铝行业产能过剩的物理盘子。',
+     risk:'受铝土矿品位与工艺限制，氧化铝「建成产能」不等于「有效稳定产能」；新投产能与改造扩产认定不同。',
+     src:'ALD 月度氧化铝文章、Wind EDB、SMM 原始序列'},
+    {id:'cn.alumina.runCap', name:'氧化铝运行产能', unit:'万吨', freq:'月',
+     def:'当期实际投料生产的氧化铝产能（年化口径）。',
+     why:'与建成产能对照看检修与弹性复产空间，与电解铝运行产能对照看供需缺口。',
+     risk:'溶出端与焙烧端统计差异、检修减产天数折算方式各家不同；年化产能与当月实际产量不可直接相除。',
+     src:'ALD、Wind EDB、SMM 原始序列'},
+    {id:'cn.alumina.output', name:'氧化铝产量（统计局）', unit:'万吨', freq:'月 / 年',
+     def:'国家统计局规模以上工业氧化铝月度产量与累计产量。',
+     why:'官方唯一免费、连续、无需会员的氧化铝产量序列，可作第三方产能数据的校验锚。',
+     risk:'1、2 月当期值通常不单独发布（仅 1—2 月累计）；快报数与统计年鉴核实数存在差异；与 ALD 调研产量口径不同。',
+     src:'国家统计局新版月度库 esData 接口（复用 fetch_nbs_monthly.py 方法）'}
+  ]},
+{ id:'cn.alumina.trade', chain:'alumina', region:'cn', side:'supply', name:'氧化铝进出口', ref:'海关总署 HS 28182000', page:'upstream.html',
+  note:'国内氧化铝以自产自销为主，进出口量相对产量小，但海外氧化铝大涨时出口窗口对边际价格弹性很重要。',
+  metrics:[
+    {id:'cn.alumina.imp', name:'氧化铝进口量', unit:'万吨', freq:'月',
+     def:'海关税号 28182000（氧化铝）进口数量。',
+     why:'进口窗口打开时的补充供给。',
+     risk:'海关税则号边界（是否涵盖特定形态氧化铝、不含 28183000 氢氧化铝）需核对当年税则注释。',
+     src:'海关总署统计查询平台'},
+    {id:'cn.alumina.exp', name:'氧化铝出口量', unit:'万吨', freq:'月',
+     def:'海关税号 28182000（氧化铝）出口数量。',
+     why:'海外氧化铝紧缺时出口放量会收紧国内可流通现货。',
+     risk:'长协出口与现货出口节奏不同；净进口（进口−出口）为合成值须注明。',
+     src:'海关总署统计查询平台'}
+  ]},
+{ id:'cn.structure', chain:'company', region:'cn', side:'supply', name:'行业格局与竞争集中度', ref:'自建骨架（公司聚合视角）', page:'company.html',
+  note:'行业格局是各家公司产能的加总视角，因此放在「行业和公司」页与单公司档案共用底数。单家公司完整档案（分基地、成本、财务、项目）在 company.html 与数据库公司表中维护，不拆成树叶子。',
+  metrics:[
+    {id:'cn.structure.cr', name:'运行产能集中度 CR5 / CR10', unit:'%', freq:'年 / 半年',
+     def:'前 5 / 前 10 家电解铝企业集团运行产能占全国运行产能的比重。',
+     why:'衡量龙头对供给纪律与行业协同的影响力。',
+     risk:'企业集团口径 vs 上市公司并表口径差异极大（如中铝集团 vs 中国铝业股份），分子分母必须同一口径层级。',
+     src:'各公司年报/公告产能 + Wind ALD 全国运行产能'},
+    {id:'cn.structure.green', name:'水电与绿电铝产能占比', unit:'%', freq:'年 / 不定期',
+     def:'以水电及非化石能源电力为主的电解铝产能占全国比重。',
+     why:'电价机制、碳约束与成本曲线位置的核心变量，也是公司间成本分化的来源。',
+     risk:'「水电铝」「绿电铝」「绿电交易铝」口径不同；产能置换指标所在地与实际在产地可能跨省。',
+     src:'公司年报/社会责任报告、各省发改委与能源局公告'},
+    {id:'cn.structure.selfSuff', name:'氧化铝自给率', unit:'%', freq:'年',
+     def:'公司自有氧化铝产量/产能对应自供部分占其电解铝氧化铝消耗的比重。',
+     why:'决定氧化铝涨价时利润是留在集团内还是被原料端吃掉。',
+     risk:'「产能自给率」（氧化铝产能÷电解铝产能折算需求）与「产量自给率」不同；吨铝耗氧化铝系数（约 1.9–1.93）须写明。',
+     src:'公司年报/公告、募集说明书'}
+  ]}
+];
+
+/* =====================================================================
+   树构建：同一份 TOPICS 按两种顺序重组
+   ===================================================================== */
+let MODE = 'chain';
+let SHOW_METRIC = false;
+const collapsed = new Set();
+
+const PAGE_LABEL = {
+  'cn.html':'国内供给', 'os.html':'海外供给', 'price.html':'价格与价差',
+  'upstream.html':'上游 · 铝土矿与氧化铝', 'company.html':'行业和公司'
+};
+function build(mode){
+  const root = {id:'root', name:'全球 · 铝产业链', level:0, kind:'root', color:'#334155', children:[]};
+  // region 模式：L1=区域，L2=供需；side 模式：L1=供需，L2=区域；chain 模式：L1=产业链环节，L2=区域
+  const firstIsRegion = mode==='region';
+  const isChain = mode==='chain';
+  const k1 = isChain ? (t=>chainOf(t)) : (t => firstIsRegion ? t.region : t.side);
+  const k2 = isChain ? (t=>t.region)   : (t => firstIsRegion ? t.side   : t.region);
+  const d1 = isChain ? (k=>CHAIN[k])   : (k => firstIsRegion ? REGION[k] : SIDE[k]);
+  const d2 = isChain ? (k=>REGION[k])  : (k => firstIsRegion ? SIDE[k]   : REGION[k]);
+  const pfx = isChain ? 'C.' : (firstIsRegion ? 'R.' : 'S.');
+  const n1 = isChain ? (k=>CHAINNOTE[k]) : (k => firstIsRegion ? L1NOTE[k] : SIDENOTE[k]);
+  const n2 = isChain ? ((a,b)=>'环节「'+CHAIN[a].name+'」下的 '+REGION[b].name+' 维度。') : ((a,b) => L2NOTE[firstIsRegion ? a+'.'+b : b+'.'+a]);
+
+  const map1 = new Map(), map2 = new Map();
+  TOPICS.forEach(t=>{
+    const a = k1(t), b = k2(t);
+    let A = map1.get(a);
+    if(!A){
+      A = {id:pfx+a, name:d1(a).name, level:1, kind:'l1', color:d1(a).color, note:n1(a), children:[]};
+      if(isChain) A.page = CHAIN[a].page;
+      map1.set(a,A); root.children.push(A);
+    }
+    let B = map2.get(a+'>>'+b);
+    if(!B){
+      B = {id:pfx+a+'.'+b, name:d2(b).name, level:2, kind:'l2', color:d2(b).color, note:n2(a,b), children:[]};
+      map2.set(a+'>>'+b,B); A.children.push(B);
+    }
+    const tcol = isChain ? CHAIN[chainOf(t)].color : REGION[t.region].color;
+    const tn = {id:t.id, name:t.name, level:3, kind:'topic', color:tcol,
+                region:t.region, side:t.side, chain:chainOf(t), page:t.page, note:t.note, ref:t.ref, gap:t.gap, metrics:t.metrics, children:[]};
+    if(SHOW_METRIC){
+      tn.children = t.metrics.map(m=>({id:m.id, name:m.name, level:4, kind:'metric', color:tcol, m, children:[]}));
+    }
+    B.children.push(tn);
+  });
+  if(isChain){
+    root.children.sort((a,b)=>CHAIN_ORDER.indexOf(a.id.slice(2)) - CHAIN_ORDER.indexOf(b.id.slice(2)));
+  }
+  return root;
+}
+
+/* =====================================================================
+   布局（简单 tidy：叶子顺序排布，父节点取子节点中点）
+   ===================================================================== */
+const NW=194, NH=32, HGAP=58, ROW=41, PAD=28;
+let ROOT=null, SEL=null;
+
+function layout(root){
+  let leaf=0;
+  (function walk(n,d){
+    n.x = PAD + d*(NW+HGAP);
+    const open = n.children && n.children.length && !collapsed.has(n.id);
+    n.open = !!open;
+    if(!open){ n.y = PAD + leaf*ROW; leaf++; return n.y; }
+    const ys = n.children.map(c=>walk(c,d+1));
+    n.y = (ys[0]+ys[ys.length-1])/2;
+    return n.y;
+  })(root,0);
+  return leaf;
+}
+
+function render(){
+  ROOT = build(MODE);
+  const leaves = layout(ROOT);
+  const all=[]; (function c(n){all.push(n); if(n.open) n.children.forEach(c);})(ROOT);
+  const maxX = Math.max(...all.map(n=>n.x))+NW+PAD;
+  const maxY = PAD + leaves*ROW + PAD;
+
+  const inner = document.getElementById('inner');
+  inner.style.width = maxX+'px'; inner.style.height = maxY+'px';
+  const svg = document.getElementById('links');
+  svg.setAttribute('width',maxX); svg.setAttribute('height',maxY);
+  let p='';
+  all.forEach(n=>{
+    if(!n.open) return;
+    n.children.forEach(c=>{
+      const x1=n.x+NW, y1=n.y+NH/2, x2=c.x, y2=c.y+NH/2, mx=(x1+x2)/2;
+      p+=`<path d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" fill="none" stroke="${c.kind==='metric'?'#d8dde4':'#cfd6de'}" stroke-width="1.2"/>`;
+    });
+  });
+  svg.innerHTML = p;
+
+  const box = document.getElementById('nodes');
+  box.innerHTML='';
+  all.forEach(n=>{
+    const el = document.createElement('div');
+    el.className = 'nd' + (n.kind==='metric'?' metric leaf':'') + (n.gap?' gap':'') + (SEL===n.id?' sel':'');
+    if(n.kind==='metric'||n.kind==='root'||n.kind==='l1'||n.kind==='l2') el.classList.add('leaf-ish');
+    el.style.left=n.x+'px'; el.style.top=n.y+'px'; el.style.width=NW+'px';
+    el.style.setProperty('--c', n.color);
+    const hasKids = n.children && n.children.length;
+    const hiddenMetrics = !SHOW_METRIC && n.kind==='topic' && n.metrics && n.metrics.length;
+    let h = `<i class="bar"></i>`;
+    if(n.kind==='metric'){
+      h += `<span class="nm">${esc(n.name)}</span><span class="cnt">${esc(n.m.unit||'')}</span>`;
+    }else{
+      h += `<span class="nm">${esc(n.name)}</span>`;
+      if(n.kind==='topic') h += `<span class="cnt">${n.metrics.length? n.metrics.length+' 指标':'待补'}</span>`;
+      if((hasKids || hiddenMetrics) && n.kind!=='root') h += `<span class="tog" data-tog="${n.id}">${n.open?'–':'+'}</span>`;
+      if(n.kind==='root') h += `<span class="tag">L0</span>`;
+    }
+    el.innerHTML=h;
+    el.addEventListener('click', e=>{
+      const tg = e.target.closest('[data-tog]');
+      if(tg){
+        if(!hasKids && hiddenMetrics){ setMetricLayer(true); return; }
+        toggle(n.id); return;
+      }
+      SEL=n.id; paint();
+    });
+    box.appendChild(el);
+  });
+  document.getElementById('sTopic').textContent = TOPICS.length;
+  document.getElementById('sMetric').textContent = TOPICS.reduce((a,t)=>a+t.metrics.length,0);
+  if(typeof METRIC_STATS!=='undefined' && METRIC_STATS._total){
+    document.getElementById('sDp').textContent = METRIC_STATS._total.total + (METRIC_STATS._total.usable===METRIC_STATS._total.total ? '' : ('（可用 '+METRIC_STATS._total.usable+'）'));
+  }
+}
+function paint(){ render(); panel(); }
+function toggle(id){ collapsed.has(id)?collapsed.delete(id):collapsed.add(id); render(); }
+function setMetricLayer(on){
+  SHOW_METRIC = on;
+  document.getElementById('btnMetric').textContent = on ? '隐藏指标层' : '显示指标层';
+  collapsed.clear();
+  paint();
+}
+
+/* =====================================================================
+   右侧详情
+   ===================================================================== */
+function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+function findNode(id){
+  let hit=null;
+  (function w(n){ if(hit) return; if(n.id===id){hit=n;return;} (n.children||[]).forEach(w); })(ROOT);
+  return hit;
+}
+function pathOfNode(id){
+  const out=[];
+  (function w(n,st){ if(n.id===id){out.push(...st,n);return true;} for(const c of (n.children||[])) if(w(c,[...st,n])) return true; return false; })(ROOT,[]);
+  return out;
+}
+
+function metricCard(m){
+  return `<div class="mcard">
+    <div class="mh"><span class="mn">${esc(m.name)}</span><span class="mu">${esc(m.unit||'')}</span><span class="mf">${esc(m.freq||'')}</span></div>
+    <dl class="kv">
+      <dt>是什么</dt><dd>${esc(m.def)}</dd>
+      <dt>为什么看</dt><dd>${esc(m.why||'—')}</dd>
+      <dt>口径分歧</dt><dd class="risk">${esc(m.risk||'—')}</dd>
+      <dt>常见来源</dt><dd>${esc(m.src||'—')}</dd>
+    </dl>
+  </div>`;
+}
+
+function panel(){
+  const el = document.getElementById('panel');
+  const n = findNode(SEL) || ROOT;
+  const path = pathOfNode(n.id);
+  let h = `<div class="crumb">${path.map(x=>esc(x.name)).join(' › ')}</div>`;
+  h += `<h2>${esc(n.name)}`;
+  if(n.kind==='topic'){ h += `<span class="chip">${CHAIN[n.chain||'aluminum'].name}</span><span class="chip">${REGION[n.region].name}</span><span class="chip">${SIDE[n.side].name}</span>`; }
+  if(n.kind==='metric'){ h += `<span class="chip">指标</span>`; }
+  h += `</h2>`;
+
+  if(n.kind==='metric'){
+    h += metricCard(n.m);
+  }else{
+    if(n.note) h += `<div class="note">${esc(n.note)}</div>`;
+    if(n.ref) h += `<div class="ref">架构出处：${esc(n.ref)}</div>`;
+    if(n.gap) h += `<div class="gapbox"><b>材料缺口</b><br>${esc(n.gap)}</div>`;
+  }
+  if(n.page && n.kind!=='metric'){
+    const lbl = n.kind==='l1' && CHAIN[n.id.slice(2)] ? CHAIN[n.id.slice(2)].pageLabel : (PAGE_LABEL[n.page]||n.page);
+    h += `<div style="margin:10px 0"><a class="linkbtn" href="${esc(n.page)}">打开「${esc(lbl)}」页面 →</a></div>`;
+  }
+
+  if(n.kind==='topic'){
+    h += `<h3>指标字典（${n.metrics.length}）</h3>`;
+    h += n.metrics.length ? n.metrics.map(metricCard).join('') : `<div class="empty">本节点暂无指标 —— 待原文补齐后补充。</div>`;
+    h += `<h3>数据点（对应 al.db）</h3>` + n.metrics.map(m=>{
+      const st = (typeof METRIC_STATS!=='undefined') ? METRIC_STATS[m.id] : null;
+      const txt = st ? `al.db 现存 <b>${st.total}</b> 条（可用 <b>${st.usable}</b> 条${st.latest?('，最新时点 '+esc(st.latest)):''}）` : `al.db 中尚未挂接数据点（新骨架指标或纯定性指标）`;
+      return `<div class="empty"><b>${esc(m.name)}</b>：${txt}</div>`;
+    }).join('');
+    h += `<h3>我的估算</h3>
+      <div class="empty"><b>0 条</b>。「我算出来的」与「工具返回的」物理分表存放（estimate 表），不与上面的数据点混在一起。</div>`;
+  }
+  if(n.kind==='root'||n.kind==='l1'||n.kind==='l2'){
+    const kids = (n.children||[]);
+    h += `<h3>下辖主题（${kids.length}）</h3><ul class="kids">`;
+    kids.forEach(c=>{
+      const cnt = c.kind==='topic' ? (c.metrics.length? c.metrics.length+' 指标' : '待补') : (c.children.length+' 个主题');
+      h += `<li data-go="${c.id}">${esc(c.name)}<span>${cnt}</span></li>`;
+    });
+    h += `</ul>`;
+    if(n.kind==='root'){
+      h += `<h3>这份骨架在解决什么</h3>
+      <div class="note">同一份指标字典支持三种重组方式，与顶栏页面互相跳转：<br>
+      · <b>产业链优先</b>（默认）—— 铝土矿 / 氧化铝（轻量支撑层）→ 电解铝（核心）/ 价格与价差 / 行业与公司；<br>
+      · <b>区域优先</b> —— 华创研报主框架：国内与海外各自供给需求，再看全球汇总；<br>
+      · <b>供需优先</b> —— 先建立「供给 → 需求 → 平衡」的通用框架，再往里填区域差异。</div>`;
+    }
+  }
+
+  h += `<footer>
+    更新：2026-12-28 ｜ 口径：右侧指标卡为<b>指标字典</b>（不含数值），数据点计数来自本地 <b>al.db</b>。<br>
+    原骨架出处：华创证券《有色金属行业 2027 年度投资策略》铝章节 p10–p15（公开预览页，p16 未获取已标缺口）；上游、价格细化与行业格局节点为 2026-12-28 自建骨架。<br>
+    本页为个人学习用途的骨架工具，不构成投资建议。研报版权归华创证券所有。
+  </footer>`;
+  el.innerHTML = h;
+  el.querySelectorAll('[data-go]').forEach(li=>li.addEventListener('click',()=>{
+    const id=li.dataset.go; collapsed.delete(id);
+    // 展开所有祖先
+    const p=pathOfNode(id); p.forEach(x=>collapsed.delete(x.id));
+    SEL=id; paint();
+  }));
+}
+
+/* =====================================================================
+   交互
+   ===================================================================== */
+document.getElementById('modeSeg').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  MODE=b.dataset.mode;
+  document.querySelectorAll('#modeSeg button').forEach(x=>x.classList.toggle('on',x===b));
+  collapsed.clear(); SEL='root'; paint();
+});
+document.getElementById('btnMetric').addEventListener('click',()=>setMetricLayer(!SHOW_METRIC));
+document.getElementById('btnExpand').addEventListener('click',e=>{
+  if(collapsed.size){ collapsed.clear(); e.target.textContent='全部折叠'; }
+  else {
+    // 折叠到「区域/供需」这一层，主题与指标全部收起
+    (function w(n){ if(n.kind==='l2'||n.kind==='l1') collapsed.add(n.id); (n.children||[]).forEach(w); })(ROOT);
+    e.target.textContent='全部展开';
+  }
+  render();
+});
+let scale=1;
+function applyScale(){ document.getElementById('inner').style.zoom = scale; }
+document.getElementById('btnFit').addEventListener('click',()=>{
+  const cv=document.getElementById('canvas');
+  const natural = parseFloat(document.getElementById('inner').style.width)||1;
+  scale = Math.max(0.4, Math.min(1, (cv.clientWidth-24)/natural));
+  applyScale();
+});
+
+// 拖拽平移
+(function(){
+  const cv=document.getElementById('canvas'); let sx,sy,sl,st,on=false;
+  cv.addEventListener('mousedown',e=>{ if(e.target.closest('.nd')) return; on=true; cv.classList.add('drag'); sx=e.clientX; sy=e.clientY; sl=cv.scrollLeft; st=cv.scrollTop; });
+  window.addEventListener('mousemove',e=>{ if(!on) return; cv.scrollLeft=sl-(e.clientX-sx); cv.scrollTop=st-(e.clientY-sy); });
+  window.addEventListener('mouseup',()=>{ on=false; cv.classList.remove('drag'); });
+})();
+
+// 搜索
+(function(){
+  const q=document.getElementById('q'), res=document.getElementById('res');
+  const idx=[];
+  TOPICS.forEach(t=>{
+    idx.push({t:t.id, name:t.name, k:t.name+' '+t.note, path:REGION[t.region].name+' › '+SIDE[t.side].name+' › '+t.name, node:t.id});
+    t.metrics.forEach(m=>idx.push({t:m.id, name:m.name, k:[m.name,m.def,m.why,m.risk,m.src,m.unit].join(' '), path:t.name, node:t.id, m}));
+  });
+  function hl(s,kw){ return esc(s).replace(new RegExp('('+kw.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>'); }
+  q.addEventListener('input',()=>{
+    const kw=q.value.trim();
+    if(!kw){ res.style.display='none'; return; }
+    const hits=idx.filter(i=>i.k.toLowerCase().includes(kw.toLowerCase())).slice(0,40);
+    res.innerHTML = hits.length ? hits.map((h,i)=>`<div data-i="${idx.indexOf(h)}"><b>${hl(h.name,kw)}</b><div class="p">${esc(h.path)}</div></div>`).join('')
+                                : `<div>无匹配</div>`;
+    res.style.display='block';
+    res.querySelectorAll('[data-i]').forEach(d=>d.addEventListener('click',()=>{
+      const it=idx[+d.dataset.i];
+      if(it.m && !SHOW_METRIC){ SHOW_METRIC=true; document.getElementById('btnMetric').textContent='隐藏指标层'; }
+      collapsed.clear();
+      SEL = it.m ? it.m.id : it.node;
+      res.style.display='none'; q.value='';
+      render(); panel();
+      const el=[...document.querySelectorAll('.nd.sel')][0];
+      if(el) el.scrollIntoView({block:'center',inline:'center',behavior:'smooth'});
+    }));
+  });
+  document.addEventListener('click',e=>{ if(!e.target.closest('.search')) res.style.display='none'; });
+})();
+
+SEL='root'; render(); panel();
+</script>
+</body>
+</html>

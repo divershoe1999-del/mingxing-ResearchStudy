@@ -1,0 +1,142 @@
+[
+  {
+    "line": 5,
+    "code": "1. 页面（os.html 与 7 个 os/<slug>.html）只加载 os_view.js，不再加载 os.js / regions.js；"
+  },
+  {
+    "line": 9,
+    "code": "3. regions.js / os.js 仅由本脚本读取「非数值型展示模板」（栏目标签、链接墙分组、路线说明、事件引文等）写入 os_view.js；"
+  },
+  {
+    "line": 67,
+    "code": "def load_templates():"
+  },
+  {
+    "line": 68,
+    "code": "    \"\"\"用 build_db.py 同款 cmd.exe /c node.cmd 方式读取 regions.js 与 os.js 的非数值模板。\"\"\""
+  },
+  {
+    "line": 83,
+    "code": "             os.path.join(ROOT, 'web', 'os', 'data', 'regions.js'),"
+  },
+  {
+    "line": 93,
+    "code": "    tpl = load_templates()"
+  },
+  {
+    "line": 101,
+    "code": "        \"SELECT s.url FROM source s JOIN datapoint d ON d.source_id=s.id WHERE d.fact_key='iai_m:europe:2026-11'\""
+  },
+  {
+    "line": 127,
+    "code": "    for y in (2024, 2025, 2026):"
+  },
+  {
+    "line": 167,
+    "code": "    # regionsYtd：2026 1—11 对 2025 1—11（用 v_os_iai_period 的 prev_/delta_ 列）"
+  },
+  {
+    "line": 168,
+    "code": "    ytd26 = p_all[2026]"
+  },
+  {
+    "line": 170,
+    "code": "    ry_meta = {r['key']: r for r in next(rr for rr in TO['regionalAnnual']['rows'] if rr['year'] == '2026')['regions']}"
+  },
+  {
+    "line": 194,
+    "code": "    reg_names_orig = next(rr for rr in TO['regionalAnnual']['rows'] if rr['year'] == '2026')['regions']"
+  },
+  {
+    "line": 197,
+    "code": "        \"SELECT period, value FROM datapoint WHERE metric_id='cn.supply.output.y' AND period_type='累计' AND period IN ('2023-12','2024-12','2025-12','2026-11')\""
+  },
+  {
+    "line": 254,
+    "code": "        per26 = f'2026-{m:02d}'"
+  },
+  {
+    "line": 259,
+    "code": "    gcc_jan = m_all['2026-01']['gcc']"
+  },
+  {
+    "line": 260,
+    "code": "    gcc_apr = m_all['2026-04']['gcc']"
+  },
+  {
+    "line": 261,
+    "code": "    gcc_nov = m_all[f'2026-{upto_ytd:02d}']['gcc']"
+  },
+  {
+    "line": 262,
+    "code": "    gcc_apr_yoy = m_yoy('2026-04', 'gcc')"
+  },
+  {
+    "line": 264,
+    "code": "    af_jan = m_all['2026-01']['africa']"
+  },
+  {
+    "line": 265,
+    "code": "    af_apr = m_all['2026-04']['africa']"
+  },
+  {
+    "line": 269,
+    "code": "        f\"海外整体（含未报告估计）：2026 年 1—{upto_ytd} 月合计 {ytd26['overseas_total']} 万吨，按同口径较上年同期 {pct_s(ov_yoy)}（本库按 IAI 月值计算，与库内视图同源）。\","
+  },
+  {
+    "line": 270,
+    "code": "        f\"GCC（海湾六国）月度产量：2026 年 1 月 {fmt(gcc_jan)} 万吨 → 4 月降至 {fmt(gcc_apr)} 万吨（{pct_s(gcc_apr_yoy)}），之后爬坡回升至 {upto_ytd} 月 {fmt(gcc_nov)} 万吨，相当于 1 月的 {fmt(gcc_ra"
+  },
+  {
+    "line": 271,
+    "code": "        f\"非洲月度产量：2026 年 1 月 {fmt(af_jan)} 万吨 → 4 月降至 {fmt(af_apr)} 万吨，此后 5—{upto_ytd} 月处于 {fmt(af_low)}—{fmt(af_high)} 万吨区间（Mozal 停产后维持低位）。\","
+  },
+  {
+    "line": 274,
+    "code": "        'title': f'{ytd26[\"year_str\"]} 年减产冲击：GCC 与非洲月度产量（实线 2026，虚线 2025 同期）',"
+  },
+  {
+    "line": 316,
+    "code": "    m23_list = [per for per in sorted(m_all) if '2025-01' <= per <= '2026-11']"
+  },
+  {
+    "line": 363,
+    "code": "        p25, p26 = p_all[2025], p_all[2026]"
+  },
+  {
+    "line": 364,
+    "code": "        last_per = f'2026-{upto_ytd:02d}'"
+  },
+  {
+    "line": 380,
+    "code": "                'caliber': f\"IAI {col} 列 2026 年 1—{upto_ytd} 月官方月度值累计（{int(round(p26[slug]*10)):,} kt ÷10）＝{fmt(p26[slug],1)} 万吨；上年同期 {fmt(p26['prev_' + slug], "
+  },
+  {
+    "line": 401,
+    "code": "            \"SELECT value, display_period, extra_json FROM datapoint WHERE record_type='usgs_mcs2026' AND region_code=? AND usable=1\", (slug,)"
+  },
+  {
+    "line": 502,
+    "code": "        # 恢复原 progressBars 数组顺序（regions.js 原顺序）"
+  },
+  {
+    "line": 555,
+    "code": "        m_jan_v = m_all['2026-01'][slug]"
+  },
+  {
+    "line": 558,
+    "code": "        kpis[0]['label'] = f\"IAI {col} 产量（2026 年 1—{upto_ytd} 月）\""
+  },
+  {
+    "line": 596,
+    "code": "            kpis[3]['value'] = fmt(q_one_val(\"SELECT value FROM datapoint WHERE metric_id='os.supply.region.output' AND record_type='curOut' AND region_code='gc"
+  },
+  {
+    "line": 630,
+    "code": "            f\"2026 年 1—{upto_ytd} 月累计 {fmt(p26[slug],1)} 万吨，上年同期 {fmt(p26['prev_' + slug],1)} 万吨，同比 {pct_s(p26_yoy1, 2)}；\""
+  },
+  {
+    "line": 641,
+    "code": "        texts['sec2Lead'] = f\"左图为 IAI 官方 {col} 列 2025-01 至 {last_per} 月度产量与同比（与库内 v_os_iai_monthly 同源）；右图为 USGS MCS 2026 同表国家年末产能与 2025e 产量对照（单列情况与口径见下方说明）。\""
+  }
+]

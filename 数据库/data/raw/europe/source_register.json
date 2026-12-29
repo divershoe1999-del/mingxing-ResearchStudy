@@ -1,0 +1,1000 @@
+{
+  "scope": "海外分地区子页 · 已落库地区（欧洲 + GCC 海湾六国）；IAI 区域列为主锚，配套公司官网/交易所与季报一手披露",
+  "verified_on": "2026-12-25（链接追溯模式核对，GCC 17 个唯一链接实测 200/206）",
+  "discipline": "券商研报与媒体转述未作数据源；全部数值追溯到官方统计、交易所/SEC法定披露、公司官网公告或欧盟官方法规/政策原文。官方文件转引行业协会的统计比例单独标注上游来源，不自动视为统计一手序列。",
+  "sources": [
+    {
+      "key": "iai_primary",
+      "org": "国际铝业协会（IAI）",
+      "title": "Primary Aluminium Production（官方统计页、Includes 国别清单与 * / ** 注释、官方全量导出 CSV）",
+      "pub_date": "持续更新（本地导出至 2026-11）",
+      "url": "https://international-aluminium.org/statistics/primary-aluminium-production/",
+      "access_way": "IAI alvis 官方 Export All Data 接口导出 CSV + 官网统计页核对",
+      "tier": "primary",
+      "key_facts": [
+        "原铝定义：从电解槽/电解池抽出液态原铝，不含合金添加剂与再生铝；液态金属转入保温炉或进一步加工前称重。",
+        "2025-01 起合并发布 Europe (inc Russia)；2025 全年 705.9 万吨；2026 年 1—11 月 683.1 万吨（上年同期 644.9 万吨，本库复算增加 38.2 万吨、+5.92%）；2026-11 单月 62.6 万吨。",
+        "* = 修订值；** = 该国生产企业未向 IAI 报告，构成 Estimated Unreported（在有数据处估算）。",
+        "Europe (inc Russia) 合并列含 France/Germany/Greece/Iceland/Norway/Spain/Sweden 等非星号报告国；Netherlands**（2014 起）、United Kingdom**（2017 起）、Bosnia and Herzegovina**、Croatia**、Hungary**（2006 起）、Poland**、Romania** 为未报告国，其估算进入全球 Estimated Unreported 单列而非并入欧洲报告列。",
+        "部分国家带起止月份：Slovakia (1/1996-1/2023)、Slovenia (1/1996-4/2023)、Montenegro (6/2006-5/2023)、Ukraine 在合并列仅 (1/1996-12/2010)；Italy (1/1973-9/2014)。Turkey 属于 Asia (ex China) 列而非欧洲列。"
+      ],
+      "caliber_risk": "IAI 欧洲列 ≠ EU-27 ≠ European Aluminium（EU+EFTA/UK）≠ 地理欧洲全部估算产量；与各国公开产量加总对比时必须先把 ** 未报告国剔除或单列。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "usgs_mcs_2026_al",
+      "org": "美国地质调查局（USGS，美国国家矿物信息中心）",
+      "title": "Mineral Commodity Summaries 2026: Aluminum（2026 年 2 月，pp.41–42）",
+      "pub_date": "2026-02-06（MCS 2026 v1.0 初版发布日；铝分册文件日期 2026-02-05，全册 v1.3 2026-05 未改动铝分册）",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf",
+      "access_way": "USGS 官网 PDF 直接下载（HTTP 200，pypdf 全文提取核对）",
+      "tier": "primary",
+      "key_facts": [
+        "World Smelter Production and Capacity 表单位 thousand metric tons（千吨），含 2024/2025e 产量与 2024/2025e 年末产能（Yearend capacity），e=Estimated：",
+        "俄罗斯：产量 2024=3,880 kt（388.0 万吨）、2025e=3,900 kt（390.0 万吨）；年末产能 2024=4,080 kt、2025e=4,080 kt（408.0 万吨/年）。",
+        "挪威：产量 2024=e1,300 kt、2025e=1,300 kt（130.0 万吨）；年末产能 2024=1,460 kt、2025e=1,460 kt（146.0 万吨/年）。",
+        "冰岛：产量 2024=742 kt（74.2 万吨）、2025e=750 kt（75.0 万吨）；年末产能 2024=880 kt、2025e=880 kt（88.0 万吨/年）。",
+        "其他国家合并进 Other countries（2025e 产量 7,000 kt、年末产能 11,000 kt，为全球剩余所有国家合计，绝不能当作欧洲合计）。",
+        "正文：西班牙 San Ciprian 228,000 t/yr 冶炼厂在 2022 年停产后重启，预计 2026 年中满产（此为 USGS 2026 年 2 月撰稿时点表述；最新完成日期以 Alcoa Q2/Q3 披露 2026-04-07 为准）。",
+        "美国 232 关税（官方美国政府概述）：2025 年 3 月 25% 并取消国别豁免；2025 年 6 月多数国家升至 50%，英国维持 25%；8 月新增 400 余个衍生品税号（仅铝含量部分征税）。",
+        "版本核对（官方出版页 https://pubs.usgs.gov/publication/mcs2026）：Edition 记录 v1.0 2026-02 / v1.1 2026-03 / v1.2 2026-04 / v1.3 2026-05；官方目录中 mcs2026-aluminum.pdf Last modified 为 2026-02-05 18:48。",
+        "原表 World Smelter Production and Capacity 脚注说明修订机制：Production in 2024 for Malaysia was revised significantly based on company and Government reports（证明即便上一年 2024 数也仍在修订）。"
+      ],
+      "caliber_risk": "2025e 的 e = Estimated（估计值）：2026-02-06 发稿时各国 2025 全年法定统计尚未全部定稿，由 USGS 国别专家按已报数据估算并三位有效数字舍入；年末产能同理带估计/修订性质。USGS（NMIC）为全球矿产统计，非仅美国数据，本库仅将其作为国家产能/产量外部对照锚点，主序列用 IAI。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "usgs_myb_2022_tables",
+      "org": "美国地质调查局（USGS）",
+      "title": "Minerals Yearbook 2022 Aluminum（Tables-only release，Table 13 Primary Aluminum: World Production, by Country or Locality）",
+      "pub_date": "2023（2022 年鉴表，数据截至 2023-06-05）",
+      "url": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/files/myb1-2022-alumi-ERT.xlsx",
+      "access_way": "USGS 铝统计官方页链接 XLSX 下载并核对单元格列位",
+      "tier": "primary",
+      "key_facts": [
+        "2018→2022 原铝产量（kt）：西班牙 350→0（2022 全停，2025–26 重启）；荷兰 41→0（2021=70，2022=0）；斯洛伐克 174→72；德国 529→350e；法国 390→400e；希腊 187→187；瑞典 125→120；罗马尼亚 283→191；挪威 1295→1400e；冰岛 734→720e；俄罗斯 3627→3715。",
+        "脚注 2：原铝定义为从电解槽抽出的液态铝重量，不含合金材料与再生金属重量；并明确不同国家国际报告实践存在差异。",
+        "脚注 3：波斯尼亚数据为原生锭加再生锭（primary ingot plus secondary ingot）。脚注 4：罗马尼亚为原生未合金铝加原生铝合金（含合金元素重量）。"
+      ],
+      "caliber_risk": "2022 年历史口径，仅用于展示能源危机后的收缩幅度与国别定义差异，不作 2026 现状值。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alcoa_10k_2025",
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Form 10-K for fiscal year ended December 31, 2025",
+      "pub_date": "2026-02-26",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm",
+      "access_way": "SEC EDGAR submissions API + 10-K HTML 下载与 BeautifulSoup 表格提取",
+      "tier": "primary",
+      "key_facts": [
+        "截至 2025-12-31 名义产能（Nameplate Capacity，kmt/yr，Alcoa 份额与全厂名义产能欧洲各厂一致）：冰岛 Fjarðaál 351、挪威 Mosjøen 200、挪威 Lista 95、西班牙 San Ciprián 228（合计 874 kmt = 87.4 万吨/年）。",
+        "2025 年末闲置冶炼产能（mtpy）：San Ciprián 81,000（在产约 14.7 万吨，正文称约 65% 产能）、Lista 8,000（在产约 8.7 万吨，正文称约 92% 产能）、Mosjøen 与 Fjarðaál 无欧洲闲置项。",
+        "Lista 于 2025Q2 开始重启 2022 年 8 月停产的一条 31,000 tpy 产线。San Ciprián 2025-03-31 成立 75/25 合资公司（Trento EQT）。"
+      ],
+      "caliber_risk": "Nameplate Capacity 是公司估计的设计/正常效率产能，注释明确不等于最大可能产量；Consolidated Capacity 按权益比例计。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alcoa_10q_q3_2026",
+      "org": "Alcoa Corporation（SEC EDGAR）",
+      "title": "Form 10-Q for quarterly period ended September 30, 2026",
+      "pub_date": "2026-10-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm",
+      "access_way": "SEC EDGAR 10-Q HTML 下载与表格逐行核对",
+      "tier": "primary",
+      "key_facts": [
+        "冶炼厂 Capacity / Curtailed 表（单位 kmt）：2026-09-30 与 2026-06-30 欧洲四厂 Curtailed 均为 0（—），即 Fjarðaál 351、Lista 95、Mosjøen 200、San Ciprián 228 全部在产（合计 874 kmt）。",
+        "2025-09-30 对照：San Ciprián Curtailed 163 kmt（在产仅 65 kmt）、Lista Curtailed 10 kmt。",
+        "脚注 4：Lista 3.1 万吨（31 kmt）产线重启于 2026Q2 完成；脚注 5：San Ciprián 因 2025 年 4 月西班牙大停电暂停后于 2025Q3 恢复重启，最终于 2026-04-07 完成重启。",
+        "Note C：2026-07-01 可转债转换后持股升至 90.78%，2026-08-01 收购 Trento EQT 剩余股权，San Ciprián 成为 Alcoa 100% 持有。"
+      ],
+      "caliber_risk": "在产产能 = Capacity − Curtailed（本库按官方表两列相减）；Curtailed 是公司披露的受限/闲置能力，不保证单季产量线性等于名义产能。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alcoa_pr_q2_2026",
+      "org": "Alcoa Corporation（公司官网新闻中心）",
+      "title": "Alcoa Corporation Reports Second Quarter 2026 Results",
+      "pub_date": "2026-07-16",
+      "url": "https://news.alcoa.com/press-releases/press-release-details/2026/Alcoa-Corporation-Reports-Second-Quarter-2026-Results/default.aspx",
+      "access_way": "FetchURL 读取官网新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "明确 San Ciprián 冶炼厂复产于 2026-04-07 完成；Lista（挪威）产能重启在 2026Q2 完成（原铝分部产量环比 +5% 至 636 kt 的主要驱动之一）。",
+        "2026-05-11 宣布对挪威 Mosjøen 冶炼厂投资 6,500 万美元扩建铸造能力（加入再生铝成分铸造），预计 2028 年分阶段投产爬坡——属铸造/再生品质改造，非电解原铝新增产能。"
+      ],
+      "caliber_risk": "集团 2026 年 Aluminium 分部 2.4–2.6 Mt 产量指引是全球口径，不可作为欧洲产量预测。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "century_10k_2025",
+      "org": "Century Aluminum Company（SEC EDGAR）",
+      "title": "Form 10-K for fiscal year ended December 31, 2025",
+      "pub_date": "2026-02（SEC accession 0001628280-26-013788）",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm",
+      "access_way": "SEC EDGAR 10-K HTML 下载与表格核对",
+      "tier": "primary",
+      "key_facts": [
+        "Table 4：Grundartangi, Iceland（100% 持股）Operational Annual Production Capacity = 320,000 tpy（32.0 万吨/年），Actual 2025 Annual Production = 260,000 t（26.0 万吨）。",
+        "荷兰 Vlissingen 不是原铝厂，而是碳阳极生产厂（年产能约 161,000 吨碳阳极，满足 Grundartangi 93%–98% 阳极需求），严禁误计入原铝产能。"
+      ],
+      "caliber_risk": "Grundartangi 2025 年产量已受 2025 年 10 月设备故障影响。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "century_10q_q3_2026",
+      "org": "Century Aluminum Company（SEC EDGAR）",
+      "title": "Form 10-Q for quarterly period ended September 30, 2026（Grundartangi Equipment Failure）",
+      "pub_date": "2026Q3 季报（对应期末 2026-09-30）",
+      "url": "https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm",
+      "access_way": "SEC EDGAR 10-Q HTML 下载核对",
+      "tier": "primary",
+      "key_facts": [
+        "2025 年 10 月 Grundartangi 变压器单元故障导致两条产线之一临时停产，冶炼厂产量暂时减少约三分之二。",
+        "2026-09-30 止的三个月（2026Q3）内，Grundartangi 产量已恢复至接近满产（returned to near full production），另一条产线不受影响保持满产；保险回收截至 2026-09-30 已达 101.6 百万美元。"
+      ],
+      "caliber_risk": "10-Q 原文为 near full production（接近满产），未给出精确在产吨位，故 operating 写约 32（近满产）并注明措辞。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "century_pr_grundartangi",
+      "org": "Century Aluminum Company（公司官网）",
+      "title": "Century Aluminum Resumes Production at Grundartangi Ahead of Schedule",
+      "pub_date": "2026-04-23（正文 dateline；网页发布页日期显示 2026-06-25）",
+      "url": "https://centuryaluminum.com/insights/century-aluminum-resumes-production-at-grundartangi/",
+      "access_way": "WebSearch 返回官网新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "2026-04-23 公告：冰岛 Norðurál Grundartangi 第二产线提前数月重启，预计加速至 7 月底前接近满产；第二产线约占全厂总产能三分之二。"
+      ],
+      "caliber_risk": "正文计划时间为公司当时预期，实际近满产状态由 Q3 10-Q 确认。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "hydro_ar_2025",
+      "org": "Norsk Hydro ASA（公司官网年报）",
+      "title": "Integrated Annual Report 2025（p.302 Production capacity: Hydro Aluminium Metal 附表）",
+      "pub_date": "2026（2025 财年年报）",
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/annual-report/ar-2025/integrated-annual-report-2025.pdf",
+      "access_way": "官网 PDF 分段续传完整下载（7,912,991 字节，307 页），pypdf 提取第 302 页",
+      "tier": "primary",
+      "key_facts": [
+        "第 302 页表头：Electrolysis capacity (kmt) | Casthouse capacity (kmt) | Primary aluminium production (kmt) | Casthouse production (kmt)。脚注 1：部分持股公司产能与产量按 Hydro 比例份额列示，但 Slovalco 与 Albras 的产量和财务全额并表。",
+        "挪威电解产能（万吨/年）/ 2025 原铝产量（万吨）：Karmøy 27.2 / 23.4；Årdal 20.5 / 20.5；Sunndal 42.9 / 42.1；Høyanger 7.0 / 6.7；Husnes 19.8 / 16.1；Technology 行 1.5 / 1.1。五厂加 Technology 行电解产能合计 118.9 万吨/年，2025 原铝产量合计 109.9 万吨（本库按表内列加总）。",
+        "Slovalco（斯洛伐克）：表内电解产能 182 kt（18.2 万吨）并标上标 3，原铝产量列显示 -（0，2024 年亦已全停），铸造产量列 41 kt（4.1 万吨）；脚注 2：2022 年 8 月电解减产至 5%，2023 年 2 月完全关闭，铸造车间继续以较低产能运行。",
+        "Høyanger 行特性注明 One recycler，属再生铝+原铝复合基地，表中 7.0 万吨为其中 Electrolysis capacity 列，勿把 15.6 万吨 Casthouse capacity 当原铝产能。"
+      ],
+      "caliber_risk": "附表给的是 Electrolysis capacity（电解产能）与实际产量，未单列年末在产产能；Sunndal 官网工厂页写液态铝产能 400 kt/年、Husnes 官网写 197 kt/年，与年报 429/198 kt 存在口径或舍入差异，已并存标注。Slovalco 年报列 182 kt 与新闻稿 175 kt 差 7 kt，原因未在表内说明（上标 3 对应脚注未在 p.302 底部完整印出）。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "hydro_slovalco_restart_pr",
+      "org": "Norsk Hydro ASA（公司官网新闻稿）",
+      "title": "Slovalco to restart 75,000 tonnes of curtailed aluminium capacity, supplying a critical raw material for Europe",
+      "pub_date": "2026-07-01",
+      "url": "https://www.hydro.com/en/global/media/news/2026/slovalco-to-restart-75000-tonnes-of-curtailed-aluminium-capacity-supplying-a-critical-raw-material-for-europe/",
+      "access_way": "WebSearch 返回官网新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "Hydro 持股 55.3%、Penta Investments Group 持股 44.7%；2022 年 8 月决定停产削减。",
+        "协议重启首段 75,000 吨/年，新闻稿明确写总年产能 175,000 吨（17.5 万吨）；投资 1 亿欧元，预计 2026Q4 开始产铝。",
+        "重启条件：与斯洛伐克政府达成长期框架条件（含 ETS 间接碳成本补偿 ICC）并与 Vodohospodárska výstavba, š.p. 签长期商业 PPA；重启取决于欧委会批准更新后的斯洛伐克 ICC 补偿方案。",
+        "剩余 100,000 吨（10 万吨/年）重启取决于 2030 年后的框架条件和额外电力合同。"
+      ],
+      "caliber_risk": "公司公告为前瞻性计划（含条件），不能直接当作已实现产量。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "hydro_investor_day_2026",
+      "org": "Norsk Hydro ASA（公司官网新闻稿）",
+      "title": "Hydro Investor Day 2026: Defining the future of aluminium, turning leadership into growth",
+      "pub_date": "2026-11-25",
+      "url": "https://www.hydro.com/en/global/media/news/2026/hydro-investor-day-2026/",
+      "access_way": "WebSearch 返回官网新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "最新 2026-11-25 表述：挪威冶炼厂产量年初至今（YTD）增长 6% 并达纪录水平；The Slovalco restart and the Qatalum ramp up to around 70 percent of capacity, are supporting higher aluminium production throughout the global portfolio（Slovalco 重启已在支撑铝产量增长）。"
+      ],
+      "caliber_risk": "未给出 Slovalco 截至 11 月底的具体累计产吨数，只能确认重启已实际贡献产量，不能编造具体产量数值。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "trimet_pr_capacity",
+      "org": "TRIMET Aluminium SE（公司官网新闻稿）",
+      "title": "TRIMET Increases Aluminium Production（2024-05-16）与 TRIMET Plans Full Capacity Operations in 2025（2025-01）",
+      "pub_date": "2024-05-16 / 2025-01-01",
+      "url": "https://www.trimet.eu/en/press/whats-new/news-detail/trimet-plans-full-capacity-operations-in-2025",
+      "access_way": "WebSearch 返回官网中英文/德法多语新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "四厂总产能 540,000 t/yr（Essen、Hamburg、Voerde、Saint-Jean-de-Maurienne）——见 2024-05-16 新闻稿：https://www.trimet.eu/en/press/whats-new/news-detail/trimet-increases-aluminium-production",
+        "2025-01 新闻稿：Essen 与 Hamburg 预计 2025 年中满负荷，Voerde 预计 2025Q4 初满负荷；法国 Saint-Jean-de-Maurienne 当时表述已全部电解炉恢复运行；德国三厂完成后约 395,000 t/年原铝，法国厂 145,000 t/年。"
+      ],
+      "caliber_risk": "39.5 万吨是 2025-01 计划/预期达到的年产量措辞（produce approximately 395,000 tons），不是法定年末在产产能统计。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "trimet_asi_audit_2026",
+      "org": "TRIMET Aluminium SE / TÜV NORD CERT（TRIMET 官网公开证书审核报告）",
+      "title": "ASI Certification Performance Standard — TRIMET Aluminium SE (Primary)，Certificate No. 272",
+      "pub_date": "2026-04-14（发证）；扩项审核 2026-05-18 至 2026-06-03",
+      "url": "https://www.trimet.eu/fileadmin/downloads/de/zertifikate/TRIMET_ASI_CERTIFICATION_PERFORMANCE_STANDARD.pdf",
+      "access_way": "WebSearch 提取 PDF 全文段落核对（本机 curl 直连超时未下载原文件）",
+      "tier": "primary",
+      "key_facts": [
+        "Essen：电解装置批复年产能 approved annual capacity 180,000 公吨原生金属（18.0 万吨），铸造总批复产能 31.5 万吨（勿混入）。",
+        "Hamburg：报告原文 Hamburg produces 135,000 tonnes annually（13.5 万吨/年）。",
+        "Voerde：approved annual capacity 95,000 公吨原生金属（9.5 万吨/年）。",
+        "2026 年扩项审核范围明确包含 Essen（另于 2025-11 再认证审核）、Hamburg 与 Voerde 的液态铝/sows 生产与 Aluminium Smelting 活动，表明 2026 年审核时三处电解厂处于在产运营状态。"
+      ],
+      "caliber_risk": "Essen 18.0 + Hamburg 13.5 + Voerde 9.5 = 41.0 万吨（批复/年产能口径），与 2025-01 新闻稿德国三厂计划产量约 39.5 万吨相差 1.5 万吨，两者口径不同（批复产能 vs 计划年产量），并列展示不强行拉平。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "trimet_hamm_recycling_pr",
+      "org": "TRIMET Aluminium SE（公司官网新闻稿）",
+      "title": "New Site Strengthens the Circular Economy and Raw Material Supply for the Aluminum Industry",
+      "pub_date": "2026-10-01",
+      "url": "https://www.trimet.eu/en/press/whats-new/news-detail/new-site-strengthens-the-circular-economy-and-raw-material-supply-for-the-aluminum-industry",
+      "access_way": "WebSearch 返回官网新闻稿全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "TRIMET 于 2026-10-01 正式启用 Hamm 新基地，为铝废料加工与分选中心（LIBS 激光分选），年处理废铝最高 40,000 吨（4 万吨/年废铝），用于减少原铝原料消耗。"
+      ],
+      "caliber_risk": "官网 Locations 页把 Hamm (from September 2026) 列为生产地点，但它是废铝回收分选厂，绝不能误记为欧洲新增原铝产能。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alro_bvb_h1_2026",
+      "org": "ALRO S.A.（布加勒斯特证券交易所 BVB 法定披露）",
+      "title": "ALRO Group Half-Year Report for 30 June 2026（2026 半年报，英文版自罗马尼亚约束性原文翻译）",
+      "pub_date": "2026-08-28",
+      "url": "https://m.bvb.ro/infocont/infocont26/ALR_20260828152045_Alro-Group-Half-Year-Report-30-June-2026.pdf",
+      "access_way": "BVB 交易所 PDF 直接下载（HTTP 200，2.60 MB，92 页）+ pypdf 全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "产能表（Capacities @ 30 June 2026，报告印刷页 12）：Slatina Smelting and Casting 265,000 tpa of electrolytic aluminium (4 of 6 potrooms currently idle)（电解铝 26.5 万吨/年，6 个电解车间中 4 个目前停产）；另列再生铝 124,000 tpa、原生铸造铝 313,000 tpa（均非电解产能）。",
+        "正文：电解铝产能 265,000 tpa，其中 185,000 tpa（18.5 万吨）自 2022 年起按战略决策停产闲置（idle）→ 在产电解产能约 8.0 万吨/年（本库按 26.5−18.5 计算）。",
+        "正文生产段：electrolytic aluminium production（电解铝产量）H1 2026 = 38,814 吨（3.8814 万吨），上年同期 H1 2025 = 35,033 吨（3.5033 万吨）。",
+        "同报告另有回收废料产铝 51,740 吨（H1 2026，上年 54,945 吨）。Tulcea 氧化铝精炼厂 600,000 tpa 暂时停产（上游，非电解产能）。"
+      ],
+      "caliber_risk": "报告首页 Highlights 表与图表写 Primary aluminium production = 139,658 吨（H1 2026，上年 132,604 吨），其口径包含外购铝/回收金属在铸造环节的重熔产出（同属 Primary Aluminium 分部），绝不能与 38,814 吨的电解铝产量混用。另 alro.ro 官网 reports 目录页本机 Python 请求返回 403（浏览器可试），BVB 交易所链接本机直连 200 可用。",
+      "secondary_check_url": "https://www.alro.ro/en/investor-relations/reports",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "metlen_aluminium_page",
+      "org": "METLEN Energy & Metals（公司官网）",
+      "title": "Aluminium of Greece（金属板块工厂页）",
+      "pub_date": "官网现行页面（2026-12-25 检索核对）",
+      "url": "https://www.metlengroup.com/what-we-do/metallurgy-sector/aluminium-of-greece/",
+      "access_way": "WebSearch 提取官网页面正文核对",
+      "tier": "primary",
+      "key_facts": [
+        "公司页面写 annual production capacity that exceeds 190,000 tons of aluminium and 865,000 tons of alumina（铝年产能超过 19 万吨、氧化铝 86.5 万吨）。"
+      ],
+      "caliber_risk": "原文措辞是 exceeds 190,000 tons of aluminium，未写成精确 nameplate 数值；与下方季度原铝 KPI 相互印证。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "metlen_q1_2025_kpi",
+      "org": "METLEN Energy & Metals（公司官网业绩更新）",
+      "title": "METLEN ENERGY & METALS S.A. First Quarter 2025 Trading Update",
+      "pub_date": "2025（2025Q1 业绩更新）",
+      "url": "https://www.metlengroup.com/news/financial-results/first-quarter-2025-trading-update/",
+      "access_way": "WebSearch 提取官网经营 KPI 表核对",
+      "tier": "primary",
+      "key_facts": [
+        "Metals Operating KPIs (th tn.)：Primary Aluminium Q1 2025 = 45（kt，即 4.5 万吨），Q1 2024 = 45（kt），同比 −0.5%；同表 Secondary Aluminium 13 kt、Alumina 210 kt，Total Aluminum Production 58 kt。"
+      ],
+      "caliber_risk": "公司把 Primary（原铝）与 Secondary（再生铝）分开披露，展示时必须取 Primary 行；本次检索未取得 2026 年含原铝吨数的更新季度表，标注时点为 2025Q1。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_hkex_2025_results",
+      "org": "United Company RUSAL, IPJSC（香港交易所披露易法定公告）",
+      "title": "ANNUAL RESULTS ANNOUNCEMENT FOR THE YEAR ENDED 31 DECEMBER 2025",
+      "pub_date": "2026-03-18",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0318/2026031800129.pdf",
+      "access_way": "港交所披露易 titleSearchServlet GET 接口检索 + curl 下载官方 PDF（HTTP 200，1.47 MB）",
+      "tier": "primary",
+      "key_facts": [
+        "BUSINESS REVIEW – Aluminium production：2025 年集团原铝产量 3,918 thousand tonnes（391.8 万吨），较 2024 年 3,992 千吨（399.2 万吨）下降约 1.9%；2025 年铝销量 4,490 千吨（+16.4%）。",
+        "分部与地域附注（报告页 32 附近 Geographic information）：2025 年欧洲地区客户收入 2,423 百万美元，占集团总收入 14,812 百万美元的 16.4%（本库算 16.36%）；2024 年欧洲收入 2,554 百万美元，占 12,082 百万美元的 21.1%（本库算 21.14%）。",
+        "附注原文：In the CIS, production facilities operate in Russia. In Europe, production facilities are located in Italy, Ireland and Sweden（注：意大利/爱尔兰为氧化铝厂，瑞典为 KUBAL 冶炼厂）。"
+      ],
+      "caliber_risk": "3,918 千吨是 RUSAL 集团全球口径，含俄罗斯以外的 KUBAL（瑞典）等冶炼资产，不能直接记为俄罗斯全国产量；本 PDF 为业绩公告摘要版（88 页），未印出完整年报中的逐厂产能大表。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_hkex_interim_2026",
+      "org": "United Company RUSAL, IPJSC（香港交易所披露易法定公告）",
+      "title": "INTERIM RESULTS ANNOUNCEMENT FOR THE SIX MONTHS ENDED 30 JUNE 2026",
+      "pub_date": "2026-08-19",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0819/2026081900105.pdf",
+      "access_way": "港交所披露易检索 + curl 下载官方 PDF（HTTP 200，1.48 MB）",
+      "tier": "primary",
+      "key_facts": [
+        "2026 上半年 RUSAL 生产铝 2.010 百万吨（201.0 万吨），同比 1H 2025 的 1.924 百万吨（192.4 万吨）增长 4.5%。",
+        "收入地区分布（Interim Report）：1H 2026 欧洲客户收入 983 百万美元、占总收入 8,338 百万美元的 12%（1H 2025 为 1,251 百万美元、7,520 百万美元的 16%）。",
+        "生产设施进展：克拉斯诺亚尔斯克冶炼厂现代电解生产新设施及脱硫厂继续建设；Bratsk 第 14 套高效干法气体净化系统投运；Irkutsk 第 6 套气体净化装置投运。"
+      ],
+      "caliber_risk": "同为集团全球口径（含境外资产），引用时必须写明 RUSAL 集团。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eurostat_nrg_pc_205",
+      "org": "Eurostat（欧盟统计局）",
+      "title": "Electricity prices for non-household consumers - half-yearly data（数据集 nrg_pc_205，非居民大工业 band IG：年用电 ≥150,000 MWh）",
+      "pub_date": "数据更新至 2026-10-19（最新期 2026-S1）",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nrg_pc_205?format=JSON&lang=en&currency=EUR&nrg_cons=MWH_GE150000&lastTimePeriod=4",
+      "access_way": "Eurostat dissemination API JSON 直接下载（HTTP 200）并本地解析",
+      "tier": "primary",
+      "key_facts": [
+        "band IG（≥150,000 MWh/年）含税与征费电价 I_TAX（EUR/kWh）：EU-27 2024-S2=0.1449、2025-S1=0.1373、2025-S2=0.1336、2026-S1=0.1351；不含税费 X_TAX 2026-S1=0.1022。",
+        "2026-S1 含税 I_TAX（X_TAX）：德国 0.1630（0.1113）、法国 0.0847（0.0705）、西班牙 0.0940（0.0752）、意大利 0.1412（0.1306）、罗马尼亚 0.1572（0.1197）、荷兰 0.1280（0.1012）。"
+      ],
+      "caliber_risk": "这是按标准消费档位统计的非居民电价，不是电解铝厂专属长协 PPA 或自备水电实际结算电价；电价属于成本背景指标，不应填进“现有产量”表。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eur_lex_reg_2025_395",
+      "org": "欧盟理事会（EUR-Lex 欧盟官方公报 L 系列）",
+      "title": "Council Regulation (EU) 2025/395 of 24 February 2025 amending Regulation (EU) No 833/2014（第 16 轮对俄制裁立法原文）",
+      "pub_date": "2025-02-24（Official Journal L, 2025/395）",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202500395",
+      "access_way": "FetchURL 读取 EUR-Lex 官方 HTML 全文核对第 9 条 Article 3i 修订段",
+      "tier": "primary",
+      "key_facts": [
+        "Article 1(9)(a) 在 Regulation 833/2014 的 Article 3i 插入 3cg 与 3ch，针对 CN code 7601（未锻轧铝，含原铝）。",
+        "3cg：2025-02-25 至 2026-02-26 期间，对进口/购买/运输至欧盟的 275,000 公吨（27.5 万吨）给予禁令豁免配额。",
+        "3ch：2026-02-26 至 2026-12-31 期间，仅对 2025-02-25 前签订的合同（及附属合同）的履行给予豁免，期间总进口量不超过 50,000 公吨（5 万吨）。",
+        "第 1(15) 段说明对铝价进行监测（Commission should monitor the aluminium prices relevant for Union producers and consumers ... propose mitigating measures）。"
+      ],
+      "caliber_risk": "CN 7601 为未锻轧铝海关税则口径；具体禁令适用对象（原产地/从俄出口）须与 Art 3i(1)-(2) 及 Annex XXI 合读。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eur_lex_833_consolidated_20260424",
+      "org": "欧盟理事会 / EUR-Lex（合并文本）",
+      "title": "Consolidated TEXT: 32014R0833 — Regulation (EU) No 833/2014（2026-04-24 合并版）",
+      "pub_date": "2026-04-24（合并版本日期）",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0833-20260424",
+      "access_way": "WebSearch 返回合并版条款全文核对（本机整份 HTML/PDF 直连下载分块慢传超时，未存本地全本）",
+      "tier": "primary",
+      "key_facts": [
+        "截至 2026-04-24 合并版，3cg（27.5 万吨，2025-02-25 至 2026-02-26）与 3ch（5 万吨上限，2026-02-26 至 2026-12-31 旧合同）仍原文保留。",
+        "配额管理条款（后置于同组段落）：进口量配额 3cg、3ch、3h 与 4 由欧委会和成员国按 Commission Implementing Regulation (EU) 2015/2447 第 49–54 条关税配额（TRQ）制度管理。"
+      ],
+      "caliber_risk": "合并版是截至 2026-04-24 的文本快照；后续若有新理事会条例修改 3ch，以 EUR-Lex 最新合并版为准（本次未逐页核 2026-04-24 之后新修文，已如实标注）。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "ec_cbam_official",
+      "org": "欧盟委员会 Taxation and Customs Union（DG TAXUD）",
+      "title": "Carbon Border Adjustment Mechanism (CBAM) 官方专题页",
+      "pub_date": "官网现行页（2026 年页面标注更新于 2026-07-27，本次 2026-12-25 核对）",
+      "url": "https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en",
+      "access_way": "WebSearch 提取欧委会官方页面正文核对",
+      "tier": "primary",
+      "key_facts": [
+        "CBAM applies in its definitive regime from 1 January 2026：正式期自 2026-01-01 起适用，包含进口商授权、报告、购买与缴销对应进口货物隐含排放的 CBAM 证书义务。",
+        "覆盖六大行业：水泥、钢铁、铝（aluminium）、化肥、电力、氢。"
+      ],
+      "caliber_risk": "正式期进入缴证不等于当年立即按 100% 征收，实际负担与 EU ETS 免费配额退出进度（至 2034）挂钩。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eur_lex_cbam_downstream_procedure",
+      "org": "欧洲议会与欧盟理事会（EUR-Lex 立法程序官方记录）",
+      "title": "Procedure 2025/0419/COD — COM(2025) 989 CBAM 下游商品扩围与反规避措施立法提案程序状态",
+      "pub_date": "提案 2025-12-17；程序页 2026-12-25 核对显示 Ongoing",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/HIS/?uri=CELEX:52025PC0989",
+      "access_way": "FetchURL 读取 EUR-Lex 官方 Procedure 页面",
+      "tier": "primary",
+      "key_facts": [
+        "程序状态明确显示 Ongoing（进行中），普通立法程序 COD 一读阶段：欧洲议会于 2026-09-15 作出修正案决定（EP decision on amendments to the legislative proposal），尚未完成最终颁布。",
+        "COM(2025) 989 提案原文（CELEX:52025PC0989，https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:52025PC0989）Article 2 相关说明：向下游商品扩围等措施拟自 2028-01-01 起适用（拟自 2028 年 1 月 1 日起把 CBAM 范围扩展至选定的钢和铝密集型下游产品，如部分机械设备/金属制品 CN 税号）。"
+      ],
+      "caliber_risk": "严禁写成“欧盟已对下游铝制品征收 CBAM”或当作已生效法规；目前仍是进行中提案，日期与 CN 范围仍可能在一读/二读中变化。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "ec_steel_metals_action_plan",
+      "org": "欧盟委员会（Directorate-General for Internal Market / Commission Communication）",
+      "title": "A European Steel and Metals Action Plan — COM(2025) 125 final",
+      "pub_date": "2025-03-19",
+      "url": "https://single-market-economy.ec.europa.eu/publications/european-steel-and-metals-action-plan_en",
+      "access_way": "官方 PDF 已下载存档（https://single-market-economy.ec.europa.eu/document/download/7807ca8b-10ce-4ee2-9c11-357afe163190_en?filename=Communication%20-%20Steel%20and%20Metals%20Action%20Plan.pdf，345 KB，19 页）",
+      "tier": "primary",
+      "key_facts": [
+        "政策框架（官方文件本身为 primary）：六大支柱包括可负担清洁能源、防止碳泄漏（2026 起 CBAM 财务义务与 EU ETS 免费配额至 2034 逐步退出挂钩）、保护欧洲工业产能（贸易救济、反规避、“melted and poured”原产地追溯评估）、循环利用、工业岗位与低碳脱碳项目投资去风险。",
+        "间接碳成本补偿现状（p.5）：State Aid Guidelines for ETS indirect cost compensation 覆盖部分钢与金属行业，当时只有 14 个成员国使用该机制。",
+        "铝行业政策表述（p.9–10）：铝生产商过去十年失去大量市场份额，“around 50% of primary production capacity remains curtailed since 2021”；欧委会称已开始收集证据准备在收到充分论证请求后立即发起铝保障措施调查；美国 25% 铝关税（2025-03-12 起）带来贸易转移风险。"
+      ],
+      "caliber_risk": "重要来源边界：p.3 与 p.9 的“超过 50% 自 2021 年起闲置/约 50% 原铝产能仍停产”以及 p.2“欧盟铝需求 46% 由本土覆盖（脚注 7：European Aluminium: 7% domestic primary production + 39% domestic recycling in 2023）”底层来源为行业协会 European Aluminium 而非 Eurostat。按项目纪律，若这些百分比作为数值数据点入 al.db，应标 secondary（上游为协会统计）并填 upstream_url、usable=0 直至核到协会原始统计；在页面口径/政策背景文字中引用时须注明“欧委会文件援引 European Aluminium 数据”。脚注 7 的 7% 原铝 + 39% 再生算术合计为 46%，但 7% 与常规欧盟原铝规模比例存在口径疑问，建议不作精确原铝自给率引用。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_ar2025_full",
+      "org": "United Company RUSAL, IPJSC（香港交易所披露易）",
+      "title": "Consolidated Report 2025（RUSAL 2025 全年年报完整版）",
+      "pub_date": "2026-04-29（港交所披露易披露日期）",
+      "url": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042904292.pdf",
+      "access_way": "用户提供年报 PDF 副本全文提取逐页核读，港交所披露易链接 HEAD 200 校验存在",
+      "tier": "primary",
+      "key_facts": [
+        "p.24（印刷页 p.45）分厂产量表（千吨 kt，2025 对 2024）：Bratsk 939/1,002；Krasnoyarsk 959/1,015；Sayanogorsk 521/531；Novokuznetsk 184/196；Irkutsk 402/423；Khakas 288/307；Taishet 393/288；Kandalaksha 54/54；Volgograd 69/68；Nadvoitsy 两年栏位空白；KUBAL（瑞典）108/109；集团合计 3,918 / 3,992 kt（−1.9%）。",
+        "俄境内并表 9 厂 2025 产量加总 = 3,809 kt = 380.9 万吨（本库加总），加 KUBAL 108 kt 后为 3,917 kt（与总计 3,918 kt 差 1 kt 为四舍五入残差），故总计 3,918 kt 不含 BEMO 合营 BoAZ。",
+        "p.23（印刷页 p.43）：Taishet 一期年产能 428.5 kt（42.85 万吨），352 台 RA-400 电解槽（440 kA）；截至 2025 年末一期全部电解槽已投产、产出商业产品；二期规划年产 536 kt（53.6 万吨，352 台 RA-550、550 kA），仅在作出正面建设决策后实施。",
+        "p.23（印刷页 p.42–43）：Boguchany（BoAZ）一期产能 298 kt（29.8 万吨），两期总设计接近 60 万吨/年；2025 年生产铝及合金 294.265 kt（29.4265 万吨，同比少 6.96 kt）。",
+        "子公司与合营附表：BEMO project（BOGES/BALP）持股比例 50%（与 RusHydro 合营），按权益法/合营口径处理，故 BoAZ 不并入集团 391.8 万吨表。",
+        "Nadvoitsy（NAZ）段落：厂区进行算力设备项目（安装 9,551 台计算设备、10 MW 变电站投运、65 MW Mining Hotel 在建），与官网「plant is currently frozen」一致。"
+      ],
+      "caliber_risk": "RUSAL 集团 3,918 kt 为全球集团口径（含瑞典 KUBAL），不等于俄罗斯全国产量；BoAZ 产量写 aluminium and alloys（铝及合金），且为 50% 合营非并表资产。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "riotinto_isal",
+      "org": "Rio Tinto（官网运营资产页）",
+      "title": "ISAL（Hafnarfjörður，冰岛原铝冶炼厂官方介绍页）",
+      "pub_date": "持续更新（2026-12-25 核对）",
+      "url": "https://www.riotinto.com/en/operations/europe-me/isal",
+      "access_way": "FetchURL 读取官网正文逐字核对",
+      "tier": "primary",
+      "key_facts": [
+        "原文：Today, it produces approximately 210,000 tonnes of some of the highest quality aluminium billets...（欧洲总览页写 produces 202,000 tonnes）。",
+        "运营主体：Rio Tinto Iceland Ltd as part of Rio Tinto Aluminium；1969 年投产，初始产能 33,000 t。",
+        "Rio Tinto Europe & Middle East 官方运营列表中铝冶炼厂仅 ISAL 一家（Bromborough 为有机金属化合物厂，Jadar 为锂硼项目）。"
+      ],
+      "caliber_risk": "官网给的是年产出表述（约 21 万吨）而非严格铭牌产能吨数，故不填入 builtNum 精确数值；更正早先把 ISAL 误当作 RUSAL 资产的记忆偏差——ISAL 属力拓。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "kubal_about",
+      "org": "Kubikenborg Aluminium AB（KUBAL 官网）",
+      "title": "About KUBAL — Quick facts 与历史沿革（瑞典唯一原铝生产商）",
+      "pub_date": "持续更新（2026-12-25 核对）",
+      "url": "https://kubikenborgaluminium.se/en/about-us",
+      "access_way": "FetchURL 读取官网正文核对 Quick facts",
+      "tier": "primary",
+      "key_facts": [
+        "Quick facts 原文：130 000 — Production capacity — KUBAL's yearly production capacity is approximately 130,000 tonnes。",
+        "历史段（2008–2010 改造）写 capacity increases to around 145,000 tonnes；RUSAL 官网地理页写 135,000 t。主列取 Quick facts 现行约 13.0 万吨并并列差异。",
+        "KUBAL 为 RUSAL 旗下（2007 年收购），瑞典唯一原铝生产商。",
+        "2025–2027 在建重熔设施（new remelting facility）年产约 30,000 吨再生铝，属再生铝产能而非原铝新增。"
+      ],
+      "caliber_risk": "Quick facts（13 万）、历史段（14.5 万）与 RUSAL 页（13.5 万）口径/时点不同，已并列说明；2025 实际产量 10.8 万吨取自 RUSAL 年报。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alba_dunkerque_spa",
+      "org": "Aluminium Bahrain B.S.C.（Alba 官网）",
+      "title": "Bahrain's Alba Acquires Aluminium Dunkerque, the EU's Largest Aluminium Smelter, for USD 2.2 Billion",
+      "pub_date": "2026-06-02",
+      "url": "https://www.albasmelter.com/en/article/alba-acquires-aluminium-dunkerque",
+      "access_way": "FetchURL 读取 Alba 官网公告全文核对",
+      "tier": "primary",
+      "key_facts": [
+        "交易估值约 22 亿美元（企业价值口径，现金支付、银团全额包销融资），交割时 Alba 收购 100% 股权。",
+        "现股东（current owners）：American Industrial Partners（AIP）——因此该厂不在 Alcoa 10-K/10-Q 冶炼厂产能表中（Alcoa 全球 11 家电解厂清单已无 Dunkerque）。",
+        "Bpifrance 拟资本投资 1 亿欧元，对应交割后 6% 股权（须满足常规审批）。",
+        "产能/产出表述：Located in Loon-Plage in the Dunkerque region, the smelter produces approximately 300,000 tonnes of aluminium annually（欧盟最大原铝厂）。"
+      ],
+      "caliber_risk": "约 30 万吨是年产量规模表述（produces... annually），非严格铭牌产能表数字；截至公告签署尚未交割，不可写成 Alba 已并表产能。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "alba_dunkerque_fsr_dec",
+      "org": "Aluminium Bahrain B.S.C.（致巴林交易所的重大事项披露）",
+      "title": "Disclosure of Material Information — Alba announces EU Regulatory Clearance for Aluminium Dunkerque Acquisition",
+      "pub_date": "2026-12-22",
+      "url": "https://www.albasmelter.com/uploads/Disclosure_of_MI_Alba_announces_EU_Regulatory_Clearance_for_Aluminium_Dunkerque_Acquisition__22.12.2026.pdf",
+      "access_way": "Alba 官网公开披露 PDF 下载并 pypdf 提取原文核对",
+      "tier": "primary",
+      "key_facts": [
+        "原文：Aluminium Bahrain B.S.C. (\"Alba\") announces that its proposed acquisition of Aluminium Dunkerque has received clearance from the European Commission under the European Union's Foreign Subsidies Regulation.",
+        "原文续：Alba will continue to progress the remaining steps towards completion of the transaction —— 说明 FSR 已获批但交易尚未完成交割。"
+      ],
+      "caliber_risk": "FSR 审批通过 ≠ 交易交割完成；法国 FDI 等剩余交割步骤仍在推进，curCap 中该厂股东仍列 AIP。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "metlen_9m2026",
+      "org": "METLEN Energy & Metals PLC（公司官网业绩公告 PDF）",
+      "title": "Nine Months 2026 Trading Update（截至 2026-09-30 九个月交易更新）",
+      "pub_date": "2026-11-05（按公司官方 Financial Calendar 9M 2026 发布日）",
+      "url": "https://www.metlengroup.com/media/ghfdmqcf/metlen-trading-update-9m-2026_eng.pdf",
+      "access_way": "公司官网新闻列表定位 PDF 链接，curl 下载后用 pypdf 核对",
+      "tier": "primary",
+      "key_facts": [
+        "Total Production Volumes (ktons) 表：Primary Aluminium 9M 2026 = 135，9M 2025 = 134，同比 0%；Recycled Aluminium 9M 2026 = 44（9M 2025 = 41，+7%）；Total Aluminium Production = 178（175，+2%）；Alumina = 647（641，+1%）。",
+        "即希腊原铝产量 2026 年 1—9 月为 13.5 万吨（替代早先只能引用的 2025Q1 4.5 万吨旧时点）。"
+      ],
+      "caliber_risk": "公司 KPI 原铝与再生铝分列清晰；135 kt 为前三季度累计产量，非全年产量。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eurlex_833_consol_20261127",
+      "org": "欧盟理事会 / EUR-Lex（合并文本）",
+      "title": "Consolidated TEXT: 32014R0833 — Regulation (EU) No 833/2014（2026-11-27 合并版，036.001）",
+      "pub_date": "2026-11-27（合并文本日期）",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0833-20261127",
+      "access_way": "EUR-Lex 官方 HTML 下载（本机下载约 10.4 MB 成功），BeautifulSoup 提取全文检索 3cg/3ch",
+      "tier": "primary",
+      "key_facts": [
+        "3ch 原文在 2026-11-27 合并版中保持：from 26 February 2026 until 31 December 2026 of contracts concluded before 25 February 2025... not exceeding 50 000 metric tonnes。"
+      ],
+      "caliber_risk": "2026-11-27 之后公布的修文不含合并版内，故另行核对 2026-12-17 新条例 2026/2846 官方公报原文。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "eurlex_2026_2846",
+      "org": "欧盟理事会（EUR-Lex 官方公报 OJ L）",
+      "title": "Council Regulation (EU) 2026/2846 of 17 December 2026 amending Regulation (EU) No 833/2014",
+      "pub_date": "2026-12-17",
+      "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=OJ:L_202602846",
+      "access_way": "urllib 直接下载官方公报 HTML（200）并保存本地文件，正则检索 3ch/3cg/7601/aluminium",
+      "tier": "primary",
+      "key_facts": [
+        "全文 0 次出现 3ch、3cg、7601：该 12 月新条例未修改对俄原铝配额条款，5 万吨旧合同尾单豁免仍按原文于 2026-12-31 到期。",
+        "Art 2 生效条款：公布后次日生效（官方公报日期 17.12.2026，生效及条目适用日 18.12.2026）。",
+        "Art 1 第 (5) 项修订 Article 3k 下新增第 8 款：对向俄罗斯出售/供应/转让/出口氧化铝（CN 2818 20 00）且受俄方直接或间接拥有或控制的相关法人设定季度报告义务（重量/毛重、价值、原产地、提单等），首次报告不晚于 19 March 2027，此后每季度报告。",
+        "注：该新条款属报告/信息报送机制而非新设进口禁令；序言 (10) 中把 Decision 编号误印为 2026/1849，正文及他处均为 Decision (CFSP) 2026/2847。"
+      ],
+      "caliber_risk": "氧化铝（氧化铝/矾土氧化物，CN 2818 20 00）≠ 未锻轧原铝（CN 7601），切勿混作原铝配额调整。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "fbih_aluminij_restructuring",
+      "org": "波黑联邦（FBiH）政府（官网决定文本）",
+      "title": "Odluka o izmjeni Odluke o finansijskoj konsolidaciji privrednog društva \"ALUMINIJ\" d.d. Mostar（财务重整期限修订令，V.br. 2047/2023）",
+      "pub_date": "2023-12-29（决定签署日）",
+      "url": "https://fbihvlada.gov.ba/hr/7-odluka-o-izmjeni-odluke-o-finansijskoj-konsolidaciji-privrednog-drustva-aluminij-dd-mostar",
+      "access_way": "FBiH 政府官网公开决定页检索核对",
+      "tier": "primary",
+      "key_facts": [
+        "正文将《Službene novine Federacije BiH》103/21 号财务合并/重整决定中的期限「31.12.2023. godine」改为「31.12.2027. godine」。"
+      ],
+      "caliber_risk": "只能证明 Aluminij Mostar 仍处于政府财务重整延长期至 2027-12-31，不能由此推断其在产产能吨数。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_braz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Bratsk Aluminium Smelter（BrAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/bratskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Capacity 1,006,000 tonnes of aluminium（100.6 万吨/年）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_kraz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Krasnoyarsk Aluminium Smelter（KrAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/krasnoyarskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 1,024,000 tonnes（102.4 万吨/年）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_saz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Sayanogorsk Aluminium Smelter（SAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/sayanogorskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 542,000 tonnes（54.2 万吨/年），4 potlines",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_nkaz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Novokuznetsk Aluminium Smelter（NkAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/novokuznetskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 215,000 tonnes（21.5 万吨/年）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_iraz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Irkutsk Aluminium Smelter（IrAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/irkutskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 419,000 tonnes（41.9 万吨/年）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_khaz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Khakas Aluminium Smelter（KhAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/khakasskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 297,000 tonnes（29.7 万吨/年），1 potline",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_kaz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Kandalaksha Aluminium Smelter（KAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/kandalakshskiy-alyuminievyy-zavod-kaz/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity 72,000 tonnes of aluminium（7.2 万吨/年）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_vgaz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Volgograd Aluminium Smelter（VgAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/volgogradskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Annual production capacity: Electrolysis - 69,000 tons/year（电解 6.9 万吨/年；铸造合金 11.5 万吨/年另列）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_naz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Nadvoitsy Aluminium Smelter（NAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/nadvoitskiy-alyuminievyy-zavod/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Capacity 栏原文：The plant is currently frozen and the facility hosts \"Russian Radiator\" Plant (a joint venture of RUSAL) —— 装置冻结，未给产能吨数",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_boaz",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Boguchany Aluminium Smelter（BoAZ） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/boguchansky_aluminium_smelter/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "正文写 The first series has a capacity of 298 thousand tonnes of aluminium per year（一期 29.8 万吨/年）；另 Capacity 字段写 258,000 tonnes 及两系列各约 296 kt 表述，口径不一已注明",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "rusal_web_taz_web",
+      "org": "RUSAL（公司官网冶炼厂资产介绍页）",
+      "title": "Taishet Aluminium Smelter（TAZ 官网页） 官网产能与状态页",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://rusal.ru/en/about/geography/tayshetskiy-alyuminievyy-zavod-stroitsya/",
+      "access_way": "urllib 直接抓取 RUSAL 官网 HTML 200 并 BeautifulSoup 提取 Capacity 字段",
+      "tier": "primary",
+      "key_facts": [
+        "Capacity: 430,000 tonnes (planned capacity of the 1 launching complex)（取整计划口径 43.0 万吨；精确 42.85 万吨取年报 428.5 kt）",
+        "2025 年对应实际产量取自 RUSAL 2025 年报 p.45（印刷页）分厂表，两者分列在网页不同栏位。"
+      ],
+      "caliber_risk": "官网产能页为设计/年产能口径，年报产量为实际产出，且部分产能页为静态维护值（如 KAZ 7.2 万吨 vs 2025 产量 5.4 万吨），不强行互相推算开工率。",
+      "traceability": "在线原文链接核对（直接打开 url 字段）；关键数值与口径摘录见本登记 key_facts / caliber_risk 及同目录 verified_web_excerpts.md"
+    },
+    {
+      "key": "gcc_ega_jebelali",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "Operations · Jebel Ali（~1m t/y 铭牌、1,577 槽、7 条产线）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.ega.ae/en/about-us/operations/jebel-ali",
+      "access_way": "EGA 官网公开运营页 HTML 核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "~1m tonnes per year nameplate capacity；1,577 reduction cells；2,974 MW power generation capacity；7 potlines。",
+        "H1 2026 业绩公告确认 Jebel Ali 全期未中断生产。"
+      ],
+      "caliber_risk": "nameplate（铭牌）≈100 万吨/年，为约数；实际铸金属产量含铸造与回收环节，不可与铭牌直接相减得开工率。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_taweelah",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "Operations · Al Taweelah（~1.5m t/y 铭牌、1,262 槽）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.ega.ae/en/about-us/operations/al-taweelah",
+      "access_way": "EGA 官网公开运营页 HTML 核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "~1.5m tonnes per year nameplate capacity；1,262 reduction cells；3,500 MW power generation capacity。",
+        "2026-03-28 遇袭后进入复产，截至 2026-12-01 已重启 987/1,262 台（75%）。"
+      ],
+      "caliber_risk": "1,262 台槽为全厂总量；台数重启比例不等于产量恢复比例。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_fy2025",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA delivers strong underlying financial performance and record sales in 2025",
+      "pub_date": "2026-02-25",
+      "url": "https://media.ega.ae/ega-delivers-strong-underlying-financial-performance-and-record-sales-in-2025/",
+      "access_way": "EGA 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "FY2025 cast metal production 2.84 million tonnes（2024 为 2.79 Mt）；total aluminium sales 2.83 Mt；alumina production 2.40 Mt。",
+        "Cast metal production 口径明确为「all finished products from EGA’s primary and recycling plants worldwide」。"
+      ],
+      "caliber_risk": "含海外回收与铸造厂，不是 GCC 原铝产量；不可与 IAI GCC 列相加或直接对照。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_damage",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA Al Taweelah site at KEZAD sustains significant damage",
+      "pub_date": "2026-03-28",
+      "url": "https://media.ega.ae/ega-al-taweelah-site-at-kezad-sustains-significant-damage",
+      "access_way": "EGA 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "2026-03-28 伊朗导弹与无人机袭击 KEZAD 致 Al Taweelah 园区重大受损、设施紧急停产。",
+        "EGA’s Al Taweelah smelter produced 1.6 million tonnes of cast metal in 2025。"
+      ],
+      "caliber_risk": "1.6 Mt 为 2025 年铸金属产量（事故前基线），非 2026 年产量。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_h1",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA delivers resilient H1 2026 performance, maintaining operational and supply chain continuity amid regional disruption",
+      "pub_date": "2026-08-12",
+      "url": "https://media.ega.ae/ega-delivers-resilient-h1-2026-performance-maintaining-operational-and-supply-chain-continuity-amid-regional-disruption/",
+      "access_way": "EGA 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "H1 2026 cast metal production 1,006 kt（H1 2025 为 1,420 kt，−29%）；total aluminium sales 939 kt（−32%）；alumina 602 kt（−47%）。",
+        "227 / 1,262 reduction cells restarted（18%）；首台 5 月 26 日重启；预计 2027Q1 恢复事故前水平。",
+        "Jebel Ali maintained uninterrupted production throughout the period；Al Taweelah 修复资本开支约 AED 1.5bn（$400m）。"
+      ],
+      "caliber_risk": "H1 铸金属产量含海外回收与铸造厂；18% 为槽数比例；2027Q1 为公司展望非实现值。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_oct",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA reaches 50% completion of Al Taweelah smelter restart",
+      "pub_date": "2026-10-21",
+      "url": "https://media.ega.ae/ega-reaches-50-completion-of-al-taweelah-smelter-restart/",
+      "access_way": "EGA 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "631 / 1,262 reduction cells restarted（50%）；指引 2027Q1 恢复 Al Taweelah 满产。"
+      ],
+      "caliber_risk": "槽数比例 ≠ 产量恢复比例；单槽重启后仍需约一周稳定达产。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_ega_dec",
+      "org": "Emirates Global Aluminium（EGA）",
+      "title": "EGA’s Al Taweelah smelter restoration reaches 75 per cent, with potline 1 first to be fully restarted",
+      "pub_date": "2026-12-01",
+      "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/",
+      "access_way": "EGA 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "987 / 1,262 reduction cells restarted（75%），Potline 1 全部 404 台完成；预计 2027Q1 完成全部槽重启。"
+      ],
+      "caliber_risk": "公司时点进展与展望；槽数比例不等于产量恢复比例（2026-11 IAI GCC 月产量仍为 1 月的 73.7%）。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_alba_home",
+      "org": "Aluminium Bahrain（Alba）",
+      "title": "Alba 官网首页 Facts & Figures / Corporate Profile",
+      "pub_date": "官网现行页（2025 全年数据，2026-12-25 核对）",
+      "url": "https://www.albasmelter.com/en/",
+      "access_way": "Alba 官网公开 HTML 核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "2025 创纪录产量 1,623,139 MT（2024 为 1,622,261 MT，+878 MT）；官网以「more than 1.623M mtpa (2025)」表述产能。",
+        "2025 营收 US$4,731M、利润 US$582M、VAP 74%、客户 290+。"
+      ],
+      "caliber_risk": "1,623,139 MT 为实际净成品产量，官网据此表述产能属超铭牌运行口径，不可当作设计铭牌产能。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_alba_ir",
+      "org": "Aluminium Bahrain（Alba）",
+      "title": "Investor Relations Presentation · Q3 & 9 Months 2026",
+      "pub_date": "2026-11-10",
+      "url": "https://www.albasmelter.com/uploads/Q3___9_Months_2026_IR_Presentation.pdf",
+      "access_way": "Alba 官网 IR PDF 直接下载核读（HTTP 206）",
+      "tier": "primary",
+      "key_facts": [
+        "9M 2026 Net Finished Production 709,395 MT（−41% YoY）；Sales Volume 800,792 MT（−33% YoY）；VAP 532,591 MT（67%）。",
+        "主因 Reduction Lines 1-2-3 因地区局势受控停产；Q3 起 L4 向满产爬坡；天然气价 US$4.5/MMBTU（2026-01-01 至 12-31）。",
+        "拟收购法国 Aluminium Dunkerque（约 30 万吨/年，欧盟产能，不计入 GCC）。"
+      ],
+      "caliber_risk": "净成品产量 ≠ 液态原铝产量；官方未披露 L1-3 受影响产能吨数，勿用二手 ~30 万吨/年数值入一手表。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_alba_rns",
+      "org": "Aluminium Bahrain（Alba，LSE RNS 法定披露）",
+      "title": "Media Release · Alba Discloses its Financial Results for the Third Quarter and 9 Months of 2026",
+      "pub_date": "2026-11-10",
+      "url": "https://www.rns-pdf.londonstockexchange.com/rns/6052C_1-2026-11-10.pdf",
+      "access_way": "伦敦证券交易所 RNS 官方 PDF 核读（HTTP 206）；对应 Investegate 公告页",
+      "tier": "primary",
+      "key_facts": [
+        "与 Alba IR 演示一致的 9M 2026 运营与财务数据；Q3 归母利润 BD18.5M（−72.5% YoY），9M 归母利润 BD158.7M（+44.3% YoY）。"
+      ],
+      "caliber_risk": "法定披露口径，与 IR 演示互为印证；非 GCC 区域总量。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_maaden_alu",
+      "org": "Ma’aden（沙特阿拉伯矿业公司）",
+      "title": "Aluminum Business（官网业务页）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.maaden.com/en/business/aluminium",
+      "access_way": "Ma’aden 官网公开业务页 HTML 核读（HTTP 206）",
+      "tier": "primary",
+      "key_facts": [
+        "Maaden Aluminum Company（MAC）：780,000 tonnes of primary aluminium annually，AP 技术、燃气自备电厂。",
+        "配套 MBAC 氧化铝 1.8 Mt/y、Al Ba’itha 铝土矿 >4 Mt/y、MRC 轧制 460 kt/y。"
+      ],
+      "caliber_risk": "官网现行 78 万吨/年高于旧版设计口径 74 万吨；2025 实际产量 999 kmt 超铭牌运行，属超产而非产能数字改写。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_maaden_ar2025",
+      "org": "Ma’aden（沙特阿拉伯矿业公司）",
+      "title": "Integrated Report 2025（含 CFO 回顾经营数据表）",
+      "pub_date": "2026-03",
+      "url": "https://axvpvthrjz64.compat.objectstorage.me-jeddah-1.oraclecloud.com/maaden-public-website/reports/annual-reports/maaden-ar-updated-ver---mar-26-eng-ver_compressed.pdf",
+      "access_way": "Ma’aden 官网托管年报 PDF 在线核读（HTTP 206）；沙特交易所同源 PDF 本机 403",
+      "tier": "primary",
+      "key_facts": [
+        "ALUMINUM Production volume (kmt)：FY25 Aluminum 999（FY24 986，+1%）；Alumina 1,891；FRP 311。",
+        "2026 原铝产量指引 950–1,020 kmt、氧化铝 1,800–1,900 kmt。",
+        "Business Review – Aluminum：Capacity expansion progressed with the initiation of Stage 1 of Potlines 3 and 4（未披露新增吨数）。"
+      ],
+      "caliber_risk": "公司集团口径（含 2025 年全资收购 MAC/MBAC 后整合）；指引为计划口径，与已实现产量分表。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_maaden_q2_2026",
+      "org": "Ma’aden（沙特阿拉伯矿业公司）",
+      "title": "Ma’aden Releases Second Quarter 2026 Results",
+      "pub_date": "2026-08-09",
+      "url": "https://axvpvthrjz64.compat.objectstorage.me-jeddah-1.oraclecloud.com/maaden-public-website/news/maaden-releases-second-quarter-2026-results/q2-2026_press-release_eng-v2-%28usd%29.pdf",
+      "access_way": "Ma’aden 官网托管公告 PDF 下载核读（HTTP 206）",
+      "tier": "primary",
+      "key_facts": [
+        "Q2-FY26 Aluminum production 242 kmt（Q2-FY25 247 kmt；Q1-FY26 248 kmt）；Alumina 433 kmt。",
+        "维持 2026 原铝产量指引 950–1,020 kmt，上半年运行趋于区间上限。"
+      ],
+      "caliber_risk": "季度产量为公司披露口径，不可与 IAI GCC 月度列直接相加。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_sohar_sr2025",
+      "org": "Sohar Aluminium（阿曼）",
+      "title": "Sustainability Report 2025",
+      "pub_date": "2026-05",
+      "url": "https://www.sohar-aluminium.com/sites/default/files/2026-05/Sustainability---Report-2025.pdf",
+      "access_way": "Sohar Aluminium 官网 PDF 在线核读（HTTP 206）",
+      "tier": "primary",
+      "key_facts": [
+        "Annual design capacity 395,000 tonnes of high-purity aluminium；1,000 MW dedicated power plant；single 1.2 km potline（AP36 / >400kA）。",
+        "Operating at above 400kA, design capacity 395,000 t/y has increased to over 400,000 t/y through scrap recycling。",
+        "In 2025 Sohar Aluminium Crossing 400,000 Tonnes for Molten Metal Production for the First time。"
+      ],
+      "caliber_risk": "395 kt 为设计产能，>400 kt 含废铝回收增量；熔融金属产量 >40 万吨为突破下限而非精确值。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_sohar_about",
+      "org": "Sohar Aluminium（阿曼）",
+      "title": "About Us（官网）",
+      "pub_date": "官网现行页（2026-12-25 核对）",
+      "url": "https://www.sohar-aluminium.com/About-us?q=About-us",
+      "access_way": "Sohar Aluminium 官网公开页面 HTML 核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "annual production capacity of more than 400,000 tonnes of high-quality Aluminium；股东 OQ SAOC / TAQA / Rio Tinto。"
+      ],
+      "caliber_risk": "官网现行口径 >400 kt 与可持续报告 395 kt 设计口径的差异来自废铝回收增量，已标注。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_hydro_potential",
+      "org": "Norsk Hydro",
+      "title": "Potential impact on Qatalum aluminium production",
+      "pub_date": "2026-03-03",
+      "url": "https://www.hydro.com/en/global/media/news/2026/potential-impact-on-qatalum-aluminium-production",
+      "access_way": "Hydro 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "2026-03-02 14:30 CET QatarEnergy 停止 LNG 及关联产品生产；03-03 12:00 CET 宣布停止部分下游产品（含铝）。",
+        "Qatalum 为 Hydro 与 QAMCO 50/50 合资；nameplate capacity 648,000 t primary aluminium、casthouse 687,000 t；2025 调整后净利润 NOK 1.3bn（50%  basis）。"
+      ],
+      "caliber_risk": "公告时点影响尚不明确，具体减产幅度以后续 03-12 公告为准。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_hydro_60",
+      "org": "Norsk Hydro",
+      "title": "Qatalum maintaining scaled down aluminium production",
+      "pub_date": "2026-03-12",
+      "url": "https://www.hydro.com/en/global/media/news/2026/qatalum-maintaining-scaled-down-aluminium-production/",
+      "access_way": "Hydro 官网新闻稿原文核读（HTTP 200）",
+      "tier": "primary",
+      "key_facts": [
+        "Qatalum 停止进一步减产，维持约 60% 产能运行；全面重启时点未知。",
+        "再次确认 nameplate capacity 648,000 t primary aluminium、casthouse 687,000 t。"
+      ],
+      "caliber_risk": "60% 为产能运行比例，非精确吨数；2026-03-02 霍尔木兹海峡关闭导致航运受扰。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    },
+    {
+      "key": "gcc_hydro_q3",
+      "org": "Norsk Hydro",
+      "title": "Third Quarter Report 2026（Qatalum financial and operational information, 50 percent）",
+      "pub_date": "2026-10",
+      "url": "https://www.hydro.com/globalassets/06-investors/reports-and-presentations/quarterly-reports/2026/q3u7ns/third-quarter-report-2026.pdf",
+      "access_way": "Hydro 官网季报 PDF 在线核读（HTTP 206）",
+      "tier": "primary",
+      "key_facts": [
+        "Qatalum 50% 权益原铝产量：Q3 2026 44 kmt（Q3 2025 82 kmt）；9M 2026 163 kmt（9M 2025 242 kmt）；Year 2025 324 kmt。",
+        "Qatalum 50% 权益铸造销量：Q3 2026 32 kmt；9M 2026 109 kmt；Year 2025 344 kmt。"
+      ],
+      "caliber_risk": "表中产量为 Hydro 50% 权益口径，不可直接当作 Qatalum 100% 产量；本库不做翻倍改写。",
+      "traceability": "在线原文链接核对（点击 url 直接打开官方/公司原文；本地不保留大体积原件，关键数值摘录见本登记 key_facts）"
+    }
+  ],
+  "storage_policy": "用户确认（2026-12-25）：不保留大体积原始文件到本地以免占用空间，保存官方/公司原文链接与来源元数据及关键数值摘录即可追溯核对。本地已清理下载的 PDF/HTML/XLSX 大文件。"
+}

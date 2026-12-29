@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>价格与价差 · 电解铝 · 电解铝研究库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <div class="hd">
+    <h1>电解铝研究库 <span class="tag cn">价格与价差</span></h1>
+    <span class="sub">不按地区拆页 · 期货 / 现货与升贴水 / 内外比价同页对照（当前为版式骨架，尚未接入价格数值）</span>
+  </div>
+  <nav>
+    <a href="index.html"><span class="dot" style="background:#7c3aed"></span>架构树</a>
+    <a href="cn.html" class="on"><span class="dot" style="background:#2563eb"></span>电解铝</a>
+    <a href="upstream.html"><span class="dot" style="background:#d97706"></span>上游</a>
+    <a href="company.html"><span class="dot" style="background:#059669"></span>行业和公司</a>
+  </nav>
+  <div class="subnav alsub">
+    <span class="lb">电解铝</span>
+    <a href="cn.html">国内供给</a>
+    <a href="os.html">海外供给</a>
+    <a href="price.html" class="on">价格与价差</a>
+  </div>
+</header>
+
+<main>
+
+<div class="box info">
+  <b>这一页怎么用</b>
+  价格不按「国内 / 海外」切两页，而是把内外盘、现货、价差放在同一视野里对照：上面的折线图负责看趋势，下面的比价负责判断内外强弱。
+  正式接数时沿用国内页习惯——每张图配时间区间切换（近 1 年 / 近 3 年 / 全部），下方折叠逐期数值表与来源链接。指标字典沿用架构树里的
+  <b>价格与价差（gl.price）</b>主题，不重复建指标 ID。
+</div>
+
+<section id="s-futures">
+  <h2><span class="num">01</span>期货价格</h2>
+  <p class="lead">内盘沪铝与外盘 LME 铝并排看方向与背离；区间切换按钮为版式示意，接入序列后启用。</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">沪铝期货价格 <span class="btag plan">计划：Wind EDB / 上期所</span></h3>
+      <div class="psub">单位：元/吨 · 指标字典 <code>gl.price.sh</code> · 日度折线</div>
+      <div class="yearbar">
+        <div class="seg mini"><button class="on" type="button">近 1 年</button><button type="button">近 3 年</button><button type="button">全部</button></div>
+        <span class="yinfo">主系列：沪铝主力连续（或 Wind 沪铝连续序列）</span>
+      </div>
+      <div class="ph">
+        <div class="pt">版式占位 · 尚未接入沪铝序列</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">价格（元/吨）</span>
+          <span style="left:4px;bottom:2px">时间轴 →</span>
+        </div>
+        <div class="pd">优先从 Wind EDB 拉取连续日线序列（一手、免换月断档烦恼）；若用主力连续，需注明换月规则。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　主力合约切换会产生跳空；结算价 ≠ 收盘价。选定一种基准后全图统一，不混画。</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">LME 铝价格 <span class="btag plan">计划：Wind EDB / LME 官方</span></h3>
+      <div class="psub">单位：美元/吨 · 指标字典 <code>gl.price.lme</code> · 日度折线</div>
+      <div class="yearbar">
+        <div class="seg mini"><button class="on" type="button">近 1 年</button><button type="button">近 3 年</button><button type="button">全部</button></div>
+        <span class="yinfo">主系列：LME 3 个月期铝（或官方现货结算价）</span>
+      </div>
+      <div class="ph">
+        <div class="pt">版式占位 · 尚未接入 LME 序列</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">价格（美元/吨）</span>
+          <span style="left:4px;bottom:2px">时间轴 →</span>
+        </div>
+        <div class="pd">LME 官网免费数据常有延迟或导出限制，优先看 Wind EDB 是否有连续 LME 序列；官网原始数据可作交叉校验。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　LME 现货结算价、3 个月期价、收盘价是三个不同序列；美元计价、不含中国增值税。</div>
+    </div>
+  </div>
+</section>
+
+<section id="s-spot">
+  <h2><span class="num">02</span>现货价格与升贴水</h2>
+  <p class="lead">期货看预期，现货看当下供需松紧；基差走强/走弱往往比绝对价格更早反映现货紧俏。</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">国内 A00 铝锭现货均价 <span class="btag plan">计划：Wind EDB 收录报价序列</span></h3>
+      <div class="psub">单位：元/吨（含 13% 增值税）· 可与沪铝同图对照现货升贴水</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 国内现货均价</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">现货价（元/吨）</span>
+          <span style="left:4px;bottom:2px">时间轴 →</span>
+        </div>
+        <div class="pd">候选报价源：长江有色 / 上海金属网 SMM / 南储。若用第三方报价商，优先走 Wind 收录的原始报价序列。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　长江、SMM、南储报价样本与发布时间不同，日均价不可混接；含税口径统一。</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">现货升贴水与期现基差 <span class="btag plan">计划：Wind EDB 或同口径相减</span></h3>
+      <div class="psub">单位：元/吨 · 正值为升水、负值为贴水（折线围绕 0 轴）</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 升贴水 / 基差</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">升贴水（元/吨）</span>
+          <span style="left:4px;bottom:2px">0 轴 ───────</span>
+        </div>
+        <div class="pd">优先取数据商直接发布的「现货升贴水」序列；若自行用现货价−期货价计算，需注明期货基准（主力/当月/结算）。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　对应合约不同（当月 vs 主力）基差差异大；自行相减的派生值须写明计算口径。</div>
+    </div>
+  </div>
+</section>
+
+<section id="s-ratio">
+  <h2><span class="num">03</span>内外比价与进口盈亏</h2>
+  <p class="lead">承接华创「内外价差分化」论证（指标字典 <code>gl.price.imp</code>、<code>gl.price.premium</code>）。</p>
+  <div class="grid cols2">
+    <div class="panel">
+      <h3 class="pt">沪伦比值 <span class="btag plan">计划：Wind 序列或注明公式</span></h3>
+      <div class="psub">无量纲比值 · 沪铝（元/吨）÷ LME 铝（美元/吨），关注汇率与增值税修正</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 沪伦比值</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">沪伦比</span>
+          <span style="left:4px;bottom:2px">时间轴 →</span>
+        </div>
+        <div class="pd">裸沪伦比 = 沪铝 ÷ LME；有效进口比值还涉及汇率与增值税系数，两者不可混称。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　裸比值未扣增值税与汇率；若自算派生序列，入库位置与「工具返回值」区分。</div>
+    </div>
+
+    <div class="panel">
+      <h3 class="pt">进口盈亏与海外现货升水 <span class="btag plan">计划：Wind / 海外升水报价序列</span></h3>
+      <div class="psub">左单位：元/吨（进口盈亏）· 海外现货升水可另作切换系列（美元/吨）</div>
+      <div class="ph">
+        <div class="pt">版式占位 · 进口盈亏</div>
+        <div class="axes">
+          <span style="left:4px;top:4px">盈亏（元/吨）</span>
+          <span style="left:4px;bottom:2px">0 轴 ───────</span>
+        </div>
+        <div class="pd">进口盈亏围绕 0 轴看进口窗口开合；海外现货升水（美/欧/日）如接数，建议用图例开关分开，不与元/吨混轴。</div>
+      </div>
+      <div class="src"><span class="k">口径风险</span>　进口盈亏是否含关税、港杂费、运费与增值税，不同机构公式差异大；必须附公式口径说明。</div>
+    </div>
+  </div>
+</section>
+
+<section id="s-price-rule">
+  <h2><span class="num">04</span>接数纪律与数据源优先级</h2>
+  <div class="grid two">
+    <div class="box ok">
+      <b>首选：Wind EDB 连续价格序列（一手 · primary）</b>
+      与 ALD 在产产能一致的原则：优先连续、可批量导出的数据商原始序列，避免网页逐条拼接。接入时在 <code>source</code> 记录 Wind 指标代码，原始序列导出文件存 <code>data/raw/</code>。
+    </div>
+    <div class="box warn">
+      <b>交易所与报价商网页：先测可访问性再写脚本</b>
+      上期所（SHFE）结算价与周度库存属交易所一手数据；但长江有色、部分现货资讯站可能存在 403 或反爬。先实测 HTTP 状态与真实浏览器渲染，不通则改用 Wind 内嵌序列，不在页面挂不可复现的链接。
+    </div>
+  </div>
+  <details class="fold">
+    <summary>入库规则提醒：工具返回值 vs 自算派生值（沪伦比、基差、进口盈亏怎么处理）</summary>
+    <div class="box info">数据商直接发布的沪伦比、升贴水指数、进口盈亏指数，作为该数据商的原始序列挂 <code>datapoint</code>（附 Wind 代码/原始链接与口径说明）。由我们自己拿两个序列相减、相除算出的值，属于推算：用于你本人练习时走 <code>estimate</code>（或在网页上明确标注「本页实时计算 · 不入库」），不与原始返回值混表。</div>
+  </details>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,92 @@
+[
+  {
+    "case": "asset_country_ins_bad",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：capImpact 带数值行必须填六类合法 tonnage_kind，planCap 行 tonnage_kind 必须留 NULL"
+  },
+  {
+    "case": "asset_country_ins_ok",
+    "blocked": false,
+    "ok": true,
+    "err": null
+  },
+  {
+    "case": "asset_country_upd_ok",
+    "blocked": false,
+    "ok": true,
+    "err": null
+  },
+  {
+    "case": "asset_country_upd_bad2",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：datapoint.country_code 必须等于关联 asset 的厂址国（且不得为空）"
+  },
+  {
+    "case": "impact_tk_ins_null",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：capImpact 带数值行必须填六类合法 tonnage_kind，planCap 行 tonnage_kind 必须留 NULL"
+  },
+  {
+    "case": "impact_tk_ins_bad_enum",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：capImpact 带数值行必须填六类合法 tonnage_kind，planCap 行 tonnage_kind 必须留 NULL"
+  },
+  {
+    "case": "impact_tk_upd_null",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：capImpact 带数值行必须填六类合法 tonnage_kind，planCap 行 tonnage_kind 必须留 NULL"
+  },
+  {
+    "case": "impact_tk_upd_plancap",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：capImpact 带数值行必须填六类合法 tonnage_kind，planCap 行 tonnage_kind 必须留 NULL"
+  },
+  {
+    "case": "ownership_ton_ins",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：股权经营事件不改变物理产能，不得挂带数值的 capImpact 吨数行"
+  },
+  {
+    "case": "ownership_ton_upd_link",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：股权经营事件不改变物理产能，不得挂带数值的 capImpact 吨数行"
+  },
+  {
+    "case": "group_global_ins",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：跨国集团/全球口径行 country_code 必须为 NULL"
+  },
+  {
+    "case": "group_global_upd",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：跨国集团/全球口径行 country_code 必须为 NULL"
+  },
+  {
+    "case": "se_dates_ins_bad",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：事件日期区间不合法或事件厂址资产与受影响国不一致"
+  },
+  {
+    "case": "se_dates_upd_bad_prec",
+    "blocked": false,
+    "ok": true,
+    "err": null
+  },
+  {
+    "case": "se_asset_affected_mismatch_upd",
+    "blocked": true,
+    "ok": true,
+    "err": "Phase1约束：事件日期区间不合法或事件厂址资产与受影响国不一致"
+  }
+]

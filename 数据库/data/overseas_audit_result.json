@@ -1,0 +1,1485 @@
+{
+  "A_consistency": {
+    "monthlyLong_vs_csv": {
+      "checked": 950,
+      "mismatch": 0
+    },
+    "subpage_monthly_vs_csv": {
+      "checked": 161,
+      "mismatch": 0
+    },
+    "subpage_monthly_vs_osjs": {
+      "checked": 161,
+      "mismatch": 0
+    },
+    "subpage_yoy_vs_csv_recalc": {
+      "checked": 161,
+      "mismatch_gt_0_15pct": 0
+    },
+    "regionalAnnual_closure_diffs": [],
+    "regionalAnnual_vs_annualPoints_mismatch": 0,
+    "db_reg_tagged_total": 289,
+    "db_reg_tagged_primary_usable": 289,
+    "db_secondary_usable_total": 0,
+    "db_null_url_sources_for_reg": 0
+  },
+  "B_db_coverage": {
+    "by_region_monthly": [
+      {
+        "slug": "europe",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 95,
+        "missing_month_rows_vs_subpage": 0,
+        "db_month_rows_actual": 95
+      },
+      {
+        "slug": "gcc",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 95,
+        "missing_month_rows_vs_subpage": 0,
+        "db_month_rows_actual": 95
+      },
+      {
+        "slug": "asiaExCn",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 95,
+        "missing_month_rows_vs_subpage": 0,
+        "db_month_rows_actual": 95
+      },
+      {
+        "slug": "northAmerica",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 0,
+        "missing_month_rows_vs_subpage": 23,
+        "db_month_rows_actual": 0
+      },
+      {
+        "slug": "southAmerica",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 0,
+        "missing_month_rows_vs_subpage": 23,
+        "db_month_rows_actual": 0
+      },
+      {
+        "slug": "africa",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 95,
+        "missing_month_rows_vs_subpage": 0,
+        "db_month_rows_actual": 95
+      },
+      {
+        "slug": "oceania",
+        "subpage_month_points": 23,
+        "db_month_rows_in_os_supply_output": 0,
+        "missing_month_rows_vs_subpage": 23,
+        "db_month_rows_actual": 0
+      }
+    ],
+    "missing_subpage_month_points_in_canonical_db_series": 69,
+    "unrep_monthly_rows_in_db": 0,
+    "partial_2026_labeled_as_annual_rows": [
+      {
+        "metric_id": "os.supply.output.y",
+        "period": "2026",
+        "value": 2567.8,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 海外年度产量：本库按当年各月官方值算术加总（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.yoy",
+        "period": "2026",
+        "value": -5.8,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的同比（2026 为 1—11 月对上年 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.europe",
+        "period": "2026",
+        "value": 683.1,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 欧洲（含俄罗斯，可比拼接） 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.europe",
+        "period": "2026",
+        "value": 5.9,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.gcc",
+        "period": "2026",
+        "value": 393.2,
+        "period_type": "年度(月加总)",
+        "cal": "IAI GCC 海湾六国 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.gcc",
+        "period": "2026",
+        "value": -30.3,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.asiaExCn",
+        "period": "2026",
+        "value": 455.5,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 亚洲（除中国，不含 GCC） 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.asiaExCn",
+        "period": "2026",
+        "value": 2.5,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.northAmerica",
+        "period": "2026",
+        "value": 358.2,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 北美洲 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.northAmerica",
+        "period": "2026",
+        "value": -0.6,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.southAmerica",
+        "period": "2026",
+        "value": 142.2,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 南美洲 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.southAmerica",
+        "period": "2026",
+        "value": 0.3,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.africa",
+        "period": "2026",
+        "value": 107.8,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 非洲 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.africa",
+        "period": "2026",
+        "value": -27.1,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.oceania",
+        "period": "2026",
+        "value": 175.8,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 大洋洲 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.oceania",
+        "period": "2026",
+        "value": 2.4,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      },
+      {
+        "metric_id": "os.supply.output.unrep",
+        "period": "2026",
+        "value": 252.0,
+        "period_type": "年度(月加总)",
+        "cal": "IAI 未报告产量估计（非地理区域） 列年度产量：本库按当年各月官方值算术加总（kt÷10 换算万吨）（仅 1—11 月）；未报告估计列非地理区域"
+      },
+      {
+        "metric_id": "os.supply.output.unrep",
+        "period": "2026",
+        "value": 0.0,
+        "period_type": "年度同比(自算)",
+        "cal": "本库按同长度区间计算的 2026 年分地区年度同比（仅 1—11 月）"
+      }
+    ],
+    "partial_2026_annual_count": 18,
+    "dual_metric_namespace_annual_duplicates": [
+      {
+        "slug": "europe",
+        "year": "2025",
+        "value": 705.9,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.europe",
+            "period": "2025",
+            "value": 705.9,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 705.9,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "europe",
+        "year": "2026",
+        "value": 683.1,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.europe",
+            "period": "2026",
+            "value": 683.1,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026M1-11",
+            "value": 683.1,
+            "period_type": "累计"
+          }
+        ]
+      },
+      {
+        "slug": "gcc",
+        "year": "2025",
+        "value": 615.9,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.gcc",
+            "period": "2025",
+            "value": 615.9,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 615.9,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "gcc",
+        "year": "2026",
+        "value": 393.2,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.gcc",
+            "period": "2026",
+            "value": 393.2,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026-01至11",
+            "value": 393.2,
+            "period_type": "累计(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "asiaExCn",
+        "year": "2025",
+        "value": 485.9,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.asiaExCn",
+            "period": "2025",
+            "value": 485.9,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 485.9,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "asiaExCn",
+        "year": "2026",
+        "value": 455.5,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.asiaExCn",
+            "period": "2026",
+            "value": 455.5,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026",
+            "value": 455.5,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "northAmerica",
+        "year": "2025",
+        "value": 393.8,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.northAmerica",
+            "period": "2025",
+            "value": 393.8,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 393.8,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "northAmerica",
+        "year": "2026",
+        "value": 358.2,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.northAmerica",
+            "period": "2026",
+            "value": 358.2,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026-01/2026-11",
+            "value": 358.2,
+            "period_type": "累计(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "southAmerica",
+        "year": "2025",
+        "value": 155.1,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.southAmerica",
+            "period": "2025",
+            "value": 155.1,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 155.1,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "southAmerica",
+        "year": "2026",
+        "value": 142.2,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.southAmerica",
+            "period": "2026",
+            "value": 142.2,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026",
+            "value": 142.2,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "africa",
+        "year": "2025",
+        "value": 161.5,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.africa",
+            "period": "2025",
+            "value": 161.5,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 161.5,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "africa",
+        "year": "2026",
+        "value": 107.8,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.africa",
+            "period": "2026",
+            "value": 107.8,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026-01/2026-11",
+            "value": 107.8,
+            "period_type": "累计(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "oceania",
+        "year": "2025",
+        "value": 187.8,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.oceania",
+            "period": "2025",
+            "value": 187.8,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2025",
+            "value": 187.8,
+            "period_type": "年度(月加总)"
+          }
+        ]
+      },
+      {
+        "slug": "oceania",
+        "year": "2026",
+        "value": 175.8,
+        "rows": [
+          {
+            "metric_id": "os.supply.output.oceania",
+            "period": "2026",
+            "value": 175.8,
+            "period_type": "年度(月加总)"
+          },
+          {
+            "metric_id": "os.supply.region.output",
+            "period": "2026-01/2026-11",
+            "value": 175.8,
+            "period_type": "累计(月加总)"
+          }
+        ]
+      }
+    ],
+    "expected_region_output_rows_from_js": 69,
+    "actual_region_output_tagged_rows": 69,
+    "expected_builtCap_from_curCap": 32,
+    "actual_builtCap_tagged_rows": 32,
+    "duplicate_same_metric_period_value_groups": []
+  },
+  "C_caliber_mixing": {
+    "region_output_total_tagged": 69,
+    "region_output_source_buckets_from_js_urls": {
+      "IAI区域列": 21,
+      "USGS国家": 15,
+      "公司/单厂/其他": 27,
+      "USGS国家(usgsCompare)": 6
+    },
+    "product_or_scope_anomalies_in_output": [
+      {
+        "slug": "gcc",
+        "keyword": "铸金属",
+        "num": 160,
+        "ptype": "年度",
+        "metric": "EGA Al Taweelah 厂铸金属产量"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "铸金属",
+        "num": 137.6,
+        "ptype": "累计(前三季度)",
+        "metric": "EGA 集团铸金属总产量（含海外与再生厂）"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "净成品",
+        "num": 162.3139,
+        "ptype": "年度",
+        "metric": "Alba 净成品产量（2025 全年）"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "净成品",
+        "num": 15.5469,
+        "ptype": "季度",
+        "metric": "Alba 净成品产量（减产最深单季）"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "净成品",
+        "num": 70.9395,
+        "ptype": "累计(前三季度)",
+        "metric": "Alba 净成品产量（前三季度累计）"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "50%权益",
+        "num": 32.4,
+        "ptype": "年度(50%权益)",
+        "metric": "Qatalum 原铝产量（Hydro 50% 权益口径）"
+      },
+      {
+        "slug": "gcc",
+        "keyword": "50%权益",
+        "num": 16.3,
+        "ptype": "累计前三季(50%权益)",
+        "metric": "Qatalum 原铝产量（Hydro 50% 权益口径）"
+      },
+      {
+        "slug": "asiaExCn",
+        "keyword": "出货",
+        "num": 135,
+        "ptype": "财年出货(非产量)",
+        "metric": "Hindalco 印度铝上游出货量（FY26，出货非产量）"
+      },
+      {
+        "slug": "asiaExCn",
+        "keyword": "铸造金属",
+        "num": 47.2,
+        "ptype": "财年铸造金属产量",
+        "metric": "NALCO 铸造金属产量（FY2025-26）"
+      }
+    ],
+    "iai_2026ytd_period_string_variants_in_db": [
+      {
+        "period": "2026",
+        "period_type": "年度(月加总)",
+        "n": 2
+      },
+      {
+        "period": "2026M1-11",
+        "period_type": "累计",
+        "n": 1
+      },
+      {
+        "period": "2026-01/2026-11",
+        "period_type": "累计(月加总)",
+        "n": 3
+      },
+      {
+        "period": "2026-01至11",
+        "period_type": "累计(月加总)",
+        "n": 1
+      }
+    ],
+    "period_2025_naive_sql_example": {
+      "sql": "SELECT SUM(value) FROM datapoint WHERE metric_id='os.supply.region.output' AND period='2025'",
+      "rows": 14,
+      "naive_sum": 3297.1,
+      "true_iai_7geo_sum": 2705.9,
+      "overstatement_value": 591.2,
+      "overstatement_pct": 21.8,
+      "rows_detail": [
+        {
+          "value": 705.9,
+          "item": "欧洲区域合计（IAI Europe (inc Russia)"
+        },
+        {
+          "value": 615.9,
+          "item": "IAI GCC 区域年度产量（五国口径）（页面期间：2025"
+        },
+        {
+          "value": 160.0,
+          "item": "EGA Al Taweelah 厂铸金属产量（页面期间：20"
+        },
+        {
+          "value": 162.3139,
+          "item": "Alba 净成品产量（2025 全年）（页面期间：2025）"
+        },
+        {
+          "value": 485.9,
+          "item": "亚洲（除中国，不含 GCC）区域合计（IAI Asia (e"
+        },
+        {
+          "value": 28.0082,
+          "item": "INALUM 原铝产量（2025，历史最高）（页面期间：20"
+        },
+        {
+          "value": 393.8,
+          "item": "北美洲区域合计（IAI North America）（页面期"
+        },
+        {
+          "value": 37.8,
+          "item": "Century 美国两厂原铝产量合计（Sebree＋Mt. "
+        },
+        {
+          "value": 155.1,
+          "item": "南美洲区域合计（IAI South America）（页面期"
+        },
+        {
+          "value": 44.8,
+          "item": "Albras 2025 原铝产量（100% 厂级）（页面期间"
+        },
+        {
+          "value": 161.5,
+          "item": "非洲区域合计（IAI Africa）（页面期间：2025 全"
+        },
+        {
+          "value": 187.8,
+          "item": "大洋洲区域合计（IAI Oceania）（页面期间：2025"
+        },
+        {
+          "value": 126.8,
+          "item": "力拓澳大利亚三厂原铝产量合计（Tomago＋Boyne＋Be"
+        },
+        {
+          "value": 31.5,
+          "item": "NZAS Tiwai Point 原铝产量（100% 厂级）"
+        }
+      ]
+    },
+    "non_iso_period_rows_in_reg_tagged": 137,
+    "non_iso_period_samples": [
+      "官网产能页 + 2025 年报",
+      "Hydro 2025 年报 / Alcoa 2026Q3",
+      "USGS 2026（产能）/ 2026Q3（状态）",
+      "2026-06 产能口径 / 2026-12-22 股权状态",
+      "2026（ASI 审核）",
+      "官网现行产能页",
+      "2026-11-25（进展）",
+      "官网现行产能 / 2025 产量",
+      "2026M1-11",
+      "2025e",
+      "2026H1",
+      "2026M1-9",
+      "2026Q4起/进行中",
+      "2030年后（条件性）",
+      "待定（未批动工）",
+      "2026-S1",
+      "2026Q2",
+      "2026Q3"
+    ],
+    "builtCap_non_iso_period_rows": 30,
+    "builtCap_total": 32,
+    "capImpact_period_type_values": [
+      "3月减产冲击时点规模",
+      "减少/受损恢复事件（未披露精确吨数）",
+      "复产 / 新增产能（已签过渡电力协议）",
+      "复产进行中（未给剩余吨数）",
+      "存量停产闲置基数",
+      "存量复产（已兑现并计入当前在产）",
+      "存量复产（已兑现，非新增产能）",
+      "已兑现净增在产",
+      "已动工/已公告扩建（未计入现有装机）",
+      "已执行停产维护保养（退出当期供给）",
+      "政策与产业支持（未公告精确吨数）",
+      "政策与原料/电力约束（未公告精确产能吨数）",
+      "未给精确吨数（不参与加总）",
+      "条件性新增产能规划",
+      "条件性新建规划（未动工）",
+      "条件性规划",
+      "条件性规划扩建（未计入现有供给）",
+      "永久退出铝冶炼（铭牌移除）",
+      "置换扩建与配套关停（Complexe Arvida 项目内）",
+      "股权与控制权变更（物理产能不变）",
+      "股权与控制权变更（非产能增减）",
+      "装机内新线爬坡（已含于现有产能）",
+      "规划替换项目（非净新增）",
+      "进行中复产",
+      "远期概念/意向扩产（未计入现有装机，无 FID）",
+      "长期电力与产业现代化（未公告吨数变动）",
+      "长期电力协议 / 延寿（存量产能保障）",
+      "限电 / 闲置约束（口径不同不加总）"
+    ],
+    "qualitative_period_type_values": [
+      "事件记录",
+      "产能说明(无精确数值)",
+      "时点比例(待核)",
+      "规划产能说明",
+      "计划产量/指引说明"
+    ],
+    "qualitative_unit_mix": [
+      {
+        "unit": "%",
+        "c": 1
+      },
+      {
+        "unit": "定性",
+        "c": 91
+      }
+    ],
+    "progressBars_total": 18,
+    "progressBars_missing_origin_in_js": 7,
+    "progressBars_missing_origin_list": [
+      {
+        "slug": "gcc",
+        "v": 75,
+        "short": "EGA Al Taweelah 电解槽重启比例",
+        "tag": "987/1,262 台",
+        "origin_in_js": null
+      },
+      {
+        "slug": "gcc",
+        "v": 70,
+        "short": "Qatalum 装置产能运行比例",
+        "tag": "11-25 投资者日",
+        "origin_in_js": null
+      },
+      {
+        "slug": "gcc",
+        "v": 59,
+        "short": "Alba 2026 年 1—9 月产量同比保留水平",
+        "tag": "9M同比−41%",
+        "origin_in_js": null
+      },
+      {
+        "slug": "asiaExCn",
+        "v": 98,
+        "short": "Press Metal 熔融铝/铭牌",
+        "tag": "H2 官方披露",
+        "origin_in_js": null
+      },
+      {
+        "slug": "asiaExCn",
+        "v": 60,
+        "short": "BALCO 产能利用率",
+        "tag": "含新线口径",
+        "origin_in_js": null
+      },
+      {
+        "slug": "southAmerica",
+        "v": 97.9,
+        "short": "Aluar FY2026 装机平均利用率",
+        "tag": "官方披露",
+        "origin_in_js": null
+      },
+      {
+        "slug": "africa",
+        "v": 103,
+        "short": "Mozal FY26 产量指引达成率（63.7% 权益）",
+        "tag": "官方披露",
+        "origin_in_js": null
+      }
+    ],
+    "progressBars_all": [
+      {
+        "slug": "gcc",
+        "v": 75,
+        "short": "EGA Al Taweelah 电解槽重启比例",
+        "tag": "987/1,262 台",
+        "origin_in_js": null
+      },
+      {
+        "slug": "gcc",
+        "v": 70,
+        "short": "Qatalum 装置产能运行比例",
+        "tag": "11-25 投资者日",
+        "origin_in_js": null
+      },
+      {
+        "slug": "gcc",
+        "v": 59,
+        "short": "Alba 2026 年 1—9 月产量同比保留水平",
+        "tag": "9M同比−41%",
+        "origin_in_js": null
+      },
+      {
+        "slug": "asiaExCn",
+        "v": 98,
+        "short": "Press Metal 熔融铝/铭牌",
+        "tag": "H2 官方披露",
+        "origin_in_js": null
+      },
+      {
+        "slug": "asiaExCn",
+        "v": 60,
+        "short": "BALCO 产能利用率",
+        "tag": "含新线口径",
+        "origin_in_js": null
+      },
+      {
+        "slug": "asiaExCn",
+        "v": 102.2,
+        "short": "INALUM 产量/装机比",
+        "tag": "本库计算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "northAmerica",
+        "v": 50.4,
+        "short": "美国 2025e 产量÷年末产能",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "northAmerica",
+        "v": 99.7,
+        "short": "加拿大 2025e 产量÷年末产能",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "northAmerica",
+        "v": 74.9,
+        "short": "Alcoa Warrick 未限产比例（2026Q3 末）",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "southAmerica",
+        "v": 97.9,
+        "short": "Aluar FY2026 装机平均利用率",
+        "tag": "官方披露",
+        "origin_in_js": null
+      },
+      {
+        "slug": "southAmerica",
+        "v": 100,
+        "short": "Alcoa Alumar 权益产能未限产比例（2026Q3 末）",
+        "tag": "Curtailed=0 自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "southAmerica",
+        "v": 96.1,
+        "short": "Albras 2025 原铝产量÷电解产能",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "africa",
+        "v": 99.6,
+        "short": "Hillside FY26 产量÷铭牌产能",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "africa",
+        "v": 103,
+        "short": "Mozal FY26 产量指引达成率（63.7% 权益）",
+        "tag": "官方披露",
+        "origin_in_js": null
+      },
+      {
+        "slug": "africa",
+        "v": 7,
+        "short": "VALCO 2024 USGS 估计产量÷估计产能",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "oceania",
+        "v": 86.3,
+        "short": "Boyne Island 2025 产量÷铭牌（100% 厂级）",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "oceania",
+        "v": 93.9,
+        "short": "Portland Alcoa 权益未限产比例（2026Q3 末）",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      },
+      {
+        "slug": "oceania",
+        "v": 97.5,
+        "short": "NZAS Tiwai Point 2025 产量÷20-F 铭牌",
+        "tag": "本库自算",
+        "origin_in_js": "tool"
+      }
+    ],
+    "planOut_guidance_in_value_text": [
+      {
+        "period": "2026",
+        "value": null,
+        "value_text": "Ma’aden（公司全年产量指引）（2026）：95.0—102.0 万吨（原铝年产量指引）"
+      },
+      {
+        "period": "2027Q1",
+        "value": null,
+        "value_text": "EGA（公司复产展望）（2027Q1）：完成全部电解槽重启并恢复至事故前产量水平 参照：Al Taweelah 2025 年铸金属 160 万吨"
+      },
+      {
+        "period": "2030Q3 首热金属 / 2031Q3 满产",
+        "value": null,
+        "value_text": "Oklahoma Primary Aluminum 项目方（初步工程估算）（2030Q3 首热金属 / 2031Q3 满产）：75.0 万吨/年（满产产能规模）"
+      },
+      {
+        "period": "FY2027",
+        "value": null,
+        "value_text": "South32 Limited（Brazil Aluminium 40% 非运营权益指引）（FY2027（2026-07—2027-06））：14.0 万吨"
+      },
+      {
+        "period": "FY2027（2026-07—2027-06）",
+        "value": null,
+        "value_text": "South32（Hillside Aluminium 100% 指引）（FY2027（2026-07—2027-06））：72.0 万吨"
+      }
+    ],
+    "viewpoint_rows": [
+      {
+        "id": 1,
+        "target": "EGA Al Taweelah 复产时间指引",
+        "claim": "EGA 预计全部 1,262 台电解槽于 2027Q1 完成重启，并恢复至事故前产量水平（2026-12-01 公告已重启 987 台 / 75%，Potline 1 全部完成）。",
+        "support_dp": "[]"
+      }
+    ],
+    "added_on_distribution_for_reg": [
+      {
+        "added_on": "2026-12-25",
+        "c": 289
+      }
+    ]
+  },
+  "D_hardcoding": {
+    "prose_decimal_stats_by_region": {
+      "europe": {
+        "prose_decimal_literals": 37,
+        "by_field": {
+          "usgsCaliber": 4,
+          "capCaliber": 24,
+          "outCaliber": 4,
+          "planCaliber": 4,
+          "powerCaliber": 1
+        },
+        "kpi_string_decimal_literals": 6,
+        "overlap_with_live_values_count": 15,
+        "overlap_values": [
+          3.88,
+          7.5,
+          8.0,
+          8.9,
+          10.0,
+          13.5,
+          17.5,
+          19.0,
+          26.5,
+          41.0,
+          44.5,
+          53.6,
+          148.4,
+          407.25,
+          705.9
+        ]
+      },
+      "gcc": {
+        "prose_decimal_literals": 31,
+        "by_field": {
+          "usgsCaliber": 5,
+          "capCaliber": 11,
+          "outCaliber": 11,
+          "planCaliber": 3,
+          "powerCaliber": 1
+        },
+        "kpi_string_decimal_literals": 7,
+        "overlap_with_live_values_count": 7,
+        "overlap_values": [
+          6.7,
+          36.8,
+          39.5,
+          64.8,
+          162.3,
+          162.31,
+          615.9
+        ]
+      },
+      "asiaExCn": {
+        "prose_decimal_literals": 46,
+        "by_field": {
+          "capChartNote": 1,
+          "capPolicyNoteText": 3,
+          "usgsCaliber": 1,
+          "capCaliber": 22,
+          "outCaliber": 6,
+          "planCaliber": 12,
+          "powerCaliber": 1
+        },
+        "kpi_string_decimal_literals": 9,
+        "overlap_with_live_values_count": 13,
+        "overlap_values": [
+          37.4,
+          41.7,
+          43.5,
+          47.2,
+          48.0,
+          50.0,
+          82.7,
+          102.2,
+          125.4,
+          135.0,
+          455.5,
+          464.37,
+          485.9
+        ]
+      },
+      "northAmerica": {
+        "prose_decimal_literals": 103,
+        "by_field": {
+          "capChartNote": 3,
+          "capPolicyNoteText": 2,
+          "planOutNote": 1,
+          "usgsCaliber": 11,
+          "capCaliber": 49,
+          "outCaliber": 25,
+          "planCaliber": 8,
+          "powerCaliber": 4
+        },
+        "kpi_string_decimal_literals": 17,
+        "overlap_with_live_values_count": 11,
+        "overlap_values": [
+          32.3,
+          37.8,
+          50.4,
+          74.9,
+          75.0,
+          99.7,
+          131.0,
+          329.6,
+          331.5,
+          358.2,
+          393.8
+        ]
+      },
+      "southAmerica": {
+        "prose_decimal_literals": 71,
+        "by_field": {
+          "planOutNote": 1,
+          "capCaliber": 26,
+          "outCaliber": 24,
+          "planCaliber": 11,
+          "powerCaliber": 9
+        },
+        "kpi_string_decimal_literals": 18,
+        "overlap_with_live_values_count": 15,
+        "overlap_values": [
+          0.8,
+          4.0,
+          5.4,
+          9.4,
+          12.9,
+          14.4,
+          44.8,
+          45.07,
+          46.0,
+          61.0,
+          96.1,
+          97.9,
+          128.9,
+          142.2,
+          155.1
+        ]
+      },
+      "africa": {
+        "prose_decimal_literals": 89,
+        "by_field": {
+          "lead": 1,
+          "capChartNote": 5,
+          "capPolicyNoteText": 1,
+          "planOutNote": 1,
+          "capCaliber": 23,
+          "outCaliber": 47,
+          "planCaliber": 5,
+          "powerCaliber": 6
+        },
+        "kpi_string_decimal_literals": 15,
+        "overlap_with_live_values_count": 17,
+        "overlap_values": [
+          1.4,
+          2.86,
+          7.0,
+          8.6,
+          10.0,
+          20.0,
+          24.8,
+          30.0,
+          32.0,
+          51.18,
+          58.0,
+          71.7,
+          72.0,
+          72.3,
+          99.6,
+          107.8,
+          161.5
+        ]
+      },
+      "oceania": {
+        "prose_decimal_literals": 132,
+        "by_field": {
+          "lead": 9,
+          "capChartNote": 2,
+          "capAxisNote": 3,
+          "planOutNote": 3,
+          "usgsCaliber": 9,
+          "capCaliber": 42,
+          "outCaliber": 40,
+          "planCaliber": 8,
+          "powerCaliber": 16
+        },
+        "kpi_string_decimal_literals": 18,
+        "overlap_with_live_values_count": 13,
+        "overlap_values": [
+          3.0,
+          16.0,
+          29.0,
+          31.5,
+          36.0,
+          86.3,
+          93.9,
+          97.5,
+          126.8,
+          157.59,
+          172.7,
+          175.8,
+          187.8
+        ]
+      }
+    },
+    "total_prose_decimal_literals": 509,
+    "total_kpi_string_decimal_literals": 90,
+    "sum_of_per_region_overlap_counts": 91,
+    "static_html_vs_texts_mismatches": [
+      {
+        "slug": "gcc",
+        "id": "planSub",
+        "html_static": "已实现产能增量与尚未批准/未投产规划分开比较，条件性规划不算当前供给",
+        "js_texts": "蓝段为复产事项涉及的产线名义规模（非剩余未恢复吨数），黄段为条件性恢复规模或技改上限（均未兑现）"
+      },
+      {
+        "slug": "gcc",
+        "id": "powerSub",
+        "html_static": "Eurostat nrg_pc_205 band IG（年用电 ≥150,000 MWh）标准档位电价；不等于铝厂专属 PPA 结算价",
+        "js_texts": "三根条分别代表电解槽台数重启比例、装置产能负荷比例、9M 产量同比保留比例（统计定义不同，不可混比）"
+      },
+      {
+        "slug": "asiaExCn",
+        "id": "planSub",
+        "html_static": "已实现产能增量与尚未批准/未投产规划分开比较，条件性规划不算当前供给",
+        "js_texts": "只画尚未计入上方现有装机的未来项目：蓝色＝已动工或已公告投资（未投产），橙色＝远期意向/绿地概念（无 FID 与投产时点）"
+      },
+      {
+        "slug": "asiaExCn",
+        "id": "powerSub",
+        "html_static": "Eurostat nrg_pc_205 band IG（年用电 ≥150,000 MWh）标准档位电价；不等于铝厂专属 PPA 结算价",
+        "js_texts": "替代无统一公开序列的区域电价：展示已核实的企业运行负荷指标，各条定义不同不可相加"
+      },
+      {
+        "slug": "northAmerica",
+        "id": "planSub",
+        "html_static": "已实现产能增量与尚未批准/未投产规划分开比较，条件性规划不算当前供给",
+        "js_texts": "Mt. Holly 5.75 为已兑现对照（不计未来增量）｜AP60 +16 为调试爬坡扩建（与 Arvida 关停置换）｜Inola 75 为未动工条件性新建"
+      },
+      {
+        "slug": "northAmerica",
+        "id": "powerSub",
+        "html_static": "各条比例的统计定义与时点不同，不可平均；具体口径与电力合同背景见下方口径框",
+        "js_texts": "美国 2025e 产量/产能 50.4%（本库自算）｜加拿大 2025e 99.7%（本库自算）｜Warrick Alcoa 权益未限产比例 74.9%（2026-09-30，本库自算）"
+      },
+      {
+        "slug": "southAmerica",
+        "id": "planSub",
+        "html_static": "已实现产能增量与尚未批准/未投产规划分开比较，条件性规划不算当前供给",
+        "js_texts": "仅列入 CBA Salas Fornos 由 37.6 提升至 43.0 万吨/年的投资后目标增量（+5.4）；已完成的复产、股权交易及无官方吨数的政策事项见下方影响表"
+      },
+      {
+        "slug": "southAmerica",
+        "id": "powerSub",
+        "html_static": "各主体披露或本库按官方数自算的运行/利用比例（定义与时点不同，不可横向平均）",
+        "js_texts": "Aluar FY2026 装机利用率 97.9%（官方）｜Alcoa Alumar 权益未限产比例 100%（Q3 末 Curtailed=0，本库自算）｜Albras 2025 原铝产量/电解产能 96.1%（本库自算）"
+      },
+      {
+        "slug": "africa",
+        "id": "planSub",
+        "html_static": "VALCO 属恢复既有 20.0 万吨设计产能负荷的引资谈判，Mozal 无官方复产时间表；详情见下方折叠核对表",
+        "js_texts": "无已核准净新增电解产能吨数的官方项目：VALCO 属既有 20.0 万吨设计产能的负荷恢复引资谈判，Mozal 为停产维护且恢复时间未定，详情见下方折叠表与影响表"
+      },
+      {
+        "slug": "africa",
+        "id": "powerSub",
+        "html_static": "Hillside 产量/产能 99.6%（自算）｜Mozal 权益指引达成率 103%（官方）｜VALCO 产量/产能 7.0%（自算），不可平均",
+        "js_texts": "Hillside FY26 产量/产能 99.6%（本库自算）｜Mozal FY26 63.7% 权益指引达成率 103%（官方）｜VALCO 2024 产量/产能 7.0%（USGS e 值自算）"
+      },
+      {
+        "slug": "oceania",
+        "id": "planSub",
+        "html_static": "仅 Tiwai Point Line 4（+3.0 万吨/年，2027 年末满产，不计入当前在产）；长期电力延寿见下方影响表",
+        "js_texts": "仅 Tiwai Point Line 4（+3.0 万吨/年，已签过渡电力协议但 2027 年才投产，不计入当前在产）；长期电力协议与技改背景见下方影响表"
+      },
+      {
+        "slug": "oceania",
+        "id": "powerSub",
+        "html_static": "Boyne 2025 产量/铭牌 86.3%｜Portland 权益未限产 93.9%（2026Q3 末）｜NZAS 产量/铭牌 97.5%（自算）",
+        "js_texts": "Boyne 2025 产量/铭牌 86.3%（自算）｜Portland Alcoa 权益未限产 93.9%（2026Q3 末，自算）｜NZAS 2025 产量/20-F 铭牌 97.5%（自算）"
+      }
+    ],
+    "static_html_visible_decimals": {
+      "os/europe.html": {
+        "decimal_count": 0,
+        "values": []
+      },
+      "os/gcc.html": {
+        "decimal_count": 0,
+        "values": []
+      },
+      "os/asiaExCn.html": {
+        "decimal_count": 0,
+        "values": []
+      },
+      "os/northAmerica.html": {
+        "decimal_count": 0,
+        "values": []
+      },
+      "os/southAmerica.html": {
+        "decimal_count": 0,
+        "values": []
+      },
+      "os/africa.html": {
+        "decimal_count": 3,
+        "values": [
+          "20.0",
+          "99.6",
+          "7.0"
+        ]
+      },
+      "os/oceania.html": {
+        "decimal_count": 4,
+        "values": [
+          "3.0",
+          "86.3",
+          "93.9",
+          "97.5"
+        ]
+      },
+      "os.html": {
+        "decimal_count": 4,
+        "values": [
+          "0.7",
+          "36.8",
+          "49.9",
+          "73.7"
+        ]
+      }
+    },
+    "nbs_ref_hardcoded_comparison": [
+      {
+        "year": "2021",
+        "fetch_iai_nbs_ref": 3850.3,
+        "cn_js": 3850.3,
+        "db_annual_rows_for_period": [
+          [
+            3850.32,
+            "中国统计年鉴表 13-12（年度核实口径，两位小数）"
+          ]
+        ],
+        "db_cum_rows_for_year_11": []
+      },
+      {
+        "year": "2022",
+        "fetch_iai_nbs_ref": 4021.4,
+        "cn_js": 4021.4,
+        "db_annual_rows_for_period": [
+          [
+            4014.43,
+            "中国统计年鉴表 13-12（年度核实口径，两位小数）"
+          ]
+        ],
+        "db_cum_rows_for_year_11": []
+      },
+      {
+        "year": "2023",
+        "fetch_iai_nbs_ref": 4159.4,
+        "cn_js": 4159.4,
+        "db_annual_rows_for_period": [
+          [
+            4159.4,
+            "月度库 12 月累计值（快报初步口径，一位小数）"
+          ],
+          [
+            4197.97,
+            "中国统计年鉴表 13-12（年度核实口径，两位小数）"
+          ]
+        ],
+        "db_cum_rows_for_year_11": [
+          [
+            "2023-12",
+            4159.4
+          ]
+        ]
+      },
+      {
+        "year": "2024",
+        "fetch_iai_nbs_ref": 4400.5,
+        "cn_js": 4400.5,
+        "db_annual_rows_for_period": [
+          [
+            4400.5,
+            "月度库 12 月累计值（快报初步口径，一位小数）"
+          ],
+          [
+            4400.46,
+            "中国统计年鉴表 13-12（年度核实口径，两位小数）"
+          ]
+        ],
+        "db_cum_rows_for_year_11": [
+          [
+            "2024-12",
+            4400.5
+          ]
+        ]
+      },
+      {
+        "year": "2025",
+        "fetch_iai_nbs_ref": 4501.6,
+        "cn_js": 4501.6,
+        "db_annual_rows_for_period": [
+          [
+            4501.6,
+            "月度库 12 月累计值（快报初步口径，一位小数）"
+          ],
+          [
+            4502.0,
+            "2025 年 12 月统计月报正文表/公报整数口径"
+          ],
+          [
+            4501.55,
+            "中国统计年鉴表 13-12（年度核实口径，两位小数）"
+          ]
+        ],
+        "db_cum_rows_for_year_11": [
+          [
+            "2025-12",
+            4501.6
+          ]
+        ]
+      },
+      {
+        "year": "2026",
+        "fetch_iai_nbs_ref": 4253.4,
+        "cn_js": 4253.4,
+        "db_annual_rows_for_period": [],
+        "db_cum_rows_for_year_11": [
+          [
+            "2026-11",
+            4253.4
+          ]
+        ]
+      }
+    ],
+    "shock_reading_texts": [
+      "海外整体（含未报告估计）：2026 年 1—11 月合计 2567.8 万吨，按同口径较上年同期 -5.8%（本库按 IAI 月值计算）。",
+      "GCC（海湾六国）月度产量：2026 年 1 月 49.9 万吨 → 4 月骤降至 27.4 万吨（−45.1%），之后缓慢爬坡，11 月恢复至 36.8 万吨，仍只相当于 1 月的约 73.7%。",
+      "非洲月度产量：2026 年 1 月 13.2 万吨 → 4 月降至 9.0 万吨，此后稳定在 8.6—9.3 万吨低位（Mozal 停产后未恢复）。"
+    ],
+    "ega_resume_series_in_osjs": [
+      {
+        "period": "2026-08-12",
+        "value": 18,
+        "label": "227 / 1,262 台",
+        "url": "https://media.ega.ae/ega-delivers-resilient-h1-2026-performance-maintaining-operational-and-supply-chain-continuity-amid-regional-disruption/"
+      },
+      {
+        "period": "2026-10-21",
+        "value": 50,
+        "label": "631 / 1,262 台",
+        "url": "https://media.ega.ae/ega-reaches-50-completion-of-al-taweelah-smelter-restart/"
+      },
+      {
+        "period": "2026-11-12",
+        "value": 61,
+        "label": "766 / 1,262 台",
+        "url": "https://media.ega.ae/ega-lifts-margin-to-30-per-cent-with-al-taweelah-restoration-on-track-and-global-growth-gathering-pace/"
+      },
+      {
+        "period": "2026-12-01",
+        "value": 75,
+        "label": "987 / 1,262 台",
+        "url": "https://media.ega.ae/egas-al-taweelah-smelter-restoration-reaches-75-per-cent-with--potline-1-first-to-be-fully-restarted/"
+      }
+    ]
+  },
+  "E_metric_summary": [
+    {
+      "id": "os.supply.region.builtCap",
+      "name": "海外分厂/项目建成（或批复）产能",
+      "unit": "万吨/年",
+      "n_rows": 32,
+      "reg_tagged_rows": 32,
+      "null_value_rows": 0,
+      "origin_official": 32,
+      "origin_tool": 0
+    },
+    {
+      "id": "os.supply.region.capImpact",
+      "name": "规划建设/减少产能新闻与政策影响规模（带正负号）",
+      "unit": "万吨/年",
+      "n_rows": 52,
+      "reg_tagged_rows": 52,
+      "null_value_rows": 29,
+      "origin_official": 52,
+      "origin_tool": 0
+    },
+    {
+      "id": "os.supply.region.operatingCap",
+      "name": "海外分厂/项目在产产能",
+      "unit": "万吨/年",
+      "n_rows": 5,
+      "reg_tagged_rows": 5,
+      "null_value_rows": 0,
+      "origin_official": 5,
+      "origin_tool": 0
+    },
+    {
+      "id": "os.supply.region.output",
+      "name": "海外子页原铝/铝产量（分主体口径）",
+      "unit": "万吨",
+      "n_rows": 69,
+      "reg_tagged_rows": 69,
+      "null_value_rows": 0,
+      "origin_official": 60,
+      "origin_tool": 9
+    },
+    {
+      "id": "os.supply.region.planCap",
+      "name": "海外子页规划/复产项目产能（计划口径）",
+      "unit": "万吨/年",
+      "n_rows": 14,
+      "reg_tagged_rows": 14,
+      "null_value_rows": 0,
+      "origin_official": 14,
+      "origin_tool": 0
+    },
+    {
+      "id": "os.supply.region.powerPrice",
+      "name": "欧洲非居民工业电价（Eurostat IG 档位含税）",
+      "unit": "欧元/兆瓦时",
+      "n_rows": 8,
+      "reg_tagged_rows": 8,
+      "null_value_rows": 0,
+      "origin_official": 0,
+      "origin_tool": 8
+    },
+    {
+      "id": "os.supply.region.qualitative",
+      "name": "海外子页产能/事件定性记录",
+      "unit": "定性",
+      "n_rows": 92,
+      "reg_tagged_rows": 91,
+      "null_value_rows": 91,
+      "origin_official": 92,
+      "origin_tool": 0
+    },
+    {
+      "id": "os.supply.region.recoveryProgress",
+      "name": "海外重点冶炼项目官方披露恢复/运行进度",
+      "unit": "%",
+      "n_rows": 18,
+      "reg_tagged_rows": 18,
+      "null_value_rows": 0,
+      "origin_official": 7,
+      "origin_tool": 11
+    }
+  ]
+}

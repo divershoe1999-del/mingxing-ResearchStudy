@@ -1,0 +1,6 @@
+{
+  "product_form_guard": "规则约束：主产量指标 os.supply.region.output 仅允许液态原铝（product_form=primary_aluminium），铸金属/净成品/出货等须入 outputOtherForm",
+  "time_dims_guard": "规则约束：声明了 time_kind 的数据点必须同时填写 period_start、period_end 与 is_partial",
+  "ytd_guard": "规则约束：time_kind=ytd（年内累计未完整）必须 is_partial=1，禁止标为完整年度",
+  "fact_key_cross_metric_unique": "UNIQUE constraint failed: datapoint.fact_key"
+}

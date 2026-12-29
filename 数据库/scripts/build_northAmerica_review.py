@@ -1,0 +1,512 @@
+# -*- coding: utf-8 -*-
+"""北美洲（northAmerica）子页复核修订（在 Hy 初稿基础上独立一手核验，2026-12-28）。
+Hy 原脚本保留未动；只替换 regions.js 中 northAmerica 对象并清理 northAmerica.html 静态模板残留。
+"""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from _region_review_common import (apply_html_static, collect_urls, finalize_review,
+                                   load_iai_series, make_source)
+
+monthly, sums, vals = load_iai_series('North America')
+assert sums['2024'] == 3983.0 and sums['2025'] == 3938.0
+assert sums['25_11'] == 3605.0 and sums['26_11'] == 3582.0
+assert sums['2026_11'] == 323.0 and sums['2025_11'] == 322.0
+yoy_cum = round((sums['26_11'] / sums['25_11'] - 1) * 100, 2)
+yoy_m11 = round((sums['2026_11'] / sums['2025_11'] - 1) * 100, 2)
+assert (yoy_cum, yoy_m11) == (-0.64, 0.31)
+print('IAI North America 重算通过：2025=393.8, 26_1-11=358.2 (-0.64%), 26-11=32.3 (+0.31%)')
+
+U_IAI = 'https://international-aluminium.org/statistics/primary-aluminium-production/'
+U_MCS = 'https://pubs.usgs.gov/periodicals/mcs2026/mcs2026-aluminum.pdf'
+U_MCS25 = 'https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-aluminum.pdf'
+U_MYB_CA = 'https://pubs.usgs.gov/myb/vol3/2024/myb3-2024-canada.pdf'
+U_AA_10K = 'https://www.sec.gov/Archives/edgar/data/1675149/000119312526077167/aa-20251231.htm'
+U_AA_10Q = 'https://www.sec.gov/Archives/edgar/data/1675149/000119312526437885/aa-20260930.htm'
+U_RT_20F = 'https://www.sec.gov/Archives/edgar/data/863064/000162828026009531/rio-20251231.htm'
+U_RT_Q3 = 'https://www.sec.gov/Archives/edgar/data/863064/000086306426000041/ex1prodresults.htm'
+U_RT_AP60_23 = 'https://www.riotinto.com/en/news/releases/2023/rio-tinto-to-expand-its-ap60-low-carbon-aluminium-smelter-in-quebec'
+U_RT_AP60_26 = 'https://www.riotinto.com/en/news/releases/2026/rio-tinto-commissions-1-5-billion-ap60-smelter-expansion-in-quebec'
+U_ALOUETTE = 'https://www.alouette.com/en/about---press-release'
+U_ALOUETTE_SH = 'https://www.alouette.com/en/our-company/shareholders'
+U_CENX_10K = 'https://www.sec.gov/Archives/edgar/data/949157/000162828026013788/cenx-20251231.htm'
+U_CENX_Q3 = 'https://www.sec.gov/Archives/edgar/data/949157/000162828026071033/cenx-20260930.htm'
+U_CENX_16 = 'https://www.sec.gov/Archives/edgar/data/949157/000094915717000028/a20161231q410-k.htm'
+U_CENX_Q2_PR = 'https://centuryaluminum.com/insights/century-aluminum-company-reports-second-quarter-2026-results/'
+U_CENX_MH_PR = 'https://centuryaluminum.com/insights/century-aluminum-commences-expanded-production-at-mt-holly-smelter'
+U_CENX_INOLA = 'https://centuryaluminum.com/insights/century-joins-ega-project-oklahoma'
+U_INOLA_PDF = 'https://oklahomaprimaryaluminum.com/media/yxdioed1/oklahoma-primary-aluminum-economic-impact-report-092026.pdf'
+U_WH = 'https://www.whitehouse.gov/fact-sheets/2026/04/fact-sheet-president-donald-j-trump-strengthens-tariffs-on-steel-aluminum-and-copper-imports/'
+U_ISED = 'https://www.canada.ca/en/innovation-science-economic-development/news/2026/10/government-of-canada-invests-over-190-million-to-advance-canadas-critical-minerals-sector-and-strengthen-aluminum-processing.html'
+
+na = {
+    'name': '北美洲',
+    'iaiCol': 'North America',
+    'metricId': 'os.supply.output.northAmerica',
+    'lead': '按 IAI「North America」列覆盖的加拿大、美国两国整合原铝产能与产量（不含墨西哥）。全部数值取自 IAI 官方 CSV、USGS（MCS 与 2024 矿产年鉴）、SEC 法定披露（10-K / 10-Q / 20-F / 6-K）与公司/政府官网原文；本地不留大体积原件，各模块下方口径框、核对表与来源墙均可点击原文追溯（复核修订日 2026-12-28）。',
+    'capChartNote': '注：柱长为国家年末产能基准口径（美国为 USGS 2025 年末产能 131.0 万吨/年；加拿大为公司年报 100% 厂级铭牌加总 329.6 万吨/年，USGS 2025 年末对照 331.0）。美国绿色色段为 4 座有产冶炼厂铭牌加总（内部仍含部分槽限产），橙色色段为 2 座整厂停产冶炼厂铭牌；具体含义见图上色块图例。',
+    'monthlyNote': '月份（2025 年各月 → 2026 年 1—11 月；来源：IAI 官方月度导出 CSV 的 North America 列，kt÷10 换算万吨）',
+    'kpis': [
+        {'label': 'IAI 北美洲产量（2026 年 1—11 月）', 'value': '358.2', 'unit': '万吨',
+         'sub': '同比 −0.64%（上年同期 360.5 万吨）；2025 全年 393.8 万吨；2026-11 单月 32.3 万吨（同比 +0.31%）', 'url': U_IAI},
+        {'label': '美国年末冶炼产能（USGS 2025e）', 'value': '131.0', 'unit': '万吨/年',
+         'sub': '2025e 产量 66.0 万吨（产量/产能约 50.4%）；其中 Hawesville 25.2 万吨铭牌已于 2026-02 出售永久退出铝业', 'url': U_MCS},
+        {'label': '加拿大 100% 厂级铭牌加总', 'value': '329.6', 'unit': '万吨/年',
+         'sub': 'Alcoa 三厂 107.8 + Alouette 63.0 + 力拓其余 158.8；USGS 2025e 年末产能对照 331.0；2025e 产量 330.0 万吨', 'url': U_RT_20F},
+        {'label': 'Inola 条件性新建规划', 'value': '75.0', 'unit': '万吨/年',
+         'sub': 'EGA 60% / Century 40%，尚未动工；须先完成详细设计、PSO 长期供电协议与合资最终协议', 'url': U_CENX_Q3},
+    ],
+    'monthly': monthly,
+    'usgsCompare': [
+        {'country': '美国', 'cap': 131, 'out': 66,
+         'note': 'USGS MCS 2026（2026-02-06 发布）：美国 2025e 产量 660 kt（66.0 万吨）、2025e 年末产能 1,310 kt（131.0 万吨/年）；2024 为 676 kt、产能 1,310 kt。USGS 正文说明 2025 年美国由 3 家公司在 5 个州运营 6 座原铝厂，其中 2 座满产、2 座减产、2 座自 2022（Hawesville）和 2024（New Madrid）起临时停产。',
+         'pkey': '2025e', 'url': U_MCS},
+        {'country': '加拿大', 'cap': 331, 'out': 330,
+         'note': 'USGS MCS 2026：加拿大 2025e 产量 3,300 kt（330.0 万吨）、2025e 年末产能 3,310 kt（331.0 万吨/年）；2024 为 3,320 kt（USGS 2024 加拿大矿产年鉴报告精确值 3,314,960 t＝331.496 万吨）。MCS 产能数据与公司和政府报告核对后修订。',
+         'pkey': '2025e', 'url': U_MCS},
+    ],
+    'usgsAxisNote': 'USGS MCS 2026 同表（kt 换算万吨）：2025e 年末产能 vs 2025e 产量；e = Estimated 估计值',
+    'planBars': [
+        {'label': 'Mt. Holly 复产对照', 'v': 5.75, 'kind': 'done', 'tag': '已兑现',
+         'note': 'Century 10-K 载 Mt. Holly 铭牌 230,000 tpy（23.0 万吨/年），此前恢复至 75%（172,500 tpy），剩余 57,500 tpy（5.75 万吨/年）于 2025-08 宣布重启、2026-04-16 首热金属、2026-08-06 Q2 业绩稿确认最后 90 台槽重启完成。已计入当前在产，仅作规模对照，不计未来新增。',
+         'url': U_CENX_Q2_PR},
+        {'label': 'AP60 扩建置换', 'v': 16, 'kind': 'ongoing', 'tag': '爬坡中',
+         'note': '力拓 2026-10-14 Q3 运营报告：AP60 扩建新增 160,000 tpy（16.0 万吨/年）原铝产能（AP60 总产能约 220,000 tpy）；2026-03 首热金属，Q3 2026 100% 产量 22 kt（2.2 万吨）；施工接近收尾、调试爬坡延续至 2026 年内，满产目标更新为 2027 年内（较 5 月公告的 2026 年底有所顺延）。与 Arvida 老车间置换。',
+         'url': U_RT_Q3},
+        {'label': 'Inola 新冶炼厂', 'v': 75, 'kind': 'cond', 'tag': '条件规划',
+         'note': 'EGA 60% / Century 40%，规划 750,000 tpy（75.0 万吨/年）原铝，采用 EGA EX 技术；尚未动工，Century 2026 Q3 10-Q 明确开工取决于详细设计完成、与 PSO 竞争性长期供电协议谈判完成、与 EGA 最终合资协议签署三项先决条件。项目方初估首热金属 2030Q3、满产 2031Q3。',
+         'url': U_CENX_INOLA},
+    ],
+    'progressBars': [
+        {'label': '美国 2025e 产量/产能', 'short': '美国 2025e 产量÷年末产能', 'v': 50.4, 'period': '2025e',
+         'tag': '本库自算', 'color': '#d97706', 'legend': '美国 · 2025e 产量÷年末产能（本库自算）', 'origin': 'tool',
+         'note': '按 USGS MCS 2026 同表 660 kt ÷ 1,310 kt = 50.4%（本库自算）。反映 2025 年 Hawesville、New Madrid 两座厂全年停产（合计 51.5 万吨铭牌）及 Mt. Holly、Warrick 部分产能未开足的状态，非当前实时负荷（Mt. Holly 已于 2026 年中恢复满产）。',
+         'org': 'USGS MCS 2026（数值源自 USGS，比例为本库计算）', 'url': U_MCS},
+        {'label': '加拿大 2025e 产量/产能', 'short': '加拿大 2025e 产量÷年末产能', 'v': 99.7, 'period': '2025e',
+         'tag': '本库自算', 'color': '#0d9488', 'legend': '加拿大 · 2025e 产量÷年末产能（本库自算）', 'origin': 'tool',
+         'note': '按 USGS MCS 2026 同表 3,300 kt ÷ 3,310 kt = 99.7%（本库自算），反映加拿大水电铝接近满负荷运行（Alcoa 2025 10-K 与 Q3 10-Q 加拿大三厂 Curtailed 均为「—」即 0）。注意此为产量÷年末产能比值，非官方开工率调查。',
+         'org': 'USGS MCS 2026（数值源自 USGS，比例为本库计算）', 'url': U_MCS},
+        {'label': 'Warrick 权益未限产比例', 'short': 'Alcoa Warrick 未限产比例（2026Q3 末）', 'v': 74.9, 'period': '2026-09-30',
+         'tag': '本库自算', 'color': '#0284c7', 'legend': 'Warrick · Alcoa 未限产比例（2026Q3 末，本库自算）', 'origin': 'tool',
+         'note': '按 Alcoa 2026 Q3 Form 10-Q 产能表自算：Warrick 行 Capacity（Alcoa 权益口径）215 kmt、Curtailed 54 kmt，未限产比例 = (215−54)÷215 = 74.9%（2026-06-30 与 2025-09-30 Curtailed 也均为 54 kt）。Warrick 总铭牌 21.5 万吨中含这 5.4 万吨闲置，不要重复相加。',
+         'org': 'Alcoa Corporation（SEC 10-Q，比例为本库计算）', 'url': U_AA_10Q},
+    ],
+    'texts': {
+        'sec1Title': '现有产能 · 按国家整合',
+        'sec1Lead': '北美洲 IAI 报告列只含加拿大与美国两国。产能柱按国家整合、以年末铭牌为统一基准：美国 131.0 万吨/年（USGS 2025 年末产能，拆出 51.5 万吨两座全停厂铭牌）、加拿大 329.6 万吨/年（公司 10-K / 20-F 100% 厂级铭牌加总，基准时点均在产）。2026 年内的复产与关停变化在下方文字和口径框单独说明，不与年末基准柱混加。',
+        'capChartTitle': '北美洲分国原铝产能结构（万吨/年，100% 厂级口径）',
+        'capChartSub': '美国 131.0（4 座有产厂 79.5 + 2 座全停厂 51.5，2025 年末基准）｜加拿大 329.6（9 座冶炼厂加总，USGS 对照 331.0）；色段对应见色块图例',
+        'sec2Lead': '左图为 IAI 官方 North America 列（加拿大＋美国）2025-01 至 2026-11 共 23 个月产量与同比；右图为 USGS MCS 2026 单列的美国、加拿大 2025e 年末产能与 2025e 产量对照。',
+        'monthlyTitle': 'IAI 北美洲原铝月度产量与同比（2025-01—2026-11）',
+        'monthlySub': '柱：月产量（万吨，左轴）；折线：当月同比（%，右轴）；IAI North America 列含加拿大与美国，不含墨西哥',
+        'usgsTitle': '外部官方锚点（USGS MCS 2026）：美加年末产能 vs 2025e 产量',
+        'usgsSub': 'USGS MCS 2026（2026-02-06 发布）：美加 2025e 年末产能 vs 2025e 产量；e = Estimated 估计值，原因与年鉴差异见下方口径框',
+        'sec3Title': '产能规划与影响、运行比例与事件时间线',
+        'sec3Lead': '左图把「已兑现复产对照 / 爬坡中置换扩建 / 条件性新建规划」分开着色，只为规模对比（不可把三条简单相加作未来增量）；右图并列三个口径不同的运行/产量比例（不可平均）。下方影响表按互斥性质分组并对数字列给组内小计。',
+        'planTitle': '复产对照与规划项目分级（万吨/年产能）',
+        'planSub': 'Mt. Holly 5.75 为已兑现对照（不计未来增量）｜AP60 +16 为调试爬坡扩建（与 Arvida 关停置换）｜Inola 75 为未动工条件性新建',
+        'powerTitle': '运行与利用比例对照（口径与时点不同）',
+        'powerSub': '美国 2025e 产量/产能 50.4%（本库自算）｜加拿大 2025e 99.7%（本库自算）｜Warrick Alcoa 权益未限产比例 74.9%（2026-09-30，本库自算）',
+    },
+    'boxTitles': {
+        'capCaliber': '现有产能口径要点（100% 厂级与股东权益隔离、时点说明）',
+        'outCaliber': '产量口径要点（自然年、月度、厂级加总与防重复）',
+        'usgsCaliber': '为什么用 USGS 数据？2025e 是什么？年鉴数据为何不同？',
+        'planCaliber': '规划分级与影响表加总口径要点',
+        'powerCaliber': '运行比例与北美电力合同口径要点',
+    },
+    'capSegments': [
+        {'k': 'capRun', 'color': '#0d9488', 'label': '在产冶炼厂铭牌产能（含厂内部分槽限产）'},
+        {'k': 'capIdle', 'color': '#d97706', 'label': '全厂停产 / 已永久退出冶炼铭牌产能'},
+    ],
+    'capAxisNote': '原铝年末产能（万吨/年，100% 厂级口径）：美国为 USGS 2025 年末产能，加拿大为 2025 年末公司年报 100% 铭牌加总',
+    'planLegend': [
+        {'color': '#0d9488', 'label': '已兑现复产（对照，已计入当前在产）'},
+        {'color': '#0284c7', 'label': '调试爬坡 / 置换扩建中'},
+        {'color': '#d97706', 'label': '条件性新建规划（未动工）'},
+    ],
+    'planAxisNote': '规模对比（万吨/年）：含已兑现对照与爬坡项目，三条不可相加作未来供给增量',
+    'progressAxisNote': '单位：%（产量÷产能、权益未限产比例定义与时点均不同，不可求均值）',
+    'capPolicyNoteText': '加总说明：数字列只填纯数字（单位万吨/年，正数为新增/扩建方向、负数为关停/退出方向），可直接复制到 Excel 求和。「条件性新建规划」「置换扩建与配套关停」「存量复产（已兑现）」「永久退出铝冶炼」「政策与产业支持」性质互斥，底部只对每组非空数字给组内小计，无数值组显示「—」而不写 0，不提供跨组混合净合计。Warrick 5.4 万吨与 New Madrid 26.3 万吨等存量闲置属于当前在产产能的扣减背景而非当期新增减产事件，不放入负数列重复冲减。SQL 复核：SELECT period_type, COUNT(value) AS n_val, SUM(value) AS sum_wt FROM datapoint WHERE metric_id=\'os.supply.region.capImpact\' AND caliber LIKE \'[reg:northAmerica]%\' GROUP BY period_type;',
+    'capByCountry': True,
+    'routeTitle': '可追溯方式说明（链接追溯模式）',
+    'route': [
+        '本地不保留大体积原始 PDF / HTML 副本；每条数据均附官方或公司原始网页/PDF 链接（核对表、影响表、事件时间线、来源墙与数据库 source.url 一致），点击即可在线核对。',
+        '本区全部链接均为 tier=primary：IAI 官方统计、USGS MCS 与 Minerals Yearbook、SEC EDGAR 法定文件（Alcoa、Century 10-K/10-Q、Rio Tinto 20-F/6-K）、白宫与加拿大 ISED 政府官网、公司官网业绩公告。券商与媒体转引仅作线索，不落可用数值。',
+        '本地台账与原文摘录位置：data/raw/northAmerica/source_register.json 与 verified_web_excerpts.md（小型文本文件），与 regions.js 本页引用 URL 严格一一对应。',
+        '复核修订说明：本次重核纠正了 Hy 初稿中美国/加拿大 USGS 产量重复落库、Century 子母项重复相加、Alouette 股东误写 Alcoa（官网实为五家股东、Rio Tinto 40%）、加拿大 159.9 万吨不明残差、Warrick 闲置叠加重复、Hawesville 怪链接与影响表存量/流量混加等问题。',
+    ],
+    'planOutNote': '本表登记项目方披露的远期产量节点估算（非已实现产量，也不是区域总产量预测）；Oklahoma Primary Aluminum 2026-09 经济影响报告进度表给出首热金属 2030Q3、满产 2031Q3（对应满产产能 75.0 万吨/年），但明确标注为初步工程估算且受供电与合资协议先决条件约束。',
+    'capCaliber': [
+        '国家口径与年末基准：IAI 官网 Includes 表确认 North America = Canada + United States of America（不含墨西哥，也不含格陵兰等）。IAI 免费公开序列只给区域月度产量、不给分国产能；本图柱统一锚定 2025 年末铭牌时点，便于与右图 USGS MCS 2025e 年末产能直接对照。',
+        '美国 131.0 万吨/年的构成与停产拆解：USGS MCS 2026（2026-02-06 发布，p.2 表）列美国 2025e 年末产能 1,310 kt＝131.0 万吨/年（2024 为 1,310 kt；USGS MCS 2025 曾列 2024 产能 1,360 kt，MCS 2026 注明产能已按公司与政府报告修订）。拆解如下：① 4 座 2025 年有产出的冶炼厂 100% 铭牌合计 79.5 万吨——Massena West 13.0（Alcoa 10-K Nameplate 130 kt）＋ Warrick 21.5（Alcoa 10-K Evansville (Warrick) Nameplate 215 kt）＋ Sebree 22.0（Century 10-K Annual Production Capacity 220,000 tpy；注意 Sebree 的 21.7 万吨是 2025 实际产量而非铭牌，Hy 曾混用）＋ Mt. Holly 23.0（Century 10-K 230,000 tpy），计入在产厂铭牌段；② 2 座整厂停产冶炼厂铭牌合计 51.5 万吨——Hawesville 25.2（Century 2016 10-K：annual production capacity of approximately 252,000 tonnes，自 2022-08 全停）＋ New Madrid 26.3（USGS MCS 2025 p.2 原文：a 263,000-ton-per-year primary aluminum smelter in New Madrid, MO, shut down its full production with no scheduled restart，自 2024-01 停产），计入全厂停产段（25.2+26.3=51.5，与 131.0 恰好闭合，无灰色未拆分残差）。',
+        '美国柱内必须分清的三点细节：第一，79.5 是「4 家有产厂的整厂铭牌」而非满负荷运行产能——Alcoa 10-K 披露截至 2025-12-31 Warrick 有 54,000 mtpy（5.4 万吨）闲置（含在 21.5 铭牌之内，Warrick 运行部分为 16.1 万吨），Alcoa 2026 Q3 10-Q 显示截至 2026-09-30 Warrick Curtailed 仍为 54 kt（Massena West 为 130 kt Capacity、Curtailed 为「—」即 0）；第二，Mt. Holly 在 2025 年末尚未完成剩余 5.75 万吨重启（2026 年才完成），2026 年中已达满产；第三，Hawesville 25.2 万吨铭牌已于 2026-02-02 出售给 TeraWulf 关联方改建数据中心，永久退出铝冶炼（USGS 2025 年末 131.0 基数仍含它，但不能再视为可复产产能）。因各厂运行槽时点交错，在产产能数值列（operatingCap）不强填单一推算数（opNum 留空），避免把本库推算冒充官方披露。',
+        '加拿大 329.6 万吨/年逐厂加总（全部为 100% 厂级铭牌、2025-12-31 时点）：① Alcoa 在加三厂按 Alcoa 2025 10-K Nameplate Capacity：Baie-Comeau 32.4（324 kt）＋ Bécancour 全厂 46.7（467 kt，Alcoa 权益 35.0 万吨＝350 kt；Rio Tinto 20-F 列 468,000 t/y、持股 25.1%，两数仅 0.1 万吨舍入差）＋ Deschambault 28.7（287 kt）＝ 107.8 万吨；② Alouette（Sept-Îles）63.0 万吨（Rio Tinto 20-F 设施表列 630,000 tonnes per year；Alouette 官网自述产能 more than 630,000 t、加拿大 ISED 新闻稿称年产约 633,000 t）；③ 力拓其余加拿大冶炼厂按 Rio Tinto 2025 Form 20-F「Capacity (based on 100% ownership)」表：Alma 48.0（480,000 t/y）＋ Arvida 老厂 12.6（126,000 t/y）＋ Arvida AP60 6.0（60,000 t/y，扩建前基数）＋ Grande-Baie 23.5（235,000 t/y）＋ Kitimat 43.2（432,000 t/y，位于 BC 省）＋ Laterrière 25.5（255,000 t/y）＝ 158.8 万吨。三项相加 107.8+63.0+158.8 = 329.6 万吨/年（3,296 kt），与 USGS MCS 2025e 年末产能 331.0 万吨差 1.4 万吨（约 0.4%，属盘点口径与舍入差异）。',
+        '加拿大厂数、股权与后续变化（防重复计算）：① 厂数核对——加拿大工业部（ISED）2026-10-23 新闻稿明确加拿大共有 9 座原铝冶炼厂（魁北克省 8 座、BC 省 Kitimat 1 座）；Arvida 老车间与 AP60 位于同一 Complexe Arvida 厂区（故上段按 10 个铭牌单元列示、按 9 座厂统计），Bécancour 由 Alcoa（约 75%）与力拓（25.1%）合资，全厂只计一次 46.7 万吨，绝不在 Alcoa 与力拓名下各加一遍。② Alouette 股权更正——Hy 初稿备注或 USGS 年鉴设施表曾误将 Alouette 标为 Rio Tinto 100% 或误写 Alcoa 持股；经 Alouette 官网股东页核实，五家股东为 Rio Tinto 40%、AMAG Austria Metall 20%、Hydro Aluminium 20%、Marubeni 13.33%、QUALIUM 6.67%（无 Alcoa）。③ 2025 年末时点加拿大各厂均在产出（Alcoa Q3 10-Q 显示三厂 2025-09 至 2026-09 三期 Curtailed 均为「—」），但 2026 年内发生重要变化：Arvida 老车间剩余电解槽已于 2026 年 6 月全部按计划关闭（力拓 Q3 报告确认 Q3 老 Arvida 产量为 0 kt，9M 2026 累计 33 kt），AP60 扩建新槽正在爬坡（Q3 产量 22 kt），故当前时点老厂铭牌不能再视作在产。',
+        'USGS 加拿大矿产年鉴设施表为何不直接照抄：USGS 2024 Canada Minerals Yearbook（2026-08 出版，p.11）设施表虽给出总量背景，但部分冶炼厂容量陈旧或与年报不符（如把 Alcoa Baie-Comeau 写 235,000 t、Deschambault 235,000 t、Bécancour 207,000 t，Alouette 写 602,000 t 且挂在 Rio Tinto 100% 名下；其原铝产量表 2024 精确值 3,314,960 t 则与总量吻合）。因此本页产量表引用该年鉴的 2024 报告产量，而产能柱采用 Alcoa 10-K、Rio Tinto 20-F 的最新法定设施容量加 USGS MCS 总量锚点，各口径差异如实披露不强行凑齐。',
+    ],
+    'outCaliber': [
+        'IAI 官方月度序列（North America 列）：定义为电解槽抽出的液态原铝（不含合金添加剂与再生铝），单位 kt ÷10 换算为万吨。2025 全年 3,938 kt＝393.8 万吨（2024 全年 3,983 kt＝398.3 万吨，同比约 −1.13%）；2026 年 1—11 月累计 3,582 kt＝358.2 万吨，上年同期 3,605 kt＝360.5 万吨，同比 −0.64%；2026-11 单月 323 kt＝32.3 万吨（上年同月 322 kt＝32.2 万吨，同比 +0.31%）。IAI 说明公司数据仅以地理区域合计形式呈现、不单列报告，月度值可能随补报回溯修订。',
+        '本表「原铝产量」指标防重复纪律：① USGS MCS 2026 的 2025e 产量（美国 66.0 万吨、加拿大 330.0 万吨）只通过右图 usgsCompare 落库一次（pkey=2025e），不在下表重复列示（Hy 初稿曾两边各放一次导致库内重复）；② 公司数据按国家/主体整合列示，Century 只列美国两厂合计 37.8 万吨一行，不再把 Sebree 21.7 与 Mt. Holly 16.1 子项重复列出（Hy 初稿三行同列会使 SQL SUM 翻倍）；③ 加一行 USGS 2024 加拿大矿产年鉴报告精确产量 331.496 万吨（3,314,960 t，不带 e）作 2024 年国家官方锚点，与 IAI 区域值年份和口径区分明确。',
+        '公司与国家口径对照（不跨口径相加）：Century 2025 10-K 美国两厂 Sebree 217,000 t＋Mt. Holly 161,000 t＝378,000 t（37.8 万吨，Sebree 铭牌 22.0 万吨对应产量 21.7 万吨；Mt. Holly 铭牌 23.0 万吨对应 2025 年产量 16.1 万吨）。Century 另一冶炼厂 Grundartangi 在冰岛（2025 实际产量 260,000 t、产能 320,000 t），不属北美。Alcoa 10-K 不单列各冶炼厂产量，故美国全国产量锚点采用 USGS 官方统计。IAI 北美 2025 393.8 万吨与 USGS 2025e 美加合计 396.0 万吨（66.0+330.0）相差 2.2 万吨，源于 USGS 估计舍入与统计口径差异，并列呈现。',
+        '2026 年最新季度交叉背景：力拓 Q3 运营报告（SEC 6-K 附件）披露其加拿大冶炼体系 Q3 2026（100% 厂级，kt）Alma 123、Alouette 158（全厂）、Arvida 老厂 0、Arvida AP60 22、Bécancour 115（全厂）、Grande-Baie 58、Kitimat 110、Laterrière 63；可清晰看到老 Arvida 关停（Q2 13 kt → Q3 0 kt）与 AP60 爬坡（Q2 17 kt → Q3 22 kt）的接续过程。',
+    ],
+    'usgsCaliber': [
+        '为什么引用 USGS（美国地质调查局）数据：USGS National Minerals Information Center 编制的《Mineral Commodity Summaries》（MCS）与《Minerals Yearbook》（矿产年鉴）是美国政府公开、免费、公共领域的官方矿产统计，提供 IAI 免费序列所没有的「分国冶炼产能」。在北美页，IAI 只有美加合计月度产量，USGS 能拆出美国与加拿大各自的年末产能和年度产量，故作为独立官方交叉锚点。',
+        '2025e 是什么、2025 年已结束为什么还是 e：MCS 表头 2025e 的 e 代表 Estimated（估计值）。MCS 2026 于 2026 年 2 月出版，2025 自然年虽已过，但各国最终产量汇编与年末产能盘点尚未完成，USGS 先按当时可得资料给出估计值（因此 66.0 万吨、330.0 万吨、131.0/331.0 万吨均为官方估计口径，不是假数据；2025 年虽已结束，USGS 初值标 e 并会在后续版本中修订，如美国 2024 产量在 MCS 2025 初值为 670 kt（估计值）、MCS 2026 修订为 676 kt，2024 产能由 1,360 kt 修订为 1,310 kt）。同理矿产年鉴中带 e 的数字（如埃及 300,000e）也是估计值。',
+        '为什么加拿大还有 331.496 万吨与 330.0 万吨两个数：331.496 万吨（3,314,960 t）来自 USGS《2024 Minerals Yearbook: Canada》（封面 2026 年 8 月出版，p.9）的 2024 年报告产量（表注 All data are reported unless otherwise noted，不带 e），精确到吨；330.0 万吨（3,300 kt）是 MCS 2026 对 2025 年的估计值（e）；而 MCS 2026 表内 2024 列写 3,320 kt 是把 3,314,960 t 按三位有效数字舍入并兼顾修订后的展示值。年份不同、精度规则不同，本页明确标清不混用。',
+        'MCS 的 Other countries 与 IAI 区域列不可混：MCS 铝表只单列约 12 个主要国家，美加均已单列，不在 Other countries 里；Other countries（2024 产量 6,680 kt、2025e 7,000 kt、2025e 年末产能 10,500 kt）是全球其余未单列国家的合计，绝非某个地区的数据。IAI North America（2025 为 393.8 万吨）与 USGS 美加 2025e 之和（396.0 万吨）相差 2.2 万吨，按各自口径并列使用。',
+    ],
+    'planCaliber': [
+        '左图三条颜色与物理含义不同，不可整图相加：Mt. Holly 5.75 万吨/年（57,500 tpy）已在 2026 年二季度完成重启（2026-04-16 首热金属，8-06 Q2 业绩稿确认最后 90 台槽重启完成），属于已兑现并计入当前在产的存量恢复，画绿段只作规模对照；AP60 +16 万吨/年是在建调试置换项目（与 Arvida 老车间关停配套），画蓝段；Inola 75 万吨/年是尚未动工的条件性新建项目，画橙段。只有 Inola 计入影响表「条件性新建规划」小计（+75）。',
+        'Inola 时间表与先决条件（三层官方文件对齐）：① 2026-01-26 EGA/Century 联合开发协议新闻稿（Century 官网原文已核）：EGA 持股 60%、Century 40%，Inola（俄克拉荷马 Tulsa Port of Inola）规划 750,000 tpy、采用 EGA EX 技术，当时新闻稿表述「Construction ... expected to start by the end of 2026」；② 项目方 2026-09 经济影响报告 PDF p.5 进度表（已下载核读）列：Main construction (42 months) = Q2 2027 to Q3 2030、First hot metal = Q3 2030、Full production capacity = Q3 2031（p.16 脚注 3 明确 capacity/timeline 为 preliminary engineering estimates 初步工程估算）——解释「2026 年底开工」对应前期准备目标，主体施工表列 2027Q2 起；③ Century 2026 Q3 Form 10-Q 最新法定表述：Construction of the project will begin subject to the completion of detailed engineering work, completion of negotiations with Public Service Company of Oklahoma on a competitive long-term power supply agreement and the negotiation of a definitive joint venture agreement with EGA（三项先决条件），并披露争取最高 5 亿美元 IRA 资金（DOE Industrial Demonstrations Program）。未满足先决条件前 75 万吨不计入任何现有供给。',
+        'AP60 进度以 2026-10-14 Q3 报告为最新口径：力拓 5-29 公告原预计 2026 年底 96 台新槽全部运行；但 10-14 Q3 运营报告（SEC 6-K 附件）更新为「Construction is nearing completion and demobilisation is underway. Pot commissioning and ramp-up will continue through 2026, with full capacity targeted during 2027」，且 Arvida 回收中心（30,000 t 再生铝产能，非原铝）投产推迟至 H1 2027。原铝扩建 +16 万吨/年在此如实标为爬坡中、满产目标 2027 年内。Arvida 老车间 −17 万吨为力拓 2023 公告的项目整体置换口径（自 2024 年起逐步关停累计减少 170,000 t 原铝产能；其中 2025 年末剩余铭牌 12.6 万吨已于 2026-06 全关），与 +16 万吨同组对冲后组内小计为 −1.0 万吨/年（另有 +3.0 万吨再生铝回收中心不属原铝、不计入本表）。',
+        'Mt. Holly 为什么记「—」而非 +5.75 进影响表小计：影响表加总列用于衡量影响产能规模的方向与分组小计。Mt. Holly 的 5.75 万吨已经完成复产并包含在当前美国冶炼厂在产能力中，若在未来新增/规划分组中写 +5.75 会被误读为尚未兑现的增量，因此单设「存量复产（已兑现并计入当前在产）」组并将 capNum 记为空（显示 —），具体吨数 5.75（官方新闻稿表述超过 50,000 MT、使美国产量增加约 10%）写入文字条件列。',
+    ],
+    'powerCaliber': [
+        '三条比例定义不同、不可平均或排名：① 美国 50.4% 与 ② 加拿大 99.7% 均为本库按 USGS MCS 2026 同表「2025e 年度产量 ÷ 2025e 年末产能」计算的年度比值（origin=tool），反映 2025 全年平均产出相对年末产能的水平；③ Warrick 74.9% 为本库按 Alcoa 2026 Q3 10-Q 自算的 2026-09-30 期末 Alcoa 权益未限产比例（(215−54)/215，origin=tool），口径为期末时点且含厂内闲置电解槽概念。三者时间窗与定义不同。',
+        '为什么不画电价图：北美电解铝厂用电以长期电力合同、水电或公用事业专属电价为主，没有像欧洲 Eurostat nrg_pc_205 那样免费公开、档位统一的大工业含税电价序列，因此右下槽位画官方数据/自算比例并在本框列出经 SEC 文件核实的电力合同条款，不用二手电价报价填充。',
+        '美国电力合同一手条款（SEC 法定文件）：① Mt. Holly——Century 2026 Q3 10-Q 载与 Santee Cooper（South Carolina Public Service Authority）电力供应协议有效期至 2031 年 12 月，100% 电力按 Santee Cooper 成本加成电价（cost of service based rates）供应，协议保障电量足以支持 Mt. Holly 按满产产能运行（10-Q 原文 sufficient energy to allow Mt. Holly to operate at full production capacity）；② Sebree——Century 2025 10-K 电力表列供电方为 Kenergy，协议至 2028-05-31，电价为基于市场价格的浮动费率（Variable rate based on market prices）；③ Alcoa Warrick（印第安纳 Evansville）与 Massena West——Alcoa 10-K/10-Q 披露铭牌与闲置情况，具体电费单价未公开。',
+        '加拿大水电与 Alcoa PPA：加拿大原铝冶炼高度依赖魁北克与 BC 水电（Alouette 官网及加政府新闻稿确认大型水电铝基地）。Alcoa 10-K 披露其加拿大冶炼厂通过长期购电安排保障水电供应。加拿大 ISED 2026-10-23 对 Alouette 的 C$28.5M 资助明确用于电解环节现代化与能效提升、降低温室气体排放，不是扩建新电解槽产能。',
+    ],
+    'sourceGroups': [],
+    'curCap': [
+        {
+            'country': '美国',
+            'company': 'USGS MCS 2025 年末冶炼产能口径（6 座冶炼厂，100% 厂级）：4 座有产厂铭牌 79.5 + 2 座全停厂铭牌 51.5',
+            'operating': '4 厂有产出：Massena West（13.0 铭牌，Alcoa 权益 Curtailed=0）、Sebree（22.0 铭牌）、Mt. Holly（23.0 铭牌，2026 年中恢复满产）、Warrick（21.5 铭牌，其中 Alcoa 口径闲置 5.4 万吨，运行约 16.1 万吨）；2 厂整厂停产：New Madrid 26.3（2024-01 起）与 Hawesville 25.2（自 2022 停，2026-02-02 已出售永久退出）',
+            'built': '131.0', 'builtNum': 131.0, 'opNum': None,
+            'capRun': 79.5, 'capRestart': 0, 'capIdle': 51.5,
+            'status': '年末基准（2025-12-31）：79.5 计入有产冶炼厂铭牌（注意厂内仍含 Warrick 5.4 闲置与 Mt. Holly 当时未完成的 5.75 复产槽位），51.5 计入两座整厂停产厂铭牌（Hawesville 25.2 此后已于 2026-02 出售退出）。operatingCap 不填单一推算数，避免混淆时点。',
+            'caliber': 'USGS MCS 2026 美国 2025e 年末产能 1,310 kt＝131.0 万吨。4 厂铭牌 79.5 = Massena West 13.0 + Warrick 21.5（Alcoa 10-K Nameplate 130 / 215 kt）+ Sebree 22.0 + Mt. Holly 23.0（Century 10-K 220,000 / 230,000 tpy）；2 厂全停铭牌 51.5 = Hawesville 25.2（Century 2016 10-K 约 252,000 t）+ New Madrid 26.3（USGS MCS 2025 p.2 263,000 t）。Warrick 闲置 5.4 包含在 21.5 内，不另加。',
+            'asof': '2025-12-31（USGS 年末产能基准）', 'url': U_MCS,
+        },
+        {
+            'country': '加拿大',
+            'company': '9 座原铝冶炼厂 100% 厂级加总：Alcoa 三厂 107.8 + Alouette 63.0 + 力拓其余五厂铭牌单元 158.8',
+            'operating': '2025 年末基准时点各厂均在产出（Alcoa 三厂 2025-09 至 2026-09 Curtailed 均为 0；2025e 产量 330.0 万吨接近 331.0 产能）。后续变化：Arvida 老厂剩余 12.6 万吨已于 2026-06 全关，AP60 +16.0 扩建爬坡中（满产目标 2027 年内）',
+            'built': '329.6', 'builtNum': 329.6, 'opNum': None,
+            'capRun': 329.6, 'capRestart': 0, 'capIdle': 0,
+            'status': '2025-12-31 基准全部计入在产冶炼厂铭牌段（与 USGS 331.0 同年末时点对照，差 1.4 万吨为舍入/盘点口径差）。注意 Arvida 老车间 12.6 万吨在基准日后（2026-06）已关停，故当前时点不能简单把 329.6 全当在产。',
+            'caliber': 'Alcoa 2025 10-K：Baie-Comeau 32.4、Bécancour 全厂 46.7（Alcoa 权益 35.0，力拓 25.1% 不重复计）、Deschambault 28.7 = 107.8；Rio Tinto 20-F 100% 表：Alouette 63.0、Alma 48.0、Arvida 老厂 12.6、Arvida AP60 6.0、Grande-Baie 23.5、Kitimat 43.2、Laterrière 25.5（Bécancour 已含在 Alcoa 三厂中不重复计）。Alouette 官网股权为 Rio Tinto 40%、AMAG 20%、Hydro 20%、Marubeni 13.33%、QUALIUM 6.67%。',
+            'asof': '2025-12-31（公司年报铭牌基准）', 'url': U_RT_20F,
+        },
+    ],
+    'curOut': [
+        {'metric': '北美洲区域合计（IAI North America）', 'country': '北美洲', 'period': '2025 全年', 'pkey': '2025',
+         'ptype': '年度(月加总)', 'value': '393.8', 'num': 393.8, 'unit': '万吨',
+         'caliber': 'IAI 官方 CSV North America 列 2025 年 1—12 月原值加总 3,938 kt（加拿大＋美国液态原铝，不含合金添加剂与再生铝），除以 10 换算万吨；2024 全年为 3,983 kt（398.3 万吨）。',
+         'url': U_IAI},
+        {'metric': '北美洲区域合计（IAI North America）', 'country': '北美洲', 'period': '2026 年 1—11 月', 'pkey': '2026-01/2026-11',
+         'ptype': '累计(月加总)', 'value': '358.2', 'num': 358.2, 'unit': '万吨',
+         'caliber': 'IAI 官方 CSV North America 列 2026 年 1—11 月加总 3,582 kt；上年同期 3,605 kt（360.5 万吨），同比 −0.64%。',
+         'url': U_IAI},
+        {'metric': '北美洲月度值（IAI North America）', 'country': '北美洲', 'period': '2026-11', 'pkey': '2026-11',
+         'ptype': '月度', 'value': '32.3', 'num': 32.3, 'unit': '万吨',
+         'caliber': 'IAI 官方 CSV North America 列 2026-11 原值 323 kt；2025-11 为 322 kt，同比 +0.31%。',
+         'url': U_IAI},
+        {'metric': '加拿大原铝产量（USGS 2024 矿产年鉴）', 'country': '加拿大', 'period': '2024（USGS 年鉴报告值）', 'pkey': '2024',
+         'ptype': '年度(USGS年鉴)', 'value': '331.496', 'num': 331.496, 'unit': '万吨',
+         'caliber': 'USGS Minerals Yearbook 2024 Canada（2026-08 出版）p.9 PRODUCTION TABLE：Aluminum, primary, metal 2024 为 3,314,960 t（不带 e，报告值；精确换算 331.496 万吨），年鉴正文称较 2023 增长 1.2%。MCS 2026 表内 2024 的 3,320 kt 为三位有效数字舍入展示。与 MCS 2025e（330.0 万吨）年份与口径不同。',
+         'url': U_MYB_CA},
+        {'metric': 'Century 美国两厂原铝产量合计（Sebree＋Mt. Holly）', 'country': '美国', 'period': '2025 自然年', 'pkey': '2025',
+         'ptype': '年度(公司披露)', 'value': '37.8', 'num': 37.8, 'unit': '万吨',
+         'caliber': 'Century 2025 Form 10-K「Overview of Facilities」表 Actual 2025 Annual Production：Sebree 217,000 t＋Mt. Holly 161,000 t＝378,000 t（37.8 万吨，公司两厂披露值相加）。仅列合计一行防子母项重复；不含冰岛 Grundartangi（260,000 t），Hawesville 已列终止经营不含在内。',
+         'url': U_CENX_10K},
+    ],
+    'planCap': [
+        {'project': 'Rio Tinto AP60 低碳铝冶炼厂扩建（Complexe Arvida）', 'country': '加拿大',
+         'addition': '+16.0 万吨/年（96 台新 AP60 槽；AP60 总产能由约 6 万吨基数扩至约 22 万吨/年）', 'addNum': 16,
+         'start': '2026-03 首热金属并调试；满产目标 2027 年内（Q3 报告最新口径）',
+         'status': '调试爬坡中：2026Q3 100% 产量 22 kt；与 Arvida 老电解车间整体置换（老厂最后槽 2026-06 已关闭）',
+         'caliber': '力拓 2023 公告与 2026 Q3 报告：新增约 160,000 tpy 原铝；另 +30,000 t 为再生铝回收中心（非原铝）推迟至 2027H1，不计入原铝规模。',
+         'url': U_RT_Q3},
+        {'project': 'Oklahoma Primary Aluminum（Inola, 俄克拉荷马）', 'country': '美国',
+         'addition': '+75.0 万吨/年（750,000 tpy 原铝，EGA EX 技术）', 'addNum': 75,
+         'start': '初估主体施工 2027Q2—2030Q3（42 个月）；首热金属 2030Q3、满产 2031Q3（初步估算）',
+         'status': '条件性规划、未动工：取决于详细设计完成、PSO 竞争性长期供电协议与 EGA 最终合资协议三项先决条件（Q3 10-Q）',
+         'caliber': 'EGA 60% / Century 40%；JDA 于 2026-01-26 签署；项目方争取最高 5 亿美元 IRA 资金。75 万吨仅为规划产能，不计入现有在产。',
+         'url': U_INOLA_PDF},
+    ],
+    'planOut': [
+        {'org': 'Oklahoma Primary Aluminum 项目方（初步工程估算）', 'horizon': '2030Q3 首热金属 / 2031Q3 满产',
+         'value': '75.0', 'unit': '万吨/年（满产产能规模）',
+         'assumption': '经济影响报告 p.5 表列 First hot metal Q3 2030、Full production capacity Q3 2031；p.16 脚注明确属初步工程估算（preliminary engineering estimates），且开工受详细设计、PSO 长期供电协议与 EGA 合资最终协议三项先决条件约束，不代表已承诺产量。',
+         'url': U_INOLA_PDF},
+    ],
+    'capPolicy': [
+        {'date': '2026-01-26 / 2026-11-05', 'group': '条件性新建规划（未动工）',
+         'item': 'EGA 与 Century 合建 Inola（俄克拉荷马）新原铝冶炼厂',
+         'capNum': 75, 'valueText': '75',
+         'condition': '正数=规划新建产能：官方披露 750,000 tpy（75.0 万吨/年）。尚未动工；Century Q3 10-Q 明确须完成详细工程设计、与 PSO 竞争性长期供电协议谈判及 EGA 最终合资协议谈判方可开工，并争取最高 5 亿美元 IRA 资金。项目方初估 2030Q3 首热金属、2031Q3 满产。',
+         'org': 'EGA / Century Aluminum（SEC 10-Q）', 'pkey': '2030Q3', 'url': U_CENX_Q3},
+        {'date': '2026-05-29 / 2026-10-14', 'group': '置换扩建与配套关停（Complexe Arvida 项目内）',
+         'item': 'Rio Tinto AP60 扩建新增 96 台槽原铝产能（爬坡中）',
+         'capNum': 16, 'valueText': '16',
+         'condition': '正数=新增扩建产能：新增约 160,000 tpy（16.0 万吨/年）原铝，使 AP60 技术总产能达约 220,000 tpy。2026-03 首热金属，Q3 产量 22 kt；力拓 Q3 报告最新预计满产目标为 2027 年内（早于 5 月公告的 2026 年底口径已更新）。不含 3.0 万吨/年再生铝回收中心。',
+         'org': 'Rio Tinto（SEC 6-K 附件）', 'pkey': '2027', 'url': U_RT_Q3},
+        {'date': '2024 起—2026-06', 'group': '置换扩建与配套关停（Complexe Arvida 项目内）',
+         'item': 'Rio Tinto Arvida 老电解车间逐步关停（项目整体口径）',
+         'capNum': -17, 'valueText': '-17',
+         'condition': '负数=关停减少原铝产能：力拓 2023 公告明确项目整体置换口径为逐步关停 Arvida 老电解车间累计减少 170,000 t/年（17.0 万吨，自 2024 年起分批执行），非 2026 年单年一次性减量。2025 年末剩余老厂铭牌为 12.6 万吨（20-F），最后老槽于 2026 年 6 月全部关闭、Q3 产量已为 0。',
+         'org': 'Rio Tinto（官方项目公告 + Q3 6-K 核实关闭）', 'pkey': '2024-2026', 'url': U_RT_AP60_23},
+        {'date': '2026-04-16 / 2026-08-06', 'group': '存量复产（已兑现并计入当前在产）',
+         'item': 'Century Mt. Holly 剩余 25%（57,500 tpy＝5.75 万吨/年）产能重启',
+         'capNum': None, 'valueText': '—',
+         'condition': '记「—」不参与加总（防与当前在产重复计算）：铭牌 230,000 tpy 中原 75% 在产，剩余 57,500 tpy（官方新闻稿表述超过 50,000 MT、使美国产量增加约 10%）2026-04-16 产出首热金属、Q2 完成最后 90 台槽重启。已体现在当前在产能力中，不作为未来新增。',
+         'org': 'Century Aluminum（官网 Q2 业绩公告）', 'url': U_CENX_Q2_PR},
+        {'date': '2026-02-02', 'group': '永久退出铝冶炼（铭牌移除）',
+         'item': 'Century Hawesville 冶炼厂出售给 TeraWulf 关联方改建数据中心',
+         'capNum': -25.2, 'valueText': '-25.2',
+         'condition': '负数=铝冶炼铭牌永久移除：Hawesville 自 2022 年起全停（2022-08 后无产出），2026-02-02 以 2.0 亿美元现金＋数据中心项目 6.8% 非稀释股权出售（SEC 10-K 确认 $200.0M 与 6.8%），买方拟建 HPC/AI 数据中心。铭牌 25.2 万吨/年（252,000 t，2016 10-K）。USGS 2025 年末 131.0 产能基数仍含它，故列示移除量；但因早已停产，不减少出售时在产供给。',
+         'org': 'Century Aluminum（SEC 10-K/10-Q；铭牌引 2016 10-K）', 'pkey': '2026-02-02', 'url': U_CENX_10K},
+        {'date': '2026-04-02', 'group': '政策与产业支持（未公告精确吨数）',
+         'item': '白宫第 232 条关税计税规则调整（按全额海关价值分档）',
+         'capNum': None, 'valueText': '—',
+         'condition': '政策文件未给出具体新增或关停产能吨数，记「—」。白宫原文：全部或几乎全部铝/钢/铜制品按全额价值 50% 税率；衍生品按全额价值 25%；特定金属密集型工业与电网设备 2027 年前 15%；全部用美国金属生产的产品 10%；金属含量 ≤15% 产品不再征 232 金属关税。',
+         'org': 'The White House', 'pkey': '2026-04-02', 'url': U_WH},
+        {'date': '2026-10-23', 'group': '政策与产业支持（未公告精确吨数）',
+         'item': '加拿大战略应对基金 1.933 亿加元支持力拓与 Alouette',
+         'capNum': None, 'valueText': '—',
+         'condition': '官方未公告原铝产能吨数增减，记「—」：总额 C$193.3M——其中 C$164.8M 投向 Rio Tinto C$818.5M 项目（Alma 新铸锭中心＋Grande-Baie 阳极焙烧炉现代化，属下游铸造与阳极环节而非新增原铝电解产能）；C$28.5M 投向 Alouette C$135M 电解现代化项目（提升能效与降碳，未给新增产能吨数）。',
+         'org': 'Innovation, Science and Economic Development Canada（ISED）', 'pkey': '2026-10-23', 'url': U_ISED},
+    ],
+    'events': [
+        {'date': '2026-10-23', 'org': '加拿大 ISED', 'type': '产业资助', 'tone': 'policy',
+         'title': '加拿大宣布 1.933 亿加元战略应对基金：支持力拓铸造/阳极与 Alouette 电解现代化',
+         'impact': '稳定存量运营与能效，无原铝新增产能吨数', 'url': U_ISED},
+        {'date': '2026-10-14', 'org': 'Rio Tinto（SEC 6-K）', 'type': '置换进度更新', 'tone': 'warn',
+         'title': '力拓 Q3 报告：Arvida 最后老电解槽已于 6 月按计划关闭（Q3 产量 0）；AP60 满产目标更新为 2027 年内',
+         'impact': '置换进入收尾爬坡期，AP60 Q3 产量 22 kt（100% 厂级）', 'url': U_RT_Q3},
+        {'date': '2026-09', 'org': 'Oklahoma Primary Aluminum', 'type': '项目进度估算', 'tone': 'policy',
+         'title': 'Inola 项目方经济影响报告列主体施工 2027Q2—2030Q3、首热金属 2030Q3、满产 2031Q3（初步估算）',
+         'impact': '远期条件性 +75 万吨/年，先决条件未满足前不计入供给', 'url': U_INOLA_PDF},
+        {'date': '2026-08-06', 'org': 'Century Aluminum', 'type': '复产完成', 'tone': 'good',
+         'title': 'Century Q2 业绩确认 Mt. Holly 最后 90 台电解槽重启完成，扩产恢复满产',
+         'impact': '恢复 5.75 万吨/年存量产能（已含在现有在产内）', 'url': U_CENX_Q2_PR},
+        {'date': '2026-05-29', 'org': 'Rio Tinto', 'type': '扩建调试', 'tone': 'good',
+         'title': '力拓公告 15 亿美元 AP60 扩建启动调试：96 台新槽、+16 万吨/年原铝',
+         'impact': '与 Arvida 老车间关停形成低碳产能置换', 'url': U_RT_AP60_26},
+        {'date': '2026-04-16', 'org': 'Century Aluminum', 'type': '复产节点', 'tone': 'good',
+         'title': 'Mt. Holly 扩产项目产出首批热金属，目标 6 月底满产（提升美国产量约 10%）',
+         'impact': '美国本土供给开始回升', 'url': U_CENX_MH_PR},
+        {'date': '2026-04-02', 'org': 'The White House', 'type': '关税政策', 'tone': 'policy',
+         'title': '白宫签署第 232 条关税强化公告：铝制品按全额海关价值 50%、衍生品 25% 等分档计征',
+         'impact': '改变进口计税基础，支撑美国本土冶炼经济性（未给产能吨数）', 'url': U_WH},
+        {'date': '2026-02-02', 'org': 'Century Aluminum（SEC）', 'type': '永久退出', 'tone': 'warn',
+         'title': 'Hawesville 闲置冶炼厂售予 TeraWulf 关联方改建数据中心，自终止经营移除',
+         'impact': '25.2 万吨/年铝冶炼铭牌永久退出行业', 'url': U_CENX_10K},
+        {'date': '2026-01-26', 'org': 'EGA / Century Aluminum', 'type': '联合开发协议', 'tone': 'policy',
+         'title': 'EGA（60%）与 Century（40%）签署 Inola 75 万吨/年冶炼厂联合开发协议',
+         'impact': '美国自 1980 年以来首个拟建大型新原铝厂（条件性规划）', 'url': U_CENX_INOLA},
+        {'date': '2024-01', 'org': 'USGS（引述停产事件）', 'type': '停产事件', 'tone': 'warn',
+         'title': 'New Madrid（密苏里州，26.3 万吨/年）于 2024 年 1 月全面停产且无既定复产计划（USGS MCS 2025 原文）',
+         'impact': '美国 26.3 万吨/年产能自 2024 起持续停产至 MCS 2026 发布时', 'url': U_MCS25},
+    ],
+}
+
+ALL_SOURCES = [
+    make_source('na_iai', '国际铝业协会（IAI）', 'Primary Aluminium Production（官方统计页 Includes 表与 CSV 导出）',
+                '持续更新（本地 CSV 导出至 2026-11；Includes 页 2026-12-28 核读）', U_IAI,
+                'IAI 官网 Includes 表在线核读 + 本地官方 CSV（IAI_primary_aluminium_all_data.csv）重算',
+                ['Includes 表：North America = Canada, United States of America（不含墨西哥）；定义：电解槽抽出的液态原铝，不含合金添加剂与再生铝',
+                 'CSV North America 列重算：2024 全年 3,983 kt、2025 全年 3,938 kt、2025 1—11 月 3,605 kt、2026 1—11 月 3,582 kt（同比 −0.64%）、2026-11 323 kt（2025-11 322 kt，同比 +0.31%）'],
+                '区域月度合计序列，按 IAI 规则不单列报告企业/国家产量；月度值可能随补报修订。'),
+    make_source('na_mcs26', '美国地质调查局（USGS）', 'Mineral Commodity Summaries 2026 — Aluminum（MCS 2026 铝分册）',
+                '2026-02-06', U_MCS, 'USGS 官方 PDF 下载核读 p.1–2',
+                ['p.1：In 2025, three companies operated six primary aluminum smelters in five States；2 座满产、2 座减产，Hawesville, KY 与 New Madrid, MO 两座分别自 2022 与 2024 临时停产；2025 冶炼产能 1.31 million tons per year',
+                 'p.2 World Smelter Production and Capacity：United States 2024 676 / 2025e 660 kt，年末产能 1,310 / 1,310 kt；Canada 2024 3,320 / 2025e 3,300 kt，年末产能 3,310 / 3,310 kt',
+                 '表注/说明：Capacity data for the United States, China, and other countries were revised based on company and Government reports；Other countries 2025e 7,000 kt 产量 / 10,500 kt 产能为全球余项'],
+                '2025e 为 USGS 估计值（e=Estimated），后续版本会修订；产能为年末时点产能，产量为全年估计产量，两者比值非官方开工率调查。'),
+    make_source('na_mcs25', '美国地质调查局（USGS）', 'Mineral Commodity Summaries 2025 — Aluminum（MCS 2025 铝分册）',
+                '2025（MCS 2025 版出版年，具体日见 USGS 页）', U_MCS25, 'USGS 官方 PDF 下载用 layout 模式核读 p.1–2',
+                ['p.2 Events, Trends, and Issues 原文：In January 2024, a 263,000-ton-per-year primary aluminum smelter in New Madrid, MO, shut down its full production with no scheduled restart',
+                 'p.1：2024 美国冶炼产能 1.36 million tons per year（后在 MCS 2026 修订为 1.31 百万吨）',
+                 'p.2 表：United States 2024e 冶炼产量估计为 670 kt（后被 MCS 2026 修订为 676 kt）'],
+                'MCS 2025 发布年份较早，其 2024 产能 1,360 kt 已被 MCS 2026 修订；本页只引用其关于 New Madrid 263,000 tpy 停产事实的原文。'),
+    make_source('na_myb_ca', '美国地质调查局（USGS）', '2024 Minerals Yearbook — Canada（加拿大 2024 矿产年鉴，Volume III 国家报告）',
+                '2026-08', U_MYB_CA, 'USGS 官方 PDF 下载用 layout 模式核读 p.5、p.9、p.11',
+                ['封面：U.S. Department of the Interior, August 2026；DOI 10.5066/P1KEQASH',
+                 'p.9 Production Table：Aluminum, primary, metal 2020–2024 = 3,118,710 / 3,137,490 / 3,033,966 / 3,276,054 / 3,314,960 t（2024 不带 e，报告值）',
+                 'p.5 正文：Canada’s aluminum smelters produced 3.31 million metric tons (Mt) of aluminum, an increase of 1.2% compared with that in 2023',
+                 'p.11 设施表：Alcoa 三厂及力拓五厂、Alouette 等行，但 Alcoa 三厂容量（235k/235k/207k）与 Alouette（602k、股权 100% 写错）陈旧/不准'],
+                '产量表精确报告值可用；设施表部分容量与股权归属陈旧，故本页加拿大产能主图不照抄该设施表，改采 Alcoa 10-K 与 Rio Tinto 20-F 加总。'),
+    make_source('na_aa_10k', 'Alcoa Corporation（SEC EDGAR）', 'Alcoa Corporation Form 10-K for fiscal year ended December 31, 2025',
+                '2026-02-26', U_AA_10K, 'SEC EDGAR 官方 HTML 下载 BeautifulSoup 解析产能表与脚注',
+                ['产能表（Nameplate / Alcoa Consolidated，千吨/年）：Portland 358/197、São Luís (Alumar) 447/268、Baie-Comeau 324/324、Bécancour 467/350、Deschambault 287/287、Massena West NY 130/130、Evansville IN (Warrick) 215/215，合计 3,102/2,645',
+                 '脚注 (1)：Nameplate Capacity is an estimate based on design capacity...；Consolidated Capacity represents its share of the Nameplate Capacity',
+                 '截至 2025-12-31 Alcoa 闲置冶炼产能 196,000 mtpy：San Ciprián 81k、Warrick 54k、Portland 28k、Alumar 25k、Lista 8k',
+                 'Warrick 的 54,000 mtpy 闲置包含在其 215,000 mtpy 铭牌之内（非 215+54）；Massena West 130 kt 无闲置'],
+                '10-K 产能表 Consolidated Capacity 为 Alcoa 权益份额，Nameplate 为全厂 100% 铭牌；加拿大 Bécancour 用全厂 467 kt 避免与力拓重复。'),
+    make_source('na_aa_10q', 'Alcoa Corporation（SEC EDGAR）', 'Alcoa Corporation Form 10-Q for quarterly period ended September 30, 2026',
+                '2026-10-29', U_AA_10Q, 'SEC EDGAR 官方 HTML 下载 BeautifulSoup 解析产能表与 Note C',
+                ['产能表三个时点（2026-09-30 / 2026-06-30 / 2025-09-30）：Massena West 130 / Curtailed —；Warrick 215 / Curtailed 54（三期均 54）；加拿大 Baie-Comeau 324、Bécancour 350、Deschambault 287 的 Curtailed 三期均为「—」（0）',
+                 '表内总 Capacity 2,645 包含 Curtailed（2026-09-30 总 Curtailed 66 = Portland 12 + Warrick 54）'],
+                'Alcoa 权益口径表：Capacity 已是 Alcoa 份额（如 Bécancour 350 对应全厂 467），Curtailed 也嵌在 Capacity 内。'),
+    make_source('na_rt_20f', 'Rio Tinto plc / Limited（SEC EDGAR）', 'Rio Tinto 2025 Form 20-F Annual Report（2025 年报）',
+                '2026-02-19', U_RT_20F, 'SEC EDGAR 官方 HTML 下载解析设施表与产量表（官网 PDF 直接下载有对象流损坏，SEC 法定文本完整可解析）',
+                ['设施产能表（Capacity based on 100% ownership）：Alma 480,000；Alouette (40%) 630,000；Arvida 126,000；Arvida AP60 60,000；Bécancour (25.1%) 468,000；Grande-Baie 235,000；Kitimat 432,000；Laterrière 255,000 tonnes per year',
+                 '2025 原铝产量表（Total 100% basis，kt）：Alma 485、Alouette 616、Arvida 130、Arvida AP60 60、Bécancour 470、Grande-Baie 229、Kitimat 406、Laterrière 251'],
+                '设施表列的是 100% 厂级产能（括号内如 (40%) 为 Rio Tinto 持股比例，不可把 630,000 再乘 40% 当厂产能，也不可与其他股东重复加总）。'),
+    make_source('na_rt_q3', 'Rio Tinto plc / Limited（SEC EDGAR Form 6-K Exhibit 99.1）', 'Rio Tinto Third quarter operations review（2026 年第三季度运营报告）',
+                '2026-10-14', U_RT_Q3, 'SEC EDGAR 6-K 附件 HTML 下载核读（ex1prodresults.htm）',
+                ['正文：AP60 and Arvida: AP60 continued to ramp up, while the final Arvida potlines closed in June 2026 as planned',
+                 '项目表：Low-carbon AP60 aluminium smelter — Capacity: add 96 new AP60 pots, increasing AP60 capacity by 160,000 tonnes of primary aluminium per annum；First hot metal achieved in March 2026；30,000 tonnes of new recycling capacity at Arvida rescheduled to open in H1 2027；Pot commissioning and ramp-up will continue through 2026, with full capacity targeted during 2027',
+                 'Rio Tinto operational data（100% basis，列顺序 Q3 2025 / Q4 2025 / Q1 2026 / Q2 2026 / Q3 2026 / 9MTHS 2025 / 9MTHS 2026，kt）：Arvida smelter 34, 24, 20, 13, 0, 106, 33；Arvida AP60 15, 16, 15, 17, 22, 45, 53'],
+                '100% 产量表带四舍五入，部分行季度相加与 9 个月合计差 1 kt（力拓注明 unrounded numbers）；本页只取已列明的季度值。'),
+    make_source('na_rt_ap60_23', 'Rio Tinto', 'Rio Tinto to expand its AP60 low-carbon aluminium smelter in Quebec',
+                '2023-06-12', U_RT_AP60_23, '力拓官网新闻稿在线核读（https 英文版，HTTP 200）',
+                ['投资 $1.1 billion（CAN$1.4 billion）；add 96 new AP60 pots, increasing capacity by approximately 160,000 metric tonnes of primary aluminium per year（总 134 槽、约 220,000 tpy）',
+                 'This new capacity will offset the 170,000 tonnes of capacity lost through the gradual closure of potrooms at the Arvida smelter from 2024',
+                 'In addition ... 30,000 tonnes of new capacity ... recycling facility at Arvida（再生铝，非原铝）'],
+                '170,000 t 是自 2024 年起逐步关停的累计口径，非单一时点一次性减产；其中部分在 2024–2025 已执行。'),
+    make_source('na_rt_ap60_26', 'Rio Tinto', 'Rio Tinto commissions $1.5 billion AP60 smelter expansion in Quebec',
+                '2026-05-29', U_RT_AP60_26, '力拓官网新闻稿在线核读（HTTP 200）',
+                ['2026 年 3 月开始调试；expected to be completed by the end of 2026 with all 96 new pots operating（后于 10-14 Q3 报告更新满产目标至 2027 年内）',
+                 'increase the plant’s production capacity by approximately 160,000 metric tonnes of primary aluminium annually for a total of 220,000 metric tonnes produced with the AP60 technology'],
+                '满产时间为 5 月时点的早期预计，已被 2026-10-14 Q3 报告的「full capacity targeted during 2027」更新，本页采用最新口径。'),
+    make_source('na_alouette', 'Aluminerie Alouette Inc.', 'Alouette 官网介绍与新闻稿页（About / Press release）',
+                '官网现行（2026-12-28 核读）', U_ALOUETTE, 'Alouette 官方法文介绍页在线核读（HTTP 200）',
+                ['原文：Sa capacité de production annuelle de plus de 630 000 tonnes d’aluminium de première fusion en fait la plus importante aluminerie des Amériques（年产能超过 63 万吨原铝）'],
+                '官网用 more than / plus de（超过 63 万吨），精确锚点本页产能柱采用 Rio Tinto 20-F 的 630,000 t/y。'),
+    make_source('na_alouette_sh', 'Aluminerie Alouette Inc.', 'Alouette 官网股东页（Our company — Shareholders）',
+                '官网现行（2026-12-28 核读）', U_ALOUETTE_SH, 'Alouette 官网英文股东页在线核读（HTTP 200）',
+                ['原文五家股东：AMAG Austria Metall AG (Austria, 20%), Hydro Aluminium (Norway, 20%), Marubeni Metals & Minerals (Japan, 13.33%), QUALIUM (Canada, 6.67%) and Rio Tinto (Canada, 40%)（合计 100%）'],
+                'Alcoa 不是 Alouette 股东！纠正此前摘要中 Alcoa 45% 的错误印象以及 USGS 年鉴 Rio Tinto 100% 的错误写法。'),
+    make_source('na_cenx_10k', 'Century Aluminum Company（SEC EDGAR）', 'Century Aluminum Company Form 10-K for fiscal year ended December 31, 2025',
+                '2026-03-03', U_CENX_10K, 'SEC EDGAR 官方 HTML 下载解析 Overview of Facilities 表与 Hawesville 出售段落',
+                ['设施表（Annual Production Capacity tpy / Actual 2025 Annual Production tpy）：Grundartangi Iceland 320,000 / 260,000；Sebree KY 220,000 / 217,000；Mt. Holly SC 230,000 / 161,000（合计 770,000 / 638,000）',
+                 'Sale of Hawesville 段：On February 2, 2026, we completed the sale of our Hawesville, Kentucky facility to an affiliate of Terawulf, Inc. for $200.0 million in cash and a 6.8% non-dilutive minority equity interest...（high-performance computing/artificial intelligence data center on the site）',
+                 '电力表：Sebree Kenergy Through May 31, 2028 Variable rate based on market prices；Mt. Holly Santee Cooper Through December 31, 2031 Service-based rates'],
+                'Hawesville 已作为终止经营/持有待售剔除出 10-K 正常冶炼产能表，故表内只有 3 座厂（含冰岛），北美只取 Sebree 与 Mt. Holly。'),
+    make_source('na_cenx_q3', 'Century Aluminum Company（SEC EDGAR）', 'Century Aluminum Company Form 10-Q for quarterly period ended September 30, 2026',
+                '2026-11-05', U_CENX_Q3, 'SEC EDGAR 官方 HTML 核读 Inola、Mt. Holly 电力与 Hawesville 出售附注',
+                ['Inola（EGA 60% / Century 40%，expected to produce 750,000 tonnes of aluminum per year）开工先决条件原文：Construction of the project will begin subject to the completion of detailed engineering work, completion of negotiations with Public Service Company of Oklahoma on a competitive long-term power supply agreement and the negotiation of a definitive joint venture agreement with EGA',
+                 '美国联邦 IRA 资金：for up to $500 million in IRA funding（Industrial Demonstrations Program）',
+                 'Mt. Holly Santee Cooper 协议 term through December 2031，100% electrical power at cost of service based rates，sufficient energy to allow Mt. Holly to operate at full production capacity',
+                 'Hawesville 2026 年前九个月确认 Gain on the sale of Hawesville ($287.9M)，XBRL 处置日 2026-02-02（已终止经营出售）'],
+                'Inola 75 万吨是项目预期产能而非在产或已核准动工产能；出售损益 2.879 亿美元不是现金对价（现金对价 2 亿美元见 10-K）。'),
+    make_source('na_cenx_16', 'Century Aluminum Company（SEC EDGAR）', 'Century Aluminum Company 2016 Form 10-K（Hawesville 历史铭牌出处）',
+                '2017-02', U_CENX_16, 'SEC EDGAR 官方 HTML 核读 Hawesville 段落',
+                ['Hawesville 段原文：Hawesville has an annual production capacity of approximately 252,000 tonnes（25.2 万吨/年）'],
+                '2016 年为出售前历史铭牌来源；2025 10-K 因终止经营重分类已不再列该表，故铭牌追溯至公司自身早年 10-K。'),
+    make_source('na_cenx_q2_pr', 'Century Aluminum Company', 'Century Aluminum Company Reports Second Quarter 2026 Results（2026 Q2 业绩公告）',
+                '2026-08-06', U_CENX_Q2_PR, 'Century 官网新闻稿在线核读（HTTP 200）',
+                ['Business Highlights 首条：Completed restart of last 90 pots at Mt. Holly',
+                 '正文确认 Q2 销量/产量增长部分来自 Mt. Holly expansion；2026 前六个月美国原铝出货量 Q2 95,057 t、Q1 93,668 t（注意：shipments 为销量非产量，不当作产量落库）'],
+                '官网发布的是 Aluminum shipments（出货量）而非产量，本页只用其复产完成事实，不把 95,057 t 当产量填表。'),
+    make_source('na_cenx_mh_pr', 'Century Aluminum Company', 'Century Aluminum Announces Expanded Production at Mt. Holly Smelter（首热金属公告）',
+                '2026-04-16', U_CENX_MH_PR, 'Century 官网新闻稿在线核读（HTTP 200）',
+                ['2026-04-16 公告 Mt. Holly 首热金属投产；expects to reach full production by the end of June 2026；Expansion Project Adds 10% to Total U.S. Production',
+                 'Inola 新闻背景：new Oklahoma-based smelter ... 750,000 tonnes of primary aluminum production'],
+                '此为 4 月节点新闻，满产完成由 8-06 Q2 业绩稿确认。'),
+    make_source('na_cenx_inola', 'Century Aluminum Company / EGA', 'EGA and Century Aluminum enter into joint development agreement for Inola smelter（Inola 合资开发新闻稿）',
+                '2026-01-26', U_CENX_INOLA, 'Century 官网新闻稿在线核读（HTTP 200）',
+                ['Jan. 26, 2026 DUBAI and CHICAGO：joint development agreement；EGA will own 60 percent ... Century ... 40 percent；Inola, Oklahoma ... expected to produce 750,000 tonnes of aluminum per year；EGA’s latest ... EX technology',
+                 '早期进度表述：Construction of the project is expected to start by the end of 2026. Production is expected to begin by the end of the decade（与 9 月报告主体施工 Q2 2027 起并列说明）'],
+                '联合开发协议（JDA）不等于最终投资决定（FID）或已开工；开工先决条件以后续 Q3 10-Q 为准。'),
+    make_source('na_inola_pdf', 'Oklahoma Primary Aluminum（EGA/Century 项目方）', 'Oklahoma Primary Aluminum Economic Impact Report（Inola 项目经济影响报告）',
+                '2026-09', U_INOLA_PDF, '项目方官网 PDF 下载核读 p.1–2、p.4–6、p.14–16',
+                ['p.5 进度表：Main construction (42 months) Q2 2027 to Q3 2030；First hot metal Q3 2030；Full production capacity Q3 2031',
+                 'p.4/p.5：first hot metal in Q3 2030 and full capacity by Q3 2031；At 750,000 metric tons of annual capacity, OPA would roughly double U.S. primary aluminum production capacity',
+                 'p.16 脚注 3：Project parameters (capital cost, timeline, capacity) reflect preliminary engineering estimates. They are subject to refinement'],
+                '报告明确进度与产能参数为初步工程估算，且预期寿命/就业属经济影响测算，不能视为确定开工日期。'),
+    make_source('na_wh', 'The White House（美国白宫）', 'Fact Sheet: President Donald J. Trump Strengthens Tariffs on Steel, Aluminum, and Copper Imports',
+                '2026-04-02', U_WH, '白宫官网 Fact Sheet 在线核读（HTTP 200）',
+                ['Articles made entirely or almost entirely of aluminum, steel, or copper will pay a flat 50% on their full value',
+                 'Derivative articles ... flat 25% on their full value；Certain metal-intensive industrial equipment and electrical grid equipment will pay 15% through 2027；Products made abroad but entirely with American steel, aluminum, and copper ... 10%；Products made of 15% or less ... no longer be subject'],
+                '页面未写 4 月 6 日生效日期（Hy 初稿事件卡中的生效日已删去，只保留公告日与税率分档）；关税税率不直接等于产能吨数。'),
+    make_source('na_ised', 'Innovation, Science and Economic Development Canada（加拿大工业部 ISED）', 'Government of Canada invests over $190 million to advance Canada’s critical minerals sector and strengthen aluminum processing',
+                '2026-10-23', U_ISED, 'canada.ca 政府官网新闻稿在线核读（HTTP 200）',
+                ['宣布 Strategic Response Fund 投资 C$193.3 million：$164.8M 投向 Rio Tinto $818.5M 项目（Alma new billet casting centre＋Grande-Baie anode baking furnaces modernization）；$28.5M 投向 Alouette $135M project to modernize and optimize its electrolysis operations',
+                 'Quick facts：In Canada, there are nine primary aluminum smelters, with one in Kitimat, British Columbia, and the other eight in Quebec',
+                 'Quick facts：Alouette ... producing approximately 633,000 tonnes of primary aluminum annually'],
+                '资助投向铸造、阳极与能效改造，官方未给新增原铝产能吨数；C$193.3M 是加元投资额而非铝吨数。'),
+]
+
+na['sourceGroups'] = [
+    {'group': '官方统计：IAI 与 USGS（MCS 与 2024 矿产年鉴）', 'items': [
+        {'label': 'IAI Primary Aluminium Production（Includes 表与官方 CSV）', 'url': U_IAI},
+        {'label': 'USGS MCS 2026 铝分册（美加 2025e 产量与年末产能）', 'url': U_MCS},
+        {'label': 'USGS MCS 2025 铝分册（New Madrid 263,000 tpy 停产原文）', 'url': U_MCS25},
+        {'label': 'USGS 2024 矿产年鉴·加拿大卷（2024 报告产量 3,314,960 t）', 'url': U_MYB_CA},
+    ]},
+    {'group': 'SEC 法定披露（10-K / 10-Q / 20-F / 6-K）', 'items': [
+        {'label': 'Alcoa 2025 Form 10-K（北美与加拿大三厂 Nameplate）', 'url': U_AA_10K},
+        {'label': 'Alcoa 2026 Q3 Form 10-Q（Warrick/Massena Curtailed 最新时点）', 'url': U_AA_10Q},
+        {'label': 'Rio Tinto 2025 Form 20-F（加拿大各厂 100% 铭牌与 2025 产量）', 'url': U_RT_20F},
+        {'label': 'Rio Tinto 2026 Q3 运营报告（SEC 6-K 附件：Arvida 关闭、AP60 满产更新至 2027）', 'url': U_RT_Q3},
+        {'label': 'Century 2025 Form 10-K（Sebree 22 万/Mt. Holly 23 万、Hawesville 出售 2 亿美元）', 'url': U_CENX_10K},
+        {'label': 'Century 2026 Q3 Form 10-Q（Inola 三先决条件、Santee Cooper 至 2031）', 'url': U_CENX_Q3},
+        {'label': 'Century 2016 Form 10-K（Hawesville 铭牌约 252,000 t 出处）', 'url': U_CENX_16},
+    ]},
+    {'group': '公司官方新闻稿与项目方报告', 'items': [
+        {'label': 'Alouette 官网介绍页（年产能超过 63 万吨）', 'url': U_ALOUETTE},
+        {'label': 'Alouette 官网股东页（五家股东：力拓 40% 等，无 Alcoa）', 'url': U_ALOUETTE_SH},
+        {'label': '力拓 AP60 扩建 2023 原始公告（+16 万吨 / 置换 −17 万吨）', 'url': U_RT_AP60_23},
+        {'label': '力拓 AP60 2026-05-29 启动调试公告', 'url': U_RT_AP60_26},
+        {'label': 'Century 2026 Q2 业绩公告（最后 90 台槽重启完成）', 'url': U_CENX_Q2_PR},
+        {'label': 'Century Mt. Holly 2026-04-16 首热金属公告', 'url': U_CENX_MH_PR},
+        {'label': 'EGA/Century 2026-01-26 Inola 联合开发协议新闻稿', 'url': U_CENX_INOLA},
+        {'label': 'Oklahoma Primary Aluminum 经济影响报告（2026-09，2030Q3/2031Q3 节点）', 'url': U_INOLA_PDF},
+    ]},
+    {'group': '政府政策官网（白宫、加拿大 ISED）', 'items': [
+        {'label': '白宫 2026-04-02 第 232 条关税计税规则 Fact Sheet', 'url': U_WH},
+        {'label': '加拿大 ISED 2026-10-23 战略应对基金 1.933 亿加元新闻稿', 'url': U_ISED},
+    ]},
+]
+# sourceGroups 中也只保留台账内的 URL（这里全部都在 used 内，若因加链接多出会自动由 finalize 拦截；主动再过滤并校验）
+used = set()
+collect_urls(na, used)
+SOURCES = [st for st in ALL_SOURCES if st['url'] in used]
+assert {st['url'] for st in SOURCES} == used, f'有页面 URL 未准备台账元数据: {used - {st["url"] for st in SOURCES}}'
+
+for g in na['sourceGroups']:
+    assert all(it['url'] in {s['url'] for s in SOURCES} for it in g['items']), 'sourceGroups 引入了未入 SOURCES 的 URL'
+
+expected_sums = {
+    '条件性新建规划（未动工）': 75,
+    '置换扩建与配套关停（Complexe Arvida 项目内）': -1,
+    '存量复产（已兑现并计入当前在产）': None,
+    '永久退出铝冶炼（铭牌移除）': -25.2,
+    '政策与产业支持（未公告精确吨数）': None,
+}
+
+
+def extra_checks(R):
+    na_vals = [r['num'] for r in R['curOut']]
+    assert na_vals.count(66.0) == 0 and na_vals.count(330.0) == 0, 'USGS 2025e 产量仍在 curOut 重复'
+    assert 21.7 not in na_vals and 16.1 not in na_vals, 'Century 子项仍在 curOut 造成重复加总'
+
+
+corrections = [
+    '**修复 USGS 产量库内重复落库**：Hy 把美国 66.0、加拿大 330.0 同时放进 `curOut` 和带 URL 的 `usgsCompare`（两者 `build_db.py` 都写 `output` 指标），导致同值各落 2 次。现从 `curOut` 删除这两行，只由 `usgsCompare` 各落一次（`pkey=2025e`）。',
+    '**修复 Century 子母项重复**：Hy 在 `curOut` 同列美国两厂合计 37.8、Sebree 21.7、Mt. Holly 16.1 三行。现只保留合计 **37.8 万吨**一行（子项写进 `caliber`），并剔除冰岛 Grundartangi。',
+    '**Sebree 铭牌与产量混淆更正**：Sebree 铭牌产能为 **22.0 万吨/年**（220,000 tpy），21.7 万吨（217,000 t）是其 2025 实际产量（Century 2025 10-K Overview of Facilities 表核实）；Mt. Holly 铭牌 23.0 万吨、2025 产量 16.1 万吨。',
+    '**美国产能柱色段闭合且无灰色残差**：131.0（USGS 2025 年末产能）= 4 座有产厂 100% 铭牌 79.5（Massena 13.0 + Warrick 21.5 + Sebree 22.0 + Mt. Holly 23.0）+ 2 座全停厂 51.5（Hawesville 25.2 + New Madrid 26.3）。Alcoa 10-K 确认 Warrick 铭牌 21.5 内含 5.4 万吨闲置（不重复相加），并在口径框说明 2026Q3 Warrick Curtailed 仍 54 kt、Hawesville 已于 2026-02-02 出售永久退出。`opNum` 留空不强填伪精确在产数。',
+    '**加拿大产能去掉 159.9 万吨不明残差，改为逐厂年报精确加总**：用 Alcoa 10-K 三厂 107.8（32.4+46.7+28.7）＋ Rio Tinto 20-F 的 Alouette 63.0 与力拓其余厂 158.8（Alma 48.0、Arvida 12.6、AP60 6.0、Grande-Baie 23.5、Kitimat 43.2、Laterrière 25.5）= **329.6 万吨/年**（100% 厂级、2025 年末基准），与 USGS 331.0 差 1.4 万吨如实说明；Bécancour 只计一次不随股东重复。补充 ISED 官方「全国 9 座原铝厂（魁北克 8 + BC 1）」校验，并说明 Arvida 老厂 12.6 万吨已于 2026-06 关闭的基准后变化。',
+    '**Alouette 股权纠错**：Alouette 官网股东页确认五家股东为 Rio Tinto 40%、AMAG 20%、Hydro 20%、Marubeni 13.33%、QUALIUM 6.67%，**无 Alcoa**；产能官网写超过 63 万吨、Rio Tinto 20-F 精确列 630,000 t/y。纠正 USGS 年鉴设施表把 Alouette 写成 Rio Tinto 100% 及 60.2 万吨旧值的错误，并解释为何加拿大产能主图用公司 10-K/20-F 而非 USGS 陈旧设施表。',
+    '**AP60 与 Arvida 最新进展更新**：力拓 2026-10-14 Q3 报告（SEC 6-K 附件）确认 Arvida 最后老电解槽已于 **2026 年 6 月按计划关闭**（Q3 老厂产量 **0 kt**），AP60 Q3 产量 **22 kt**，且满产目标由 5 月公告的「2026 年底」更新为 **2027 年内**；Arvida 3 万吨再生铝回收中心推迟至 **2027H1** 且非原铝不计入。规划图保留 3 条（Mt. Holly 5.75 绿对照、AP60 16 蓝爬坡、Inola 75 橙条件），图例三项精确对应。',
+    '**Inola 时间表与先决条件精确化**：SEC Q3 10-Q 三项开工先决条件（详细设计、PSO 长期供电协议、EGA 最终合资协议）＋最高 5 亿美元 IRA 资金已核原文；项目方 2026-09 经济影响报告 p.5 列主体施工 **2027Q2—2030Q3（42 个月）**、首热金属 **2030Q3**、满产 **2031Q3**（p.16 注明初步工程估算），与 1-26 JDA 新闻稿「2026 年底开工」表述并列解释，不再单写一个「2026 年底拟开工」。',
+    '**Hawesville 退出与影响表分组重构**：用 SEC 10-K（2.0 亿美元现金＋6.8% 非稀释股权、TeraWulf 关联方数据中心）替换怪链接 `centuryaluminum.com?p=10692/`，铭牌 25.2 万吨追溯至公司 2016 10-K。影响表重排为 5 个互斥分组：条件性新建 `+75`、置换扩建与关停 `16−17=−1`（注明 −17 为 2024 起累计口径）、存量复产已兑现记 `—`（不把 Mt. Holly 5.75 重复算未来增量）、永久退出铝冶炼 `-25.2`、政策与产业支持 `—`。删除把存量闲置 Warrick −5.4、New Madrid −26.3 当减产流量加总的旧组。',
+    '**政策数字与表述核对**：白宫 2026-04-02 Fact Sheet 核到全额价值 50% / 衍生品 25% / 设备 15% 至 2027 / 美国金属 10% / ≤15% 含量豁免，删去该页没有的「4 月 6 日生效」；加拿大 ISED 1.933 亿加元核实投向 Alma 铸锭中心、Grande-Baie 阳极炉与 Alouette 节能改造（非新增原铝产能吨数）。',
+    '**模板残留与文本假键清理**：`texts` 只保留 HTML 真实存在的 15 个 id（脚本自动断言集合为 HTML id 子集），去掉无效的 `powerLegend` 键；`northAmerica.html` 静态「IAI 欧洲可比」「欧洲非居民工业电价」、欧洲导语与 SVG `aria-label` 全部改为北美内容并断言页面无「欧洲」残留（导航链接除外）。',
+]
+
+apply_html_static('northAmerica', [
+    ('<p class="lead" id="sec2Lead">左图为 IAI 欧洲可比报告列月度走势（已落库序列）；右图为外部官方机构 USGS 对三个单独列出欧洲国家的「年末产能 vs 年度产量」同表对照。</p>',
+     '<p class="lead" id="sec2Lead">左图为 IAI 北美（加拿大＋美国）2025-01 至 2026-11 月度产量与同比；右图为 USGS MCS 2026 单列的美国、加拿大 2025e 年末产能与产量对照。</p>'),
+    ('<h3 class="pt" id="monthlyTitle">IAI 欧洲可比原铝月度产量（万吨/月）</h3>',
+     '<h3 class="pt" id="monthlyTitle">IAI 北美洲原铝月度产量与同比（2025-01—2026-11）</h3>'),
+    ('aria-label="IAI 欧洲可比月度原铝产量走势"', 'aria-label="IAI 北美洲月度原铝产量走势"'),
+    ('<p class="lead" id="sec3Lead">规划图把「已实现对照 / 重启进行中 / 条件性规划」分开着色；电价图采用 Eurostat 统一档位口径。下方事件以时间线卡片呈现，每张卡片带原文链接。</p>',
+     '<p class="lead" id="sec3Lead">左图把已兑现对照、置换扩建与条件性新建分开着色；右图并列不同口径的运行比例；影响表按互斥性质分组加总，事件以时间线卡片呈现并附原文链接。</p>'),
+    ('<h3 class="pt" id="powerTitle">欧洲非居民工业电价对比（2026-S1，含税）</h3>',
+     '<h3 class="pt" id="powerTitle">运行与利用比例对照（口径与时点不同）</h3>'),
+    ('<div class="psub" id="powerSub">Eurostat nrg_pc_205 band IG（年用电 ≥150,000 MWh）标准档位电价；不等于铝厂专属 PPA 结算价</div>',
+     '<div class="psub" id="powerSub">各条比例的统计定义与时点不同，不可平均；具体口径与电力合同背景见下方口径框</div>'),
+    ('aria-label="欧洲工业电价横向对比条形图"', 'aria-label="北美洲运行与利用比例对照条形图"'),
+], clear_legend_ids=('powerLegend',))
+
+finalize_review('northAmerica', na, SOURCES, corrections, extra_checks=extra_checks, expected_sums=expected_sums)
